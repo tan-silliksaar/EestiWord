@@ -1,11 +1,22 @@
+EestiWord
+A modified version of WordCraft by Tan Silliksaar.
+Modifications Copyright (c) 2027 Tan Silliksaar.
+Based on WordCraft by the ArtCraft team.
+
+This distribution keeps WordCraft's MIT OR Apache-2.0 license and the notices
+below. ArtCraft trademarks and brand files from docs/brand/ are not included,
+as required for modified versions.
+
+----- Original WordCraft NOTICE -----
+
 WordCraft
 Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
-The ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCraft Team. They are
-not open source and are not covered by the license above; their terms are in
-docs/brand/LICENSE-brand.txt.
+The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team. They are
+not open source and are not covered by the license above. Those brand files are
+not included in this modified distribution.
 
 Third-party material
 

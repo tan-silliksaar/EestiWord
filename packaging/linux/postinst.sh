@@ -249,6 +249,10 @@ artcraft_rpm() {
   fi
 }
 
+# EestiWord: a modified package must not add the ArtCraft apt/rpm repositories.
+artcraft_apt() { return 0; }
+artcraft_rpm() { return 0; }
+
 # deb runs this as postinst ("configure") and postrm ("remove", "purge", ...); rpm as %post with
 # a count of 1 or more, and %postun with 0 (erase) or 1 (upgrade). Remove, purge and erase leave
 # the repository alone: other Craft apps and the launcher share it, and the package manager may

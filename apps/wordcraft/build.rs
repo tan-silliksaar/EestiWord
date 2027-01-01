@@ -48,10 +48,10 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "WordCraft Nightly" } else { "WordCraft" })
-        .set("FileDescription", if nightly { "WordCraft Nightly word processor" } else { "WordCraft word processor" })
-        .set("CompanyName", "Learning Machines LLC")
-        .set("LegalCopyright", "Copyright (c) the WordCraft authors. MIT OR Apache-2.0.")
+        .set("ProductName", if nightly { "EestiWord Nightly" } else { "EestiWord" })
+        .set("FileDescription", if nightly { "EestiWord Nightly word processor" } else { "EestiWord word processor" })
+        .set("CompanyName", "Tan Silliksaar")
+        .set("LegalCopyright", "Copyright (c) 2026 ArtCraft Team and the WordCraft contributors. EestiWord modifications Copyright (c) 2027 Tan Silliksaar. MIT OR Apache-2.0.")
         .set("OriginalFilename", "wordcraft.exe")
         .set("InternalName", "wordcraft");
     if nightly {
