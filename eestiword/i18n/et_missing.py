@@ -1341,4 +1341,8 @@ MISSING = {
 "Paragraph language: {language}": "Lõigu keel: {language}",
 "Custom OpenAI-compatible URL": "Kohandatud OpenAI-ühilduv URL",
 "Proofing Tools": "Õigekeelsusvahendid",
+"AutoSave keeps unsaved changes in this browser until you save or discard them.": "Automaatsalvestus hoiab salvestamata muudatused selles brauseris, kuni salvestad või hülgad need.",
+"AutoSave keeps unsaved changes in this browser until you save or discard them. Turning it off lasts for this session only.": "Automaatsalvestus hoiab salvestamata muudatused selles brauseris, kuni salvestad või hülgad need. Väljalülitamine kehtib ainult selles seansis.",
+"Restore unsaved document?": "Kas taastada salvestamata dokument?",
+"Eesti Word found changes that were not saved to a file. Restore them?": "Eesti Word leidis muudatused, mida ei salvestatud faili. Kas taastada need?",
 }

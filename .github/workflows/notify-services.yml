@@ -1,15 +1,8 @@
 name: Notify Services on Release Change
 
+# Automatic runs are disabled on this fork. Only EestiWord publish runs.
 on:
-  release:
-    types:
-      - published
-      - unpublished
-      - created
-      - edited
-      - deleted
-      - prereleased
-      - released
+  workflow_dispatch:
 
 permissions: {}
 

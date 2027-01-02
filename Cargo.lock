@@ -9036,6 +9036,7 @@ dependencies = [
  "serde",
  "serde_json",
  "wordcraft-doc",
+ "wordcraft-eesti-proof",
  "wordcraft-geom",
 ]
 
@@ -9047,6 +9048,7 @@ dependencies = [
  "js-sys",
  "serde",
  "serde_json",
+ "sha2 0.11.1",
  "ureq",
  "wasm-bindgen",
  "wasm-bindgen-futures",

@@ -3,12 +3,8 @@ name: CI
 # Quality gates for every push to main and every pull request (`cargo xtask ci`), through the
 # suite's shared gate workflow in craft-common-actions. Every night the gate builds everything from
 # source: the check on the workspace crates it keeps between runs (`cache-workspace-crates`).
+# Automatic runs are disabled on this fork. Only EestiWord publish runs.
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "41 5 * * *"
-  pull_request:
   workflow_dispatch:
 
 permissions:

@@ -143,6 +143,7 @@ pub fn store(text: String, issues: Vec<Issue>, lang: Option<DetectedLang>) {
         p.remove(&text);
     }
     bump();
+    crate::remember_async(&text);
 }
 
 pub fn needs_check(text: &str) -> bool {

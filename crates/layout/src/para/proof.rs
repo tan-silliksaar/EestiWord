@@ -60,7 +60,8 @@ pub fn paragraph_issues(
     let text = proof_text(p);
     let spans: Vec<(std::ops::Range<usize>, wordcraft_proof::ProofLang)> = runs.iter().map(|r| (r.range.clone(), r.lang)).collect();
     let skipped = skipped_ranges(runs);
-    let issues = wordcraft_eesti_proof::check_text_with(&text, &spans, spelling, grammar, list_item);
+    let checksum = wordcraft_eesti_proof::paragraph_checksum(&p.text);
+    let issues = wordcraft_eesti_proof::cached_or_check(&checksum, &text, &spans, spelling, grammar, list_item);
     if skipped.is_empty() {
         return issues;
     }

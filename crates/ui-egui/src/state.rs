@@ -28,9 +28,7 @@ impl AutoSaveBlock {
     /// What the user (or a script) is told, in the interface language.
     pub fn reason(&self) -> String {
         match self {
-            AutoSaveBlock::Browser => {
-                tl!("AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.").to_string()
-            }
+            AutoSaveBlock::Browser => tl!("AutoSave keeps unsaved changes in this browser until you save or discard them.").to_string(),
             AutoSaveBlock::Unsaved => tl!("Save the document to turn on AutoSave").to_string(),
             AutoSaveBlock::Format { name } => i18n::fmt(
                 tl!("AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave."),

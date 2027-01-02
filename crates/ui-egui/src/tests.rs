@@ -3861,17 +3861,18 @@ fn autosave_is_blocked_with_a_reason_for_files_it_cannot_keep() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// #176: in the browser saving is a download, so AutoSave can't keep a file up to date; the
-/// switch is blocked with a reason instead of being on while nothing is saved.
+/// In the browser AutoSave keeps the open document in IndexedDB. It is on by default and can
+/// be turned off for this session.
 #[test]
-fn autosave_is_unavailable_in_the_browser() {
+fn autosave_is_available_in_the_browser() {
     let mut a = app_with_files(Arc::new(ScriptedFiles::new().in_browser()));
     a.run("text.insert", json!({"text": "Hello"})).unwrap();
-    a.run("file.save", json!({"path": "draft.docx"})).unwrap();
-    assert_eq!(a.autosave_block(), Some(AutoSaveBlock::Browser));
+    assert_eq!(a.autosave_block(), None);
+    assert!(a.autosaves());
+    a.run("file.autosave", json!({"value": false})).unwrap();
     assert!(!a.autosaves());
-    let err = a.run("file.autosave", json!({"value": true})).unwrap_err();
-    assert!(err.contains("browser"), "{err}");
+    a.run("file.autosave", json!({"value": true})).unwrap();
+    assert!(a.autosaves());
 }
 
 /// #3307: an opened file isn't rewritten until the user says so, but the switch says so

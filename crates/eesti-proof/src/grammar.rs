@@ -64,6 +64,7 @@ pub fn store(text: String, issues: Vec<Issue>) {
         p.remove(&text);
     }
     bump();
+    crate::remember_async(&text);
 }
 
 /// Whether `text` still needs a TartuNLP check.

@@ -1,11 +1,9 @@
 name: Dispatch release-ref nightly
 
 # Transport only, never authorization. No checkout, payload parsing or release environment.
+# Automatic runs are disabled on this fork. Only EestiWord publish runs.
 on:
-  workflow_run:
-    workflows: [WordCraft unsigned nightly]
-    types: [completed]
-    branches: [main]
+  workflow_dispatch:
 
 permissions: {}
 

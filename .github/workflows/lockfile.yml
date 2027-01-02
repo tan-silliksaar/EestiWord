@@ -3,10 +3,8 @@ name: Lockfile
 # Fails when .github/workflows/actions.lock is out of sync with the workflows, or when a locked pin
 # no longer verifies upstream, so a moved tag cannot slip a different commit into a run.
 # Docs: https://gh.io/actions-lockfile
+# Automatic runs are disabled on this fork. Only EestiWord publish runs.
 on:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

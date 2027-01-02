@@ -1,6 +1,7 @@
 //! EestiWord proofing overlay: Estonian dictionaries, Keeleabi hyphenation, paragraph
 //! language detection, and optional TartuNLP grammar.
 
+mod cache;
 mod detect;
 mod en_hyphen;
 mod en_words;
@@ -13,6 +14,11 @@ mod vabamorf;
 use wordcraft_proof::hyphen::Limits;
 use wordcraft_proof::{Issue, IssueKind, Options, ProofLang};
 
+pub use cache::{
+    cached_or_check, clear as clear_proof_cache, current_proof_engine, drop_checksums, engines_for, has_checksum, hyphen_points_for_paragraph,
+    load_json as load_proof_cache, paragraph_checksum, prune_to_checksums, remember_async, to_json as proof_cache_json,
+    to_json_for_checksums as proof_cache_json_for,
+};
 pub use detect::paragraph_lang;
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 pub use grammar::check_async;

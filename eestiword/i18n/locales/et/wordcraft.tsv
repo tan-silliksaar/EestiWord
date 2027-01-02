@@ -318,6 +318,8 @@
 	AutoSave documents you have saved in WordCraft	Salvesta EestiWordis salvestatud dokumendid automaatselt
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Automaatsalvestus ebaõnnestus: {error}. Selle uuesti sisse lülitamiseks salvesta dokument.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Automaatsalvestus pole brauseris saadaval: see ei saa sinu faile kirjutada. Salvestamine laadib alla koopia.
+	AutoSave keeps unsaved changes in this browser until you save or discard them.	Automaatsalvestus hoiab salvestamata muudatused selles brauseris, kuni salvestad või hülgad need.
+	AutoSave keeps unsaved changes in this browser until you save or discard them. Turning it off lasts for this session only.	Automaatsalvestus hoiab salvestamata muudatused selles brauseris, kuni salvestad või hülgad need. Väljalülitamine kehtib ainult selles seansis.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Automaatsalvestus hoiab ainult .docx-, .odt- ja .rtf-faile; {name} ei säilita kogu vormingut. Automaatsalvestuse sisselülitamiseks salvesta .docx-failina.
 	AutoSave saves every change to the file (needs a saved document)	Automaatsalvestus salvestab iga muudatuse faili (dokument peab olema salvestatud)
 	AutoSave writes your changes to the file a moment after you stop typing.	Automaatsalvestus kirjutab muudatused faili veidi pärast seda, kui lõpetad kirjutamise.
@@ -1050,6 +1052,7 @@
 	Editing — edit the document directly	Redigeerimine — muuda dokumenti otse
 	Edition	Väljaanne
 	Editor	Toimetaja
+	Eesti Word found changes that were not saved to a file. Restore them?	Eesti Word leidis muudatused, mida ei salvestatud faili. Kas taastada need?
 	EestiWord	EestiWord
 	EestiWord by Tan Silliksaar.\nA modified version of WordCraft, a free open-source word processor.\nBased on WordCraft by the ArtCraft team.	EestiWord, autor Tan Silliksaar.\nWordCrafti muudetud versioon, tasuta avatud lähtekoodiga tekstitöötlusprogramm.\nPõhineb ArtCrafti meeskonna WordCraftil.
 	EestiWord on GitHub	EestiWord GitHubis
@@ -2629,6 +2632,7 @@
 	Restore	Taasta
 	Restore Frame	Taasta raam
 	Restore opens an unsaved copy. Your original file stays unchanged.	Taastamine avab salvestamata koopia. Algne fail jääb muutmata.
+	Restore unsaved document?	Kas taastada salvestamata dokument?
 	Restrict\nEditing	Piira\nmuutmist
 	Restrict Editing	Piira muutmist
 	Results	Tulemused

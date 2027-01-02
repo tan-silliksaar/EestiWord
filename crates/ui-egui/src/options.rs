@@ -134,7 +134,6 @@ struct Strings {
     numerals: Vec<(String, String)>,
     numeral_id: String,
     proofing_language: String,
-    autosave_reason: String,
     /// The Initials box's placeholder: the initials an empty box falls back to (#8018).
     initials_hint: String,
 }
@@ -239,7 +238,6 @@ impl Strings {
             numerals,
             numeral_id,
             proofing_language,
-            autosave_reason: crate::AutoSaveBlock::Browser.reason().to_string(),
             initials_hint: app.session.user_initials(),
         }
     }
@@ -362,7 +360,7 @@ impl PreferencesModel for OptionsModel<'_> {
         let marks = prefs.marks;
         let protected = wordcraft_engine::cmd::protect::enforced(&app.session.doc);
         let settings = &app.session.doc.settings;
-        let browser = app.autosave_block() == Some(crate::AutoSaveBlock::Browser);
+        let browser = app.browser_saves();
         let b = |key, label, on| RowSpec::new(key, label, RowKind::Bool(on));
         let custom = |key, label| RowSpec::new(key, label, RowKind::Custom);
         #[cfg(not(target_arch = "wasm32"))]
@@ -505,11 +503,11 @@ impl PreferencesModel for OptionsModel<'_> {
         let save = page_of("save", tl!("Save"), {
             let mut groups = vec![
                 GroupSpec::new(Some(tl!("Save documents")), {
-                    // The browser can't write to the user's files, so AutoSave can't be turned on there (#176).
-                    let autosaving = !browser && app.autosave && app.autosave_choice != Some(false);
-                    let row = b("save.autosave", tl!("AutoSave documents you have saved in WordCraft"), autosaving).enabled(!browser);
+                    let autosaving =
+                        app.autosave && app.autosave_choice != Some(false) && (browser || app.autosaves() || app.autosave_block().is_none());
+                    let row = b("save.autosave", tl!("AutoSave documents you have saved in WordCraft"), autosaving).enabled(true);
                     vec![row.help(if browser {
-                        &s.autosave_reason
+                        tl!("AutoSave keeps unsaved changes in this browser until you save or discard them. Turning it off lasts for this session only.")
                     } else {
                         tl!("AutoSave writes your changes to the file a moment after you stop typing.")
                     })]
@@ -754,14 +752,12 @@ impl PreferencesModel for OptionsModel<'_> {
             ("proofing.markGrammar", Bool(v)) => self.options(json!({"markGrammar": v})),
             ("proofing.aiGrammar", Bool(v)) => self.options(json!({"aiGrammar": v})),
             ("save.autosave", Bool(v)) => {
-                if self.app.autosave_block() != Some(crate::AutoSaveBlock::Browser) {
-                    self.app.autosave = v;
-                    self.app.session.autosave = v;
-                    // The Options row clears a document opt-out so ticking it re-enables saved
-                    // documents; an opened-only file's switch approval (`Some(true)`) is kept.
-                    if v && self.app.autosave_choice == Some(false) {
-                        self.app.autosave_choice = None;
-                    }
+                self.app.autosave = v;
+                self.app.session.autosave = v;
+                // The Options row clears a document opt-out so ticking it re-enables saved
+                // documents; an opened-only file's switch approval (`Some(true)`) is kept.
+                if v && self.app.autosave_choice == Some(false) {
+                    self.app.autosave_choice = None;
                 }
             }
             ("save.removePersonalInfo", Bool(v)) => self.run("file.privacyOptions", json!({"removePersonalInfo": v})),

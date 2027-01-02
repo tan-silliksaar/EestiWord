@@ -97,7 +97,10 @@ These are the EestiWord changes currently applied on top of WordCraft.
 - Vabamorf is loaded at runtime from the published WASM module; it is not bundled in this repository.
 - Bring-your-own-key proofreading sends one JSON prompt that asks for issues and the paragraph language. The detected language is shown under the AI options and on the status bar.
 - The web app page title is Eesti Word. Published favicon, JavaScript and WebAssembly files use the `eestiword-` prefix.
-- A push to `main` builds the web app and marketing site and uploads them to Bunny storage at `eestiword`. The marketing `index.html` is stored as `home.html`. The `vabamorf/` folder in that storage is left unchanged.
+- Other GitHub Actions are disabled. A push to `main` builds the web app and marketing site and uploads them to Bunny storage at `eestiword`. The marketing `index.html` is stored as `home.html`. The `vabamorf/` folder in that storage is left unchanged.
+- Proofing and hyphenation results are cached by paragraph checksum and engine, and saved in a DOCX custom XML part in the `urn:eestiword:proof` namespace. Reopening the document reuses unchanged paragraphs. Saving drops checksums that are gone and keeps results from other engines.
+- The installed web app manifest registers every file extension the app opens.
+- Browser AutoSave is on by default and writes the open document to IndexedDB. Turning it off lasts for the session only. Closing asks to save; declining clears the draft. After a crash, the app asks to restore unless an installed app opens a different file. Saving a file clears the draft.
 
 ### README
 

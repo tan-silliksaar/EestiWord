@@ -797,11 +797,11 @@ impl WordApp {
 
     /// Why AutoSave can't cover the document, or `None` when it can: it writes only a file the
     /// user saved to in this session or explicitly enabled after opening it from disk. The format
-    /// must keep everything, and AutoSave never writes in the browser
-    /// (a page can't write to the user's files; saving there is a download, #176).
+    /// must keep everything. In the browser, AutoSave writes the open document to IndexedDB
+    /// instead of a file on disk.
     pub fn autosave_block(&self) -> Option<AutoSaveBlock> {
         if self.browser_saves() {
-            return Some(AutoSaveBlock::Browser);
+            return None;
         }
         let Some(path) = &self.session.path else { return Some(AutoSaveBlock::Unsaved) };
         if !keeps_everything(&path.to_string_lossy()) {
@@ -837,7 +837,10 @@ impl WordApp {
             Some(Value::Bool(on)) => *on,
             Some(_) => return Err("`value` must be true or false".into()),
         };
-        if on && let Some(block) = self.autosave_switch_block() {
+        if on
+            && !self.browser_saves()
+            && let Some(block) = self.autosave_switch_block()
+        {
             return Err(block.reason());
         }
         self.autosave_choice = Some(on);
@@ -851,6 +854,9 @@ impl WordApp {
     /// It never writes over the file once another program has changed it (#7069): that is such a
     /// failure, and the user decides by saving (or reopening the file).
     pub(crate) fn autosave_tick(&mut self, now: f64) {
+        if self.browser_saves() {
+            return;
+        }
         if self.autosaves() && self.session.dirty && now - self.last_autosave > 2500.0 && self.canvas.glide.since_restart_ms(now) > 1500.0 {
             self.last_autosave = now;
             if let Err(e) = self.session.run("file.save", &json!({"ifUnchanged": true})) {

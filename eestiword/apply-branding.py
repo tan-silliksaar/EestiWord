@@ -156,6 +156,11 @@ def update_attribution() -> None:
         "| `eestiword/web/icons/icon-192.png` | Tan Silliksaar | rendered from `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | 192 px PWA icon |",
         "| `eestiword/web/icons/icon-512.png` | Tan Silliksaar | rendered from `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | 512 px PWA icon |",
         "| `eestiword/web/icons/icon-512-maskable.png` | Tan Silliksaar | rendered from `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Maskable 512 px PWA icon |",
+        "| `apps/wordcraft-web/icons/icon.svg` | Tan Silliksaar | copy of `eestiword/web/icon.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Installable web app icon |",
+        "| `apps/wordcraft-web/icons/apple-touch-icon.png` | Tan Silliksaar | copy of `eestiword/web/icons/apple-touch-icon.png` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Apple touch icon for the installable web app |",
+        "| `apps/wordcraft-web/icons/icon-192.png` | Tan Silliksaar | copy of `eestiword/web/icons/icon-192.png` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | 192 px PWA icon |",
+        "| `apps/wordcraft-web/icons/icon-512.png` | Tan Silliksaar | copy of `eestiword/web/icons/icon-512.png` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | 512 px PWA icon |",
+        "| `apps/wordcraft-web/icons/icon-512-maskable.png` | Tan Silliksaar | copy of `eestiword/web/icons/icon-512-maskable.png` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Maskable 512 px PWA icon |",
         "| `eestiword/www/logo.svg` | Tan Silliksaar | copy of `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Marketing-site logo for www.eestiword.ee |",
     ]
     extra.extend(

@@ -92,6 +92,7 @@ pub(super) fn hyphen_glyph(pl: &ParaLayout, style: u32, cache: &mut Vec<(u32, u3
 /// paragraph's text.
 pub(super) fn hyphenation_points(
     text: &str,
+    para_text: &str,
     to_para: impl Fn(usize) -> Option<usize>,
     pl: &ParaLayout,
     auto: bool,
@@ -122,7 +123,8 @@ pub(super) fn hyphenation_points(
                         let first = w.chars().next().map_or(1, char::len_utf8);
                         let lang = to_para(a + first).map(|e| lang_at(runs, e.saturating_sub(first))).unwrap_or_default();
                         let offs: Vec<usize> = w.char_indices().map(|(o, _)| o).collect();
-                        for pt in wordcraft_eesti_proof::hyphen_points_in(w, &lim, lang) {
+                        let checksum = wordcraft_eesti_proof::paragraph_checksum(para_text);
+                        for pt in wordcraft_eesti_proof::hyphen_points_for_paragraph(&checksum, para_text, w, &lim, lang) {
                             if let Some(o) = offs.get(pt) {
                                 bytes.push(a + o);
                             }

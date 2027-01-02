@@ -1,0 +1,45 @@
+{
+  "name": "Eesti Word",
+  "short_name": "Eesti Word",
+  "description": "Eesti Word word processor",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e6e6e6",
+  "theme_color": "#1f4b99",
+  "lang": "et",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+        "application/vnd.ms-word.document.macroEnabled.12": [".docm"],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.template": [".dotx"],
+        "application/vnd.ms-word.template.macroEnabled.12": [".dotm"],
+        "application/msword": [".doc", ".dot"],
+        "text/plain": [".txt"],
+        "text/markdown": [".md", ".markdown"],
+        "text/html": [".html", ".htm"],
+        "message/rfc822": [".mht", ".mhtml"],
+        "application/rtf": [".rtf"],
+        "text/rtf": [".rtf"],
+        "application/vnd.oasis.opendocument.text": [".odt"],
+        "application/vnd.oasis.opendocument.text-template": [".ott"],
+        "application/vnd.oasis.opendocument.text-flat-xml": [".fodt"],
+        "application/x-tex": [".tex", ".latex", ".ltx"],
+        "application/xml": [".xml"],
+        "text/xml": [".xml"],
+        "application/json": [".json", ".wcraft.json"]
+      }
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}

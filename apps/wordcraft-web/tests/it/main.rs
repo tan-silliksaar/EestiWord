@@ -1,9 +1,18 @@
 //! Native checks of the browser-free parts of the web app.
 
+#[path = "../../src/autosave.rs"]
+mod autosave;
 #[path = "../../src/web/local_font_status.rs"]
 mod local_font_status;
 
+use autosave::should_ask_restore;
 use local_font_status::{LocalFontStatus, local_font_status};
+
+#[test]
+fn restore_asks_unless_an_installed_app_opens_a_different_file() {
+    assert!(should_ask_restore(None, Some("a.docx"), Some("a.docx"), true));
+    assert!(!should_ask_restore(Some("b.docx"), Some("a.docx"), Some("a.docx"), true));
+}
 
 #[test]
 fn only_a_fully_examined_duplicate_list_is_all_available() {

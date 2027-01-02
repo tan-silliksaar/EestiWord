@@ -3,17 +3,9 @@ name: WordCraft release-ref nightly signer
 # Enabled for supervised manual dispatch on the dedicated nightly-signer branch, which only ever
 # fast-forwards to reviewed main commits (never the stable release branch).
 # A reusable callee does not change context; this must be a real top-level signer-branch dispatch.
+# Automatic runs are disabled on this fork. Only EestiWord publish runs.
 on:
   workflow_dispatch:
-    inputs:
-      producer_run_id:
-        description: Exact untrusted producer Actions run ID
-        required: true
-        type: string
-      producer_run_attempt:
-        description: Exact untrusted producer Actions run attempt
-        required: true
-        type: string
 
 permissions: {}
 

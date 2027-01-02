@@ -25,6 +25,7 @@ use wordcraft_ui_egui::{Services, WordApp};
 use crate::copy_formats::{Copy, Writes};
 
 mod font_store;
+mod idb;
 mod local_font_status;
 const CANVAS_ID: &str = "wordcraft_canvas";
 const LOADING_ID: &str = "wordcraft_loading";
@@ -132,7 +133,7 @@ pub fn start() {
                     let requests = crate::api::install(ctx.clone());
                     let mut app =
                         WordApp::new(session, services).with_host(host).with_settings(settings.clone()).with_control(ControlChannel::new(requests));
-                    app.autosave = false;
+                    app.autosave = true;
                     app.tell_about_font_downloads();
                     // The first blank document, like every other: the Normal template's formatting
                     // (#4237), on the paper of the region chosen in File › Options, else the
@@ -155,7 +156,27 @@ pub fn start() {
                         crate::host::Bridge::set_author(&mut app, &name);
                         author = crate::prefs::HostAuthor::new(&app.session.author, &own);
                     }
-                    Ok(Box::new(WebShell { app, sender, messages, settings, author }))
+                    let restore = Rc::new(RefCell::new(None));
+                    let launched = Rc::new(RefCell::new(Vec::new()));
+                    let launch_ready = Rc::new(Cell::new(true));
+                    load_restore(restore.clone(), waker(&ctx));
+                    listen_for_launch_files(launched.clone(), launch_ready.clone(), waker(&ctx));
+                    Ok(Box::new(WebShell {
+                        app,
+                        sender,
+                        messages,
+                        settings,
+                        author,
+                        restore,
+                        launched,
+                        launch_ready,
+                        restore_prompt: false,
+                        restore_dialog: None,
+                        last_autosave: 0.0,
+                        last_dirty: false,
+                        had_document: false,
+                        opened_path: None,
+                    }))
                 }),
             )
             .await;
@@ -269,6 +290,15 @@ struct WebShell {
     settings: SharedSettings<Prefs>,
     /// Set when a host page named the user: its name is not kept in the stored preferences.
     author: Option<crate::prefs::HostAuthor>,
+    restore: Rc<RefCell<Option<idb::Draft>>>,
+    launched: Rc<RefCell<Vec<(String, Vec<u8>)>>>,
+    launch_ready: Rc<Cell<bool>>,
+    restore_prompt: bool,
+    restore_dialog: Option<craft::ui::dialog::DialogId>,
+    last_autosave: f64,
+    last_dirty: bool,
+    had_document: bool,
+    opened_path: Option<String>,
 }
 
 impl eframe::App for WebShell {
@@ -283,7 +313,12 @@ impl eframe::App for WebShell {
         if COPY_FAILED.replace(false) {
             self.app.status(wordcraft_ui_egui::i18n::t("Couldn't copy to the clipboard. Try again; after a Cut, undo it first.").to_string());
         }
+        self.take_launched_files();
+        self.note_opened_path();
+        self.maybe_offer_restore();
         self.app.logic(ctx);
+        self.clear_draft_if_closed();
+        self.autosave_draft();
         if let Some(author) = &self.author {
             author.keep_own_author(&self.settings);
         }
@@ -314,6 +349,137 @@ impl eframe::App for WebShell {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         // No `embed::before_ui`: it fits and routes a native window, and the page's canvas is neither.
         self.app.ui(ui);
+        self.poll_restore_prompt();
+    }
+}
+
+impl WebShell {
+    fn take_launched_files(&mut self) {
+        let files = std::mem::take(&mut *self.launched.borrow_mut());
+        for (name, bytes) in files {
+            self.opened_path = Some(name.clone());
+            let data = wordcraft_engine::cmd::insert::base64_encode(&bytes);
+            if let Err(e) = self.app.run("file.open", serde_json::json!({"path": name, "data": data})) {
+                self.app.status(e);
+            }
+        }
+    }
+
+    fn note_opened_path(&mut self) {
+        if let Some(path) = &self.app.session.path {
+            self.opened_path = Some(path.to_string_lossy().into_owned());
+        }
+    }
+
+    fn maybe_offer_restore(&mut self) {
+        if self.restore_prompt || !self.launch_ready.get() {
+            return;
+        }
+        let Some(draft) = self.restore.borrow().clone() else { return };
+        if crate::autosave::should_ask_restore(self.opened_path.as_deref(), Some(draft.path.as_str()), Some(draft.name.as_str()), installed_app()) {
+            let prompt = craft::ui::dialog::StandardPrompt::custom(wordcraft_ui_egui::i18n::t(
+                "Eesti Word found changes that were not saved to a file. Restore them?",
+            ))
+            .title(wordcraft_ui_egui::i18n::t("Restore unsaved document?"))
+            .button(craft::ui::dialog::PromptChoice::Proceed, wordcraft_ui_egui::i18n::t("Restore"))
+            .button(craft::ui::dialog::PromptChoice::Alternate, wordcraft_ui_egui::i18n::t("Discard"));
+            self.restore_dialog = Some(self.app.dialog_host.open(prompt));
+            self.restore_prompt = true;
+        } else {
+            self.restore.borrow_mut().take();
+        }
+    }
+
+    fn poll_restore_prompt(&mut self) {
+        let Some(id) = self.restore_dialog else { return };
+        let Some(result) = self.app.dialog_host.take_by_id::<craft::ui::dialog::StandardPrompt>(id) else { return };
+        self.restore_dialog = None;
+        self.restore_prompt = false;
+        match result {
+            craft::ui::dialog::DialogResult::Ok(answer) if answer.choice == craft::ui::dialog::PromptChoice::Proceed => {
+                if let Some(draft) = self.restore.borrow_mut().take() {
+                    let data = wordcraft_engine::cmd::insert::base64_encode(&draft.bytes);
+                    let name = if draft.name.is_empty() { "Document.docx".into() } else { draft.name };
+                    if let Err(e) = self.app.run("file.open", serde_json::json!({"path": name, "data": data})) {
+                        self.app.status(e);
+                    } else {
+                        self.app.session.dirty = true;
+                        if !draft.path.is_empty() {
+                            self.app.session.path = Some(draft.path.into());
+                        }
+                    }
+                }
+            }
+            craft::ui::dialog::DialogResult::Ok(answer) if answer.choice == craft::ui::dialog::PromptChoice::Alternate => {
+                self.restore.borrow_mut().take();
+                if crate::autosave::should_clear_draft(false, true) {
+                    wasm_bindgen_futures::spawn_local(async {
+                        let _ = idb::clear().await;
+                    });
+                }
+            }
+            _ => {
+                self.restore.borrow_mut().take();
+            }
+        }
+    }
+
+    fn autosave_draft(&mut self) {
+        if !self.app.has_document() {
+            return;
+        }
+        let dirty = self.app.session.dirty;
+        if crate::autosave::should_clear_draft(self.last_dirty && !dirty, false) {
+            wasm_bindgen_futures::spawn_local(async {
+                let _ = idb::clear().await;
+            });
+        }
+        self.last_dirty = dirty;
+        if !self.app.autosaves() {
+            if dirty {
+                wasm_bindgen_futures::spawn_local(async {
+                    let _ = idb::clear().await;
+                });
+            }
+            return;
+        }
+        if !dirty {
+            return;
+        }
+        let stamp = js_sys::Date::now();
+        if stamp - self.last_autosave < 1500.0 {
+            return;
+        }
+        self.last_autosave = stamp;
+        let name = self
+            .app
+            .session
+            .path
+            .as_ref()
+            .and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()))
+            .unwrap_or_else(|| "Document.docx".into());
+        let path = self.app.session.path.as_ref().map(|p| p.to_string_lossy().into_owned()).unwrap_or_else(|| name.clone());
+        match wordcraft_engine::io::save_bytes("Document.docx", &self.app.session.doc) {
+            Ok(bytes) => {
+                let draft = idb::Draft { name, path, bytes };
+                wasm_bindgen_futures::spawn_local(async move {
+                    if let Err(e) = idb::put(&draft).await {
+                        log::warn!("autosave: {e}");
+                    }
+                });
+            }
+            Err(e) => log::warn!("autosave serialize: {e}"),
+        }
+    }
+
+    fn clear_draft_if_closed(&mut self) {
+        let open = self.app.has_document();
+        if crate::autosave::should_clear_draft(false, self.had_document && !open) {
+            wasm_bindgen_futures::spawn_local(async {
+                let _ = idb::clear().await;
+            });
+        }
+        self.had_document = open;
     }
 }
 
@@ -555,6 +721,95 @@ fn guard_unload(dirty: Rc<Cell<bool>>, files: Arc<BrowserFiles>) -> Result<(), S
     // The listener lives as long as the page.
     on_unload.forget();
     Ok(())
+}
+
+fn installed_app() -> bool {
+    web_sys::window().and_then(|w| w.match_media("(display-mode: standalone)").ok().flatten()).is_some_and(|m| m.matches())
+}
+
+fn load_restore(slot: Rc<RefCell<Option<idb::Draft>>>, wake: impl Fn() + 'static) {
+    wasm_bindgen_futures::spawn_local(async move {
+        match idb::get().await {
+            Ok(draft) => {
+                *slot.borrow_mut() = draft;
+                wake();
+            }
+            Err(e) => log::warn!("autosave restore: {e}"),
+        }
+    });
+}
+
+fn listen_for_launch_files(slot: Rc<RefCell<Vec<(String, Vec<u8>)>>>, ready: Rc<Cell<bool>>, wake: impl Fn() + Send + Sync + Clone + 'static) {
+    let Some(window) = web_sys::window() else {
+        ready.set(true);
+        return;
+    };
+    let queue = js_sys::Reflect::get(&window, &"launchQueue".into()).unwrap_or(wasm_bindgen::JsValue::UNDEFINED);
+    if queue.is_undefined() || queue.is_null() {
+        ready.set(true);
+        return;
+    }
+    let set_consumer = js_sys::Reflect::get(&queue, &"setConsumer".into()).ok().and_then(|v| v.dyn_into::<js_sys::Function>().ok());
+    let Some(set_consumer) = set_consumer else {
+        ready.set(true);
+        return;
+    };
+    // A normal tab can expose `launchQueue` without ever calling the consumer.
+    // Restore must not wait for that; only an in-flight file read holds it back.
+    ready.set(true);
+    let pending = Rc::new(Cell::new(0u32));
+    let on_launch = wasm_bindgen::closure::Closure::<dyn FnMut(wasm_bindgen::JsValue)>::new(move |params: wasm_bindgen::JsValue| {
+        let files = js_sys::Reflect::get(&params, &"files".into()).ok().map(|v| js_sys::Array::from(&v)).unwrap_or_default();
+        if files.length() == 0 {
+            ready.set(true);
+            wake();
+            return;
+        }
+        ready.set(false);
+        pending.set(pending.get().saturating_add(files.length()));
+        for handle in files.iter() {
+            let slot = slot.clone();
+            let wake = wake.clone();
+            let ready = ready.clone();
+            let pending = pending.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let finish = || {
+                    pending.set(pending.get().saturating_sub(1));
+                    if pending.get() == 0 {
+                        ready.set(true);
+                    }
+                    wake();
+                };
+                let get_file = js_sys::Reflect::get(&handle, &"getFile".into()).ok().and_then(|v| v.dyn_into::<js_sys::Function>().ok());
+                let Some(get_file) = get_file else {
+                    finish();
+                    return;
+                };
+                let Ok(promise) = get_file.call0(&handle) else {
+                    finish();
+                    return;
+                };
+                let Ok(file_val) = wasm_bindgen_futures::JsFuture::from(js_sys::Promise::from(promise)).await else {
+                    finish();
+                    return;
+                };
+                let Ok(file) = file_val.dyn_into::<web_sys::File>() else {
+                    finish();
+                    return;
+                };
+                let name = file.name();
+                let Ok(buf) = wasm_bindgen_futures::JsFuture::from(file.array_buffer()).await else {
+                    finish();
+                    return;
+                };
+                let bytes = js_sys::Uint8Array::new(&buf).to_vec();
+                slot.borrow_mut().push((name, bytes));
+                finish();
+            });
+        }
+    });
+    let _ = set_consumer.call1(&queue, on_launch.as_ref());
+    on_launch.forget();
 }
 
 fn local_storage() -> Option<web_sys::Storage> {

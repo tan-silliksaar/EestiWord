@@ -471,13 +471,14 @@ pub fn to_shared_model(source: &wordcraft_doc::Document) -> Result<craft_wordmod
     if let Some(fit) = &source.fit_state {
         keep_store(&mut document, crate::fit::PART, crate::fit::write(fit)?);
     }
+    crate::proof_cache::attach_store(&mut document, source);
 
     Ok(document)
 }
 
 /// Adds one of our own custom XML stores to the package: its bytes as a passthrough part, and the
 /// relationship that reaches it from the package and the main document, so the reader finds it.
-fn keep_store(document: &mut craft_wordmodel::Document, part: &str, xml: Vec<u8>) {
+pub(crate) fn keep_store(document: &mut craft_wordmodel::Document, part: &str, xml: Vec<u8>) {
     const CUSTOM_XML_ROOTS: &str = "wordcraft:customXml.roots";
     const EMBEDDED_PARTS: &str = "wordcraft:embedded.parts";
     document.passthrough.insert(part.into(), Arc::new(xml));
