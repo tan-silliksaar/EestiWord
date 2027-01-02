@@ -122,7 +122,7 @@ pub(super) fn hyphenation_points(
                         let first = w.chars().next().map_or(1, char::len_utf8);
                         let lang = to_para(a + first).map(|e| lang_at(runs, e.saturating_sub(first))).unwrap_or_default();
                         let offs: Vec<usize> = w.char_indices().map(|(o, _)| o).collect();
-                        for pt in wordcraft_proof::hyphen::hyphen_points_in(w, &lim, lang) {
+                        for pt in wordcraft_eesti_proof::hyphen_points_in(w, &lim, lang) {
                             if let Some(o) = offs.get(pt) {
                                 bytes.push(a + o);
                             }

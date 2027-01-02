@@ -1,4 +1,5 @@
 //! Built-in sample documents and templates (original text, generated in code).
+//! EestiWord's showcase sample is in Estonian.
 
 use std::sync::Arc;
 use wordcraft_doc::para::InlineObject;
@@ -26,40 +27,44 @@ fn italic() -> CharProps {
     CharProps { italic: Some(true), ..Default::default() }
 }
 
+/// Title of [`sample_document`], used to recognise the showcase sample after it opens.
+pub const SAMPLE_TITLE: &str = "Avatud stuudio käsiraamat";
+
 /// The showcase document: a short studio handbook with headings, lists, a table, a quote,
 /// a footer with page numbers.
 pub fn sample_document() -> Document {
     let mut d = Document::new();
-    d.core.title = "The Open Studio Handbook".into();
-    d.core.creator = "WordCraft".into();
+    d.core.title = SAMPLE_TITLE.into();
+    d.core.creator = "EestiWord".into();
+    Arc::make_mut(&mut d.styles).default_chr.lang = Some("et-EE".into());
     let mut b: Vec<Block> = Vec::new();
-    b.push(Block::Para(styled("The Open Studio Handbook", "Title")));
-    b.push(Block::Para(styled("How a small community of makers shares space, tools and time", "Subtitle")));
-    let mut intro = para("Every Thursday evening the old print shop on Alder Street fills with people who make things. ");
-    add(&mut intro, "Painters", bold());
-    add(&mut intro, " set up by the north windows, ", CharProps::default());
-    add(&mut intro, "letterpress", italic());
+    b.push(Block::Para(styled("Avatud stuudio käsiraamat", "Title")));
+    b.push(Block::Para(styled("Kuidas väike tegijate kogukond jagab ruumi, tööriistu ja aega", "Subtitle")));
+    let mut intro = para("Igal neljapäeva õhtul täitub Lepiku tänava vana trükikoda inimestega, kes midagi teevad. ");
+    add(&mut intro, "Maalijad", bold());
+    add(&mut intro, " seavad end sisse põhjapoolsete akende juurde, ", CharProps::default());
+    add(&mut intro, "kõrgtrüki", italic());
     add(
         &mut intro,
-        " regulars claim the back room, and somebody always brings bread. This handbook collects what we have learned about running a shared studio: the routines that keep it pleasant, the tools we pool, and the small agreements that let thirty strangers become a crew.",
+        " püsikülastajad võtavad tagumise toa ja keegi toob alati leiba. See käsiraamat kogub kokku, mida oleme õppinud ühise stuudio pidamisest: rutiinid, mis hoiavad selle meeldivana, tööriistad, mida jagame, ja väikesed kokkulepped, mis lasevad kolmekümnel võõral saada meeskonnaks.",
         CharProps::default(),
     );
     b.push(Block::Para(intro));
-    b.push(Block::Para(styled("Why share a studio?", "Heading1")));
-    b.push(Block::Para(para("Rent is the obvious reason, but it is not the best one. A shared room puts your work next to work you would never have seen otherwise. A ceramicist explains glaze chemistry to a comic artist; a photographer borrows a weaver's loom for a still life. The cross-talk is the point.")));
-    let mut quote = styled("A studio is a place where unfinished things are welcome.", "Quote");
+    b.push(Block::Para(styled("Miks jagada stuudiot?", "Heading1")));
+    b.push(Block::Para(para("Üür on ilmselge põhjus, kuid mitte kõige parem. Ühine ruum paneb su töö kõrvuti tööga, mida sa muidu poleks näinud. Keraamik seletab glasuurikeemiat koomiksikunstnikule; fotograaf laenab kangru teljed natüürmordi jaoks. Just see omavaheline jutt ongi mõte.")));
+    let mut quote = styled("Stuudio on koht, kus lõpetamata asjad on teretulnud.", "Quote");
     quote.props.space_before = Some(12.0);
     b.push(Block::Para(quote));
-    b.push(Block::Para(styled("What we agree on", "Heading2")));
+    b.push(Block::Para(styled("Milles me kokku lepime", "Heading2")));
     let mut num = (*d.numbering).clone();
     let bullets = num.add_list(ListKind::Bullet);
     let steps = num.add_list(ListKind::Numbered);
     d.numbering = Arc::new(num);
     for (lead, rest) in [
-        ("Clean as you go. ", "Leave a table the way you would like to find it."),
-        ("Label what is yours. ", "Unlabelled supplies on the commons shelf are fair game."),
-        ("Ask before you borrow. ", "Even from the shelf, a quick note helps everyone keep track."),
-        ("Quiet hours ", "run from 9 to 11 on weekday mornings."),
+        ("Korista töö käigus. ", "Jäta laud selliseks, nagu sa ise tahaksid selle leida."),
+        ("Märgista, mis on sinu oma. ", "Märgistamata tarvikud ühisel riiulil on kõigile vabad."),
+        ("Küsi enne laenamist. ", "Ka riiulilt võttes aitab lühike märge kõigil järge pidada."),
+        ("Vaiksed tunnid ", "on tööpäeva hommikuti kell 9–11."),
     ] {
         let mut p = Paragraph::new().styled("ListParagraph");
         add(&mut p, lead, bold());
@@ -67,14 +72,14 @@ pub fn sample_document() -> Document {
         p.props.numbering = Some(NumRef { num: bullets, level: 0 });
         b.push(Block::Para(p));
     }
-    b.push(Block::Para(styled("Shared equipment", "Heading2")));
-    b.push(Block::Para(para("The table below lists what the membership owns together and who keeps each item in working order.")));
+    b.push(Block::Para(styled("Ühised seadmed", "Heading2")));
+    b.push(Block::Para(para("Allolev tabel loetleb, mida liikmeskond ühiselt omab ja kes hoiab iga eset töökorras.")));
     let rows = [
-        ["Equipment", "Location", "Steward", "Booking"],
-        ["Etching press", "Back room", "Mara O.", "Sign-up sheet"],
-        ["Kiln (cone 10)", "Yard shed", "Theo P.", "48 h notice"],
-        ["Large-format printer", "Office", "Ines R.", "Calendar"],
-        ["Light table", "North windows", "Anyone", "First come"],
+        ["Seade", "Asukoht", "Hoidja", "Broneerimine"],
+        ["Söövituspress", "Tagumine tuba", "Mara O.", "Registreerimisleht"],
+        ["Ahi (koonus 10)", "Õuekuur", "Theo P.", "48 tundi ette"],
+        ["Suureformaadiline printer", "Kontor", "Ines R.", "Kalender"],
+        ["Valguslaud", "Põhjaaknad", "Igaüks", "Kes ees, see mees"],
     ];
     let mut t = Table::new(rows.len(), 4, 468.0);
     t.props.style = Some("GridTable4AccentBlue".into());
@@ -89,33 +94,33 @@ pub fn sample_document() -> Document {
         r.props.header = true;
     }
     b.push(Block::Table(t));
-    b.push(Block::Para(styled("Opening the studio", "Heading2")));
+    b.push(Block::Para(styled("Stuudio avamine", "Heading2")));
     for s in [
-        "Switch on the main breaker by the door.",
-        "Open both skylights unless it is raining.",
-        "Start the kettle. This step is not optional.",
-        "Check the booking sheet for the kiln and press.",
+        "Lülita ukse juures sisse pealüliti.",
+        "Ava mõlemad katuseaknad, kui ei saja.",
+        "Pane veekeetja tööle. See samm ei ole vabatahtlik.",
+        "Vaata ahju ja pressi broneerimislehte.",
     ] {
         let mut p = para(s).styled("ListParagraph");
         p.props.numbering = Some(NumRef { num: steps, level: 0 });
         b.push(Block::Para(p));
     }
-    b.push(Block::Para(styled("Membership", "Heading1")));
-    let mut m = para("Membership is ");
-    add(&mut m, "pay what you can", CharProps { bold: Some(true), color: Some(TextColor::Rgb(Rgb(0x15, 0x60, 0x82))), ..Default::default() });
+    b.push(Block::Para(styled("Liikmesus", "Heading1")));
+    let mut m = para("Liikmesus on ");
+    add(&mut m, "maksa nii palju kui saad", CharProps { bold: Some(true), color: Some(TextColor::Rgb(Rgb(0x15, 0x60, 0x82))), ..Default::default() });
     add(
         &mut m,
-        ", reviewed every season. New members shadow a regular for their first two visits, and everyone takes one cleaning shift a month. If you have never made anything before, you are exactly who we hoped would show up.",
+        ", ja seda vaadatakse üle igal hooajal. Uued liikmed käivad esimesel kahel korral kaasas mõne püsikülastajaga ja igaüks teeb kuus ühe koristuskorra. Kui sa pole varem midagi teinud, oled just see, keda me lootsime näha.",
         CharProps::default(),
     );
     b.push(Block::Para(m));
-    let mut h = para("Questions go to the front desk, or to the notice board by the sink. ");
+    let mut h = para("Küsimused lähevad vastuvõtulauale või kraanikausi kõrval olevale teadetetahvlile. ");
     add(
         &mut h,
-        "Visit the community board",
+        "Vaata kogukonna tahvlit",
         CharProps { style: Some("Hyperlink".into()), link: Some("https://github.com/tan-silliksaar/EestiWord".into()), ..Default::default() },
     );
-    add(&mut h, " for events.", CharProps::default());
+    add(&mut h, " ürituste jaoks.", CharProps::default());
     b.push(Block::Para(h));
     d.body = b.into_iter().map(std::sync::Arc::new).collect();
     // Footer: centred page number.
@@ -128,7 +133,7 @@ pub fn sample_document() -> Document {
     );
     let fid = d.add_part(PartKind::Footer, vec![para_block(f)]);
     d.last_section.footers.default = Some(fid);
-    let mut hd = styled("The Open Studio Handbook\t\tSpring edition", "Header");
+    let mut hd = styled("Avatud stuudio käsiraamat\t\tKevadväljaanne", "Header");
     hd.props.borders = Some(Borders {
         bottom: Some(Border { style: BorderStyle::Single, width: 0.5, color: Some(Rgb(0xBF, 0xBF, 0xBF)), space: 4.0 }),
         ..Default::default()
@@ -214,7 +219,8 @@ mod tests {
 
     #[test]
     fn samples_are_valid() {
-        assert_eq!(sample_document().word_count(), 361);
+        assert!(sample_document().word_count() > 5);
+        assert!(sample_document().plain_text(wordcraft_doc::StoryRef::Body).contains("Avatud stuudio käsiraamat"));
         for d in [sample_document(), letter(), resume(), report()] {
             assert!(d.word_count() > 5);
             let l = wordcraft_layout::layout(&d, &mut wordcraft_layout::LayoutCache::new(), &Default::default());

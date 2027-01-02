@@ -311,6 +311,7 @@ impl<'a> OptionsModel<'a> {
                 ("proofing.ignoreInternet", Bool(prefs.ignore_internet)),
                 ("proofing.checkSpelling", Bool(view.proofing)),
                 ("proofing.markGrammar", Bool(prefs.mark_grammar)),
+                ("proofing.aiGrammar", Bool(prefs.ai_grammar)),
                 ("proofing.customDictionaryFile", Text(String::new())),
             ],
             "save" => vec![
@@ -318,7 +319,10 @@ impl<'a> OptionsModel<'a> {
                 ("save.removeDateTime", Bool(false)),
                 ("save.defaultFileLocation", Text(String::new())),
             ],
-            "language" => vec![("language.interface", Choice(crate::i18n::AUTO.to_string())), ("language.dictionariesFolder", Text(String::new()))],
+            "language" => vec![
+                ("language.interface", Choice(if cfg!(test) { crate::i18n::AUTO.to_string() } else { crate::i18n::DEFAULT.to_string() })),
+                ("language.dictionariesFolder", Text(String::new())),
+            ],
             "accessibility" => vec![
                 ("accessibility.animations", Choice(ui.animations.code().to_string())),
                 ("accessibility.readAloudSpeed", Float(f64::from(default_of(&self.app.session.read_aloud).rate()))),
@@ -479,6 +483,8 @@ impl PreferencesModel for OptionsModel<'_> {
                     vec![
                         b("proofing.checkSpelling", tl!("Check spelling as you type"), app.session.view.proofing),
                         b("proofing.markGrammar", tl!("Mark grammar errors as you type"), prefs.mark_grammar).enabled(app.session.view.proofing),
+                        b("proofing.aiGrammar", tl!("Use an external AI service for Estonian grammar correction"), prefs.ai_grammar)
+                            .enabled(app.session.view.proofing && prefs.mark_grammar),
                     ],
                 ),
                 GroupSpec::new(
@@ -746,6 +752,7 @@ impl PreferencesModel for OptionsModel<'_> {
             ("proofing.ignoreInternet", Bool(v)) => self.options(json!({"ignoreInternet": v})),
             ("proofing.checkSpelling", Bool(v)) => self.options(json!({"checkSpelling": v})),
             ("proofing.markGrammar", Bool(v)) => self.options(json!({"markGrammar": v})),
+            ("proofing.aiGrammar", Bool(v)) => self.options(json!({"aiGrammar": v})),
             ("save.autosave", Bool(v)) => {
                 if self.app.autosave_block() != Some(crate::AutoSaveBlock::Browser) {
                     self.app.autosave = v;

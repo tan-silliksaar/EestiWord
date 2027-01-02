@@ -676,6 +676,12 @@ pub fn proofable(tag: &str) -> bool {
 /// language craft-proof has no rules of its own for (`ProofLang::Pack`: Japanese, Chinese,
 /// Thai…) when no pack for it is available either, as no Hunspell dictionary may exist at all.
 pub fn missing_dictionary(tag: Option<&str>) -> Option<&'static str> {
+    if tag.is_some_and(|t| {
+        let t = t.to_ascii_lowercase();
+        t == "et" || t.starts_with("et-")
+    }) {
+        return None;
+    }
     let name = wordcraft_proof::missing_dictionary(tag)?;
     let lang = wordcraft_proof::ProofLang::from_tag(tag);
     if lang.pack_locale().is_some() && !has_pack_for_tag(tag.unwrap_or("")) {

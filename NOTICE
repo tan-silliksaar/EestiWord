@@ -7,6 +7,14 @@ This distribution keeps WordCraft's MIT OR Apache-2.0 license and the notices
 below. ArtCraft trademarks and brand files from docs/brand/ are not included,
 as required for modified versions.
 
+EestiWord language data
+- Estonian word lists `eestiword/language-data/et/` (lemmad.txt, vormid.txt, silbitus.dic) —
+  Eesti Keele Instituut, https://arhiiv.eki.ee/tarkvara/wordlist/, EKI licence / CC BY 4.0.
+  See `eestiword/language-data/et/LICENSE.txt`.
+- English word list and hyphenation patterns `eestiword/language-data/en/` — Aspell/SCOWL
+  en_US list (Kevin Atkinson) and Keeleabi English hyphenation data.
+  See `eestiword/language-data/en/LICENSE.txt`.
+
 ----- Original WordCraft NOTICE -----
 
 WordCraft

@@ -26,6 +26,7 @@ mod paragraph;
 mod paste_special;
 mod phonetic;
 pub(crate) mod prompts;
+pub(crate) mod proof_tools;
 mod search_commands;
 pub(crate) mod set_default;
 mod simple_forms;
@@ -80,6 +81,7 @@ fn route(app: &mut WordApp, name: &str, params: &Value, parent: Option<DialogId>
         }
         "wordCount" | "zoom" => dialogs_view::open(app, name, params, parent),
         "tableProperties" | "customProperties" => forms::open(app, name, params, parent),
+        "proofTools" => proof_tools::open(app, name, params, parent),
         "lineNumbers" | "hyphenation" | "manualHyphenation" | "language" | "envelopes" | "labels" | "tableFormula" | "tableSort" | "splitCells"
         | "textToTable" | "tableToText" | "pictureSize" | "pageNumbers" => dialogs_layout::open(app, name, params, parent),
         "caption" | "captionNumbering" | "newLabel" | "crossReference" | "index" | "markEntry" | "toc" | "tocOptions" | "tocStyles"

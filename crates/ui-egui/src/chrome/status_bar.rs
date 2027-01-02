@@ -167,27 +167,36 @@ fn count(app: &mut WordApp, ui: &mut Ui) {
     });
 }
 
-/// The language at the caret; a click sets the proofing language (Review › Language).
+/// The language at the caret; a click opens the proofing-tools window.
 fn language(app: &mut WordApp, ui: &mut Ui) {
-    let lang = crate::ribbon::caret_language(app);
+    let byok = app.session.prefs.proof_mode == "byok";
+    let off = app.session.prefs.proof_mode == "off";
+    let lang = if byok {
+        let detected = crate::dialogs::proof_tools::detected_paragraph_language(app);
+        if detected.is_empty() { crate::ribbon::caret_language(app) } else { detected }
+    } else {
+        crate::ribbon::caret_language(app)
+    };
     let missing = crate::ribbon::caret_missing_dictionary(app);
     let unreadable = crate::ribbon::caret_unreadable_dictionary(app);
-    let shown = if unreadable.is_some() {
+    let shown = if off {
+        tl!("Do not check spelling or grammar").to_string()
+    } else if unreadable.is_some() {
         crate::i18n::fmt(tl!("{language} (dictionary unreadable)"), &[("language", &lang)])
-    } else if missing.is_some() {
+    } else if missing.is_some() && !byok {
         crate::i18n::fmt(tl!("{language} (no dictionary)"), &[("language", &lang)])
     } else {
         lang.clone()
     };
     // The tooltip names the language in full: in a narrow window the item's text is shortened (#5886).
     let tip = dictionary_problem(&lang, &unreadable, missing).unwrap_or_else(|| shown.clone());
-    let out = item(ui, shown, Some(tip));
-    let menu =
-        Menu::new(tl!("Language").to_string()).opened_by(&out.response, Trigger::Click).show(ui, |ui, _| crate::ribbon::language_menu(ui, app));
-    // Dismissed, the menu hands focus back to this item; the page takes the keyboard back, so typing goes on in the
-    // document (#1093). A press that closed it on a field leaves the field its focus.
-    use craft::ui::runtime::overlay::CloseReason;
-    if matches!(menu.closed, Some(CloseReason::Outside | CloseReason::Escape)) {
+    let out = Button::new(shown)
+        .icon(crate::icons::spec(crate::dialogs::proof_tools::proof_icon(app)))
+        .variant(Variant::GHOST)
+        .tooltip(TooltipSpec::new(tip))
+        .show(ui);
+    if out.clicked() {
+        let _ = app.run("ui.dialog", json!({"name": "proofTools"}));
         app.canvas.focus_page_after_menu(ui.ctx(), out.response.id);
     }
 }

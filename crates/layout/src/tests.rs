@@ -17081,6 +17081,35 @@ fn hyphenation_and_proofing_follow_each_runs_language() {
     assert_eq!(issues[1].lang, wordcraft_proof::ProofLang::En);
 }
 
+/// Estonian spelling uses the EKI word lists, and a clearly English paragraph in an Estonian
+/// document is checked as English.
+#[test]
+fn estonian_spelling_and_paragraph_language_detection() {
+    crate::test_fonts();
+    let opts = LayoutOptions { proofing: true, ..LayoutOptions::default() };
+    let issues = |text: &str, lang: &str| -> (Vec<String>, Vec<(String, wordcraft_proof::ProofLang)>) {
+        let mut d = Document::from_text(text);
+        Arc::make_mut(&mut d.styles).default_chr.lang = Some(lang.into());
+        let l = layout(&d, &mut LayoutCache::new(), &opts);
+        let para =
+            l.pages[0].items.iter().find_map(|i| if let Placed::Lines { para, .. } = i { Some(para.clone()) } else { None }).expect("a paragraph");
+        let marked: Vec<&str> = para.issues.iter().filter(|i| !i.2).map(|i| &text[i.0..i.1]).collect();
+        let p = d.para(StoryRef::Body, &Path::top(0)).unwrap();
+        let found = para::paragraph_issues(p, &para::proof_runs(&d, p, None), &Default::default(), false, false)
+            .into_iter()
+            .map(|i| (text[i.start..i.end].to_string(), i.lang))
+            .collect::<Vec<_>>();
+        (marked.into_iter().map(str::to_string).collect::<Vec<_>>(), found)
+    };
+    let (et_marked, et) = issues("See on käsiraamat xyzzyqwert.", "et-EE");
+    assert!(et_marked.iter().any(|w| w == "xyzzyqwert"), "{et_marked:?}");
+    assert!(!et_marked.iter().any(|w| w == "käsiraamat"), "{et_marked:?}");
+    assert!(et.iter().any(|(w, lang)| w == "xyzzyqwert" && wordcraft_eesti_proof::is_estonian(*lang)), "{et:?}");
+    assert!(!et.iter().any(|(w, _)| w == "käsiraamat"), "{et:?}");
+    let (_, en) = issues("Hello world, this is a long English sentence about saving files.", "et-EE");
+    assert!(en.iter().all(|(_, lang)| lang.is_english()), "{en:?}");
+}
+
 /// A list item may be a fragment: the drawn squiggles skip its first word's missing capital, a
 /// plain paragraph's keep it (#1741). The list comes from the paragraph's own numbering or its
 /// style's; a paragraph that switches the style's list off (`num: 0`) is plain again.

@@ -116,7 +116,7 @@ mod tests {
         let _reset = Reset;
         let b = Arc::new(b);
         packs::set_backend(Some(b.clone() as Arc<dyn Backend>));
-        let mut s = Session::new(crate::sample::sample_document());
+        let mut s = Session::new(wordcraft_doc::Document::new());
         f(&mut s, &b)
     }
 
@@ -350,7 +350,7 @@ mod tests {
         let _g = LOCK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let _reset = Reset;
         packs::set_backend(None);
-        let mut s = Session::new(crate::sample::sample_document());
+        let mut s = Session::new(wordcraft_doc::Document::new());
         let r = s.run("proof.packs", &json!({})).unwrap();
         assert_eq!(r["packs"], json!([]));
         assert_eq!(r["available"], false);
@@ -416,7 +416,7 @@ mod tests {
     #[test]
     fn installing_proofs_parked_documents_again() {
         with_backend(FixedBackend::sample(), |s, b| {
-            let mut parked = Session::new(crate::sample::sample_document());
+            let mut parked = Session::new(wordcraft_doc::Document::new());
             let before = parked.layout();
             assert!(std::sync::Arc::ptr_eq(&before, &parked.layout()), "unchanged: the same layout");
             b.network.store(true, Ordering::Relaxed);
@@ -479,7 +479,7 @@ mod tests {
         packs::set_background(Some(Arc::new(move || {
             n.fetch_add(1, Ordering::Relaxed);
         })));
-        let mut s = Session::new(crate::sample::sample_document());
+        let mut s = Session::new(wordcraft_doc::Document::new());
         let before = packs::finished();
         let r = s.run("proof.installPack", &json!({"locale": "pl"})).unwrap();
         assert_eq!(r["started"], true);

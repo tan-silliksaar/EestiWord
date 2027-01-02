@@ -71,7 +71,7 @@ pub(super) type RunSnapshot = (Document, Selection, Vec<Arc<Undo>>, Vec<Arc<Undo
 /// deletions in balloons), numeral display, the word being typed, (hidden text shown, field
 /// codes shown)).
 pub(super) type LayoutEntry = (
-    (u64, u64),
+    (u64, u64, u64),
     f32,
     f32,
     ViewMode,

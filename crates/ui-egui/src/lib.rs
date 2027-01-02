@@ -602,6 +602,9 @@ pub struct WordApp {
     /// document is another, [`WordApp::sync_document`] puts that state aside and brings the
     /// other's.
     shown_document: u64,
+    /// Sample and default new documents that follow a dark system appearance on the page,
+    /// unless the user chose the Light interface theme.
+    auto_dark_docs: Vec<u64>,
     /// The per-document state of the open documents not shown.
     parked: std::collections::HashMap<u64, documents::Parked>,
     /// The open windows ([`windows`]).

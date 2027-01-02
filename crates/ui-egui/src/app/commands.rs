@@ -492,6 +492,7 @@ impl WordApp {
         if let Ok(v) = &r {
             self.keep_web_font(id, &params, v);
             self.refresh_user_fonts(id, v);
+            self.note_auto_dark_document(id, &params);
         }
         self.after_command(id, r.is_ok() && stroke_history_keeps_view);
         panes::after_comment_command(self, id, r.is_ok());

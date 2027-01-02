@@ -10,9 +10,10 @@
 //!
 //! - `CRAFT_I18N_DIR`, a craft-i18n checkout (storytold/craft-i18n, at the SHA in
 //!   `craft-i18n.rev`): `craft_i18n.rs` holds `CRAFT_I18N`, one (locale, shared catalog, WordCraft
-//!   catalog) entry per locale that has a `wordcraft.tsv`. Unset, or not a checkout (a warning),
-//!   it is empty and the interface is English only; with `CRAFT_I18N_REQUIRED=1` (releases) that
-//!   is an error instead. Recipe: craft-i18n's `docs/integration.md`.
+//!   catalog) entry per locale that has a `wordcraft.tsv`. Unset, EestiWord embeds the vendored
+//!   catalogs in `eestiword/i18n`. The Estonian catalogs always come from that overlay. With
+//!   `CRAFT_I18N_REQUIRED=1` (releases) a missing catalog set is an error. Recipe: craft-i18n's
+//!   `docs/integration.md`.
 
 use std::fmt::Write as _;
 
@@ -64,21 +65,40 @@ fn craft_i18n() -> (String, Vec<std::path::PathBuf>) {
     println!("cargo::rerun-if-env-changed=CRAFT_I18N_DIR");
     println!("cargo::rerun-if-env-changed=CRAFT_I18N_REQUIRED");
     let required = std::env::var("CRAFT_I18N_REQUIRED").is_ok_and(|v| v.trim() == "1");
+    let vendored = vendored_i18n();
     let entries = match std::env::var_os("CRAFT_I18N_DIR").filter(|d| !d.is_empty()) {
         // Not canonicalized: on Windows that gives `\\?\C:\…`, which `include_str!` can't read.
         Some(dir) => match locales(&std::path::PathBuf::from(dir).join("locales")) {
-            Ok(entries) => entries,
+            Ok(entries) => overlay_estonian(entries),
             Err(e) => {
-                let level = if required { "error" } else { "warning" };
-                println!("cargo::{level}=CRAFT_I18N_DIR: {e}; the interface is English only");
-                Vec::new()
+                if vendored.join("locales").is_dir() {
+                    println!("cargo::warning=CRAFT_I18N_DIR: {e}; using EestiWord's vendored catalogs");
+                    overlay_estonian(locales(&vendored.join("locales")).unwrap_or_default())
+                } else {
+                    let level = if required { "error" } else { "warning" };
+                    println!("cargo::{level}=CRAFT_I18N_DIR: {e}; the interface is English only");
+                    Vec::new()
+                }
             }
         },
         None => {
-            if required {
-                println!("cargo::error=CRAFT_I18N_REQUIRED=1 but CRAFT_I18N_DIR is unset: a release must embed the translations");
+            if vendored.join("locales").is_dir() {
+                match locales(&vendored.join("locales")) {
+                    Ok(entries) => overlay_estonian(entries),
+                    Err(e) => {
+                        let level = if required { "error" } else { "warning" };
+                        println!("cargo::{level}=eestiword/i18n: {e}; the interface is English only");
+                        Vec::new()
+                    }
+                }
+            } else {
+                if required {
+                    println!(
+                        "cargo::error=CRAFT_I18N_REQUIRED=1 but CRAFT_I18N_DIR is unset and eestiword/i18n is missing: a release must embed the translations"
+                    );
+                }
+                Vec::new()
             }
-            Vec::new()
         }
     };
     let mut o = String::from("/// (locale, shared catalog, WordCraft's catalog), one entry per locale; `\"\"` for a missing file.\n");
@@ -93,6 +113,33 @@ fn craft_i18n() -> (String, Vec<std::path::PathBuf>) {
     }
     o.push_str("];\n");
     (o, catalogs)
+}
+
+/// Vendored catalogs shipped with EestiWord, including the complete Estonian overlay.
+fn vendored_i18n() -> std::path::PathBuf {
+    std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../eestiword/i18n")
+}
+
+/// Prefer EestiWord's Estonian catalogs over whatever craft-i18n checkout supplied the rest.
+fn overlay_estonian(mut entries: Vec<Locale>) -> Vec<Locale> {
+    let et = vendored_i18n().join("locales").join("et");
+    let app = et.join(APP_CATALOG);
+    if !app.is_file() {
+        return entries;
+    }
+    println!("cargo::rerun-if-changed={}", app.display());
+    let shared = Some(et.join("common.tsv")).filter(|p| p.is_file());
+    if let Some(p) = &shared {
+        println!("cargo::rerun-if-changed={}", p.display());
+    }
+    if let Some((_, slot_shared, slot_app)) = entries.iter_mut().find(|(code, _, _)| code == "et") {
+        *slot_shared = shared;
+        *slot_app = app;
+    } else {
+        entries.push(("et".into(), shared, app));
+        entries.sort();
+    }
+    entries
 }
 
 /// A locale's code, its `common.tsv` if any, and its app catalog.

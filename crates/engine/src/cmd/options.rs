@@ -23,7 +23,7 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("file.options", "Options", "File", options)
             .params(
-                r#"{"pane"?: "general|display|proofing|save|language|accessibility|advanced|agents", "author"?: string, "initials"?: string, "defaultZoom"?: integer (10–500 percent)|"onePage"|"pageWidth"|"textWidth"|"document"|null (new/opened documents; does not change this view), "overrideDocumentZoom"?: bool (prefer the default over a saved document zoom), "units"?: "inches|centimeters|millimeters|points|picas|auto" (auto: the region's), "region"?: string (a locale tag like pl-PL, saved: the paper File › New starts on, the default units and the decimal separator; auto: the system's), "typingReplacesSelection"?: bool, "pasteAdjustsSpacing"?: bool (paste adds the missing space after . ! ? before pasted words; default on), "insertKeyOvertype"?: bool, "skipBlankListParagraphs"?: bool, "overtype"?: bool, "marks"?: {"tabs"?: bool, "spaces"?: bool, "paragraphs"?: bool, "hidden"?: bool}, "checkSpelling"?: bool, "markGrammar"?: bool, "ignoreUppercase"?: bool, "ignoreNumbers"?: bool, "ignoreInternet"?: bool, "dictionariesFolder"?: string (a folder of Hunspell .aff/.dic files searched first, saved; auto: clear the configured folder), "customDictionary"?: string (a custom-word dictionary file like custom.dic, saved; auto: the default custom-dictionary.txt in the settings folder), "userTemplatesFolder"?: string (the folder File › New lists personal templates from, saved; auto: the app's own Templates folder; not a network folder), "defaultFileLocation"?: string (fallback folder for Open and Save As, saved; a remembered folder takes priority; auto: clear the fallback; local folder only), "addWords"?: [string], "removeWords"?: [string]} — with any setting it changes them and opens nothing; without, it opens File › Options (at `pane`). Returns the settings."#,
+                r#"{"pane"?: "general|display|proofing|save|language|accessibility|advanced|agents", "author"?: string, "initials"?: string, "defaultZoom"?: integer (10–500 percent)|"onePage"|"pageWidth"|"textWidth"|"document"|null (new/opened documents; does not change this view), "overrideDocumentZoom"?: bool (prefer the default over a saved document zoom), "units"?: "inches|centimeters|millimeters|points|picas|auto" (auto: the region's), "region"?: string (a locale tag like pl-PL, saved: the paper File › New starts on, the default units and the decimal separator; auto: the system's), "typingReplacesSelection"?: bool, "pasteAdjustsSpacing"?: bool (paste adds the missing space after . ! ? before pasted words; default on), "insertKeyOvertype"?: bool, "skipBlankListParagraphs"?: bool, "overtype"?: bool, "marks"?: {"tabs"?: bool, "spaces"?: bool, "paragraphs"?: bool, "hidden"?: bool}, "checkSpelling"?: bool, "markGrammar"?: bool, "aiGrammar"?: bool, "ignoreUppercase"?: bool, "ignoreNumbers"?: bool, "ignoreInternet"?: bool, "dictionariesFolder"?: string (a folder of Hunspell .aff/.dic files searched first, saved; auto: clear the configured folder), "customDictionary"?: string (a custom-word dictionary file like custom.dic, saved; auto: the default custom-dictionary.txt in the settings folder), "userTemplatesFolder"?: string (the folder File › New lists personal templates from, saved; auto: the app's own Templates folder; not a network folder), "defaultFileLocation"?: string (fallback folder for Open and Save As, saved; a remembered folder takes priority; auto: clear the fallback; local folder only), "addWords"?: [string], "removeWords"?: [string]} — with any setting it changes them and opens nothing; without, it opens File › Options (at `pane`). Returns the settings."#,
             )
             .pure(),
         CommandSpec::new("text.overtype", "Overtype", "File › Options › Advanced", |s, v| {
@@ -36,7 +36,7 @@ pub fn specs() -> Vec<CommandSpec> {
 }
 
 /// The on/off settings by their `file.options` name.
-fn flags() -> [(&'static str, fn(&mut Prefs) -> &mut bool); 10] {
+fn flags() -> [(&'static str, fn(&mut Prefs) -> &mut bool); 11] {
     [
         ("overrideDocumentZoom", |p| &mut p.override_document_zoom),
         ("typingReplacesSelection", |p| &mut p.typing_replaces_selection),
@@ -45,6 +45,7 @@ fn flags() -> [(&'static str, fn(&mut Prefs) -> &mut bool); 10] {
         ("skipBlankListParagraphs", |p| &mut p.skip_blank_list_paragraphs),
         ("overtype", |p| &mut p.overtype),
         ("markGrammar", |p| &mut p.mark_grammar),
+        ("aiGrammar", |p| &mut p.ai_grammar),
         ("ignoreUppercase", |p| &mut p.ignore_uppercase),
         ("ignoreNumbers", |p| &mut p.ignore_numbers),
         ("ignoreInternet", |p| &mut p.ignore_internet),
@@ -225,6 +226,9 @@ fn options(s: &mut Session, v: &Value) -> CmdResult {
     for (f, b) in flag_values {
         *f(&mut s.prefs) = b;
     }
+    if v.get("aiGrammar").is_some_and(|x| !x.is_null()) {
+        sync_ai_grammar(s);
+    }
     for (f, b) in mark_values {
         *f(&mut s.prefs.marks) = b;
     }
@@ -254,6 +258,15 @@ fn options(s: &mut Session, v: &Value) -> CmdResult {
     Ok(r)
 }
 
+fn sync_ai_grammar(s: &mut Session) {
+    if s.prefs.ai_grammar {
+        s.prefs.proof_mode = "builtin".into();
+        s.prefs.builtin_checker = "tartu".into();
+    } else if s.prefs.builtin_checker == "tartu" || s.prefs.builtin_checker.is_empty() {
+        s.prefs.builtin_checker = "dictionary".into();
+    }
+}
+
 /// The settings `file.options` reads and sets.
 pub fn current(s: &Session) -> Value {
     let pr = &s.prefs;
@@ -275,6 +288,7 @@ pub fn current(s: &Session) -> Value {
         "marks": pr.marks,
         "checkSpelling": s.view.proofing,
         "markGrammar": pr.mark_grammar,
+        "aiGrammar": pr.ai_grammar,
         "ignoreUppercase": pr.ignore_uppercase,
         "ignoreNumbers": pr.ignore_numbers,
         "ignoreInternet": pr.ignore_internet,

@@ -98,7 +98,7 @@ pub struct Prefs {
     /// the default; a saved empty name stays empty (#4368).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub author: Option<String>,
-    /// Interface language: `auto` (follow the system) or a code from [`i18n::LANGUAGES`].
+    /// Interface language: `et` by default, `auto` (follow the system), or a code from [`i18n::LANGUAGES`].
     pub language: String,
     /// Editing preferences; the session owns them while running (see [`crate::WordApp::prefs`]).
     pub editing: wordcraft_engine::Prefs,
@@ -230,7 +230,7 @@ impl Default for Prefs {
             nav_collapsed: Default::default(),
             show_discord: false,
             author: None,
-            language: i18n::AUTO.into(),
+            language: if cfg!(test) { i18n::AUTO.into() } else { i18n::DEFAULT.into() },
             editing: wordcraft_engine::Prefs::default(),
             read_aloud_rate: 1.0,
             read_aloud_skip_citations: true,

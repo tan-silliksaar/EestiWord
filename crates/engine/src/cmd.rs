@@ -37,6 +37,7 @@ pub mod paste;
 pub mod paste_cells;
 mod paste_contrast;
 pub mod phonetic;
+pub mod proof;
 pub mod protect;
 pub mod references;
 pub mod review;
@@ -90,6 +91,7 @@ pub fn registry() -> Registry {
     v.extend(review::specs());
     v.extend(file::specs());
     v.extend(options::specs());
+    v.extend(proof::specs());
     v.extend(packs::specs());
     v.extend(design::specs());
     v.extend(defaults::specs());

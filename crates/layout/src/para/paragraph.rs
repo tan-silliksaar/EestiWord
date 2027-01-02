@@ -805,9 +805,10 @@ pub(crate) fn layout_para_in(p: &Paragraph, env: &ParaEnv, db: &wordcraft_fonts:
         displays,
         ptabs,
         left,
-        runs,
+        mut runs,
         ..
     } = sh;
+    crate::para::detect_paragraph_langs(doc, p, &mut runs);
     let mut pl = ParaLayout {
         rp,
         substituted: b.substituted,

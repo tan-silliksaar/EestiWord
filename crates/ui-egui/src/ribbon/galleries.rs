@@ -147,7 +147,7 @@ pub(crate) fn styles(ui: &mut Ui, app: &mut WordApp, current: Option<&str>) {
     let dark = mode == Mode::Dark;
     let ppp = ui.ctx().pixels_per_point();
     let revision = style_revision(app, mode);
-    let dark_page = app.session.view.dark_mode;
+    let dark_page = crate::canvas::dark_page(app);
     let entries = app.previews.style_gallery(&app.session.doc, app.session.rev());
     let current = current.unwrap_or("Normal").to_string();
     let out = {

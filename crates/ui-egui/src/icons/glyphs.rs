@@ -49,6 +49,7 @@ pub(super) static ICONS: &[TextIcon] = &[
     TextIcon("phonetic"),
     TextIcon("pilcrow"),
     TextIcon("preview"),
+    TextIcon("proofCustom"),
     TextIcon("readAloud"),
     TextIcon("replace"),
     TextIcon("rules"),
@@ -183,6 +184,9 @@ fn paint(pen: &Pen, name: &str) -> bool {
         "superscript" => {
             pen.text(8.0, 11.0, 13.0, "x", c, false);
             pen.text(15.0, 5.0, 8.0, "2", a, true);
+        }
+        "proofCustom" => {
+            pen.text(10.0, 10.0, 11.0, "AI", c, true);
         }
         "grow" => {
             pen.text(8.0, 11.0, 15.0, "A", c, false);

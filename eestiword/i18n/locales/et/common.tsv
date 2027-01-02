@@ -1,0 +1,1274 @@
+# Eesti (et) interface catalog for every Crafting App.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+#   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
+#            word is a label that tells apart two meanings of the same English.
+#   escapes  \n  \t  \\  inside a column. `{name}` placeholders must appear in both columns (in any
+#            order), and a trailing "…" in one needs one in the other.
+#   @plural  English `one|other`; the translation lists this language's plural forms, `|`-separated.
+#   Lines starting with # and blank lines are ignored. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary. No other product's localisation, string table or translated UI was
+# consulted or copied; add entries the same way.
+# EestiWord overlay: missing strings filled; Word command names follow Microsoft Estonian terminology where a public term exists.
+
+	% of all commits	% kõigist commitidest
+	(Custom)	(Kohandatud)
+	(none)	(puudub)
+	1 file	1 fail
+	16 bit	16 bitti
+	24 bit	24 bitti
+	24 bits/pixel	24 bitti piksli kohta
+	32 bit	32 bitti
+	32 bits/pixel	32 bitti piksli kohta
+	8 bit	8 bitti
+	A font from {installed} is being removed. Try again when that finishes.	Fonti allikast {installed} eemaldatakse. Proovi uuesti, kui see on lõppenud.
+	A font installed outside the font store already has the name of {family} or of one of its styles, and the font store can't replace it. To install the {source} version, first remove that font with your system's font tools.	Fondihoidlast väljaspool paigaldatud fondil on juba nimi {family} või mõne selle laadi nimi ja fondihoidla ei saa seda asendada. Allika {source} versiooni paigaldamiseks eemalda see font esmalt süsteemi fonditööriistadega.
+	A font installed outside the font store has this name. Remove it with your system's font tools to install this one.	Fondihoidlast väljaspool paigaldatud fondil on see nimi. Selle fondi paigaldamiseks eemalda too süsteemi fonditööriistadega.
+	A newer font list couldn't be used in full, so the list in use stays.	Uuemat fondiloendit ei saanud täielikult kasutada, seega jääb kasutusel olev loend.
+	A newer font list failed its check, so it wasn't used.	Uuem fondiloend ei läbinud kontrolli, seega seda ei kasutatud.
+	A newer font list needs an app update.	Uuem fondiloend vajab rakenduse uuendust.
+	About	Teave
+	Absolute	Absoluutne
+	Absolute Colorimetric	Absoluutne kolorimeetriline
+	Accented Edges	Rõhutatud servad
+	Accessibility	Ligipääsetavus
+	Accurate	Täpne
+	Activate Panel	Aktiveeri paneel
+	Active	Aktiivne
+	Actual Size	Tegelik suurus
+	Adaptive	Kohanduv
+	Add	Lisa
+	Add a comment	Lisa kommentaar
+	Add Guide	Lisa juhik
+	Add to Dictionary	Lisa sõnastikku
+	Add to favorites	Lisa lemmikutesse
+	Add to Swatches	Lisa värvinäidistesse
+	Adjust	Kohanda
+	Adjustments	Kohandused
+	Advanced	Täpsem
+	Align	Joonda
+	Align center	Joonda keskele
+	Align Left	Joonda vasakule
+	Align left	Joonda vasakule
+	Align Right	Joonda paremale
+	Align right	Joonda paremale
+	Align Text	Joonda tekst
+	Align to Selection	Joonda valiku järgi
+	Alignment	Joondus
+	Alignment:	Joondus:
+	All	Kõik
+	All Caps	Suurtähed
+	All Categories	Kõik kategooriad
+	All files	Kõik failid
+	All Layers	Kõik kihid
+	All pages	Kõik leheküljed
+	All Slices	Kõik lõigud
+	Allow Downloads	Luba allalaadimised
+	Allow font downloads?	Kas lubada fontide allalaadimine?
+	Alpha	Alfa
+	Alt	Alt
+	Always	Alati
+	Amount	Hulk
+	Amount:	Hulk:
+	Angle:	Nurk:
+	Angular	Nurkne
+	Animation	Animatsioon
+	Animation effects	Animatsiooniefektid
+	Answer the question about downloads first.	Vasta esmalt allalaadimiste küsimusele.
+	Anti-Alias	Servasilumine
+	Anti-alias	Silu servi
+	Appearance Settings…	Ilme sätted…
+	Application	Rakendus
+	Apply	Rakenda
+	Apply Character Style	Rakenda märgistiil
+	Apply Data Set	Rakenda andmekomplekt
+	Apply to:	Rakenda:
+	Apply {family}	Rakenda {family}
+	Apply {style}	Rakenda {style}
+	Arc	Kaar
+	Area	Pind
+	Arrange	Paiguta
+	Arrow	Nool
+	Arrows	Nooled
+	Artboard	Joontahvel
+	Artboards	Joontahvlid
+	ArtCraft	ArtCraft
+	ArtCraft Website	ArtCrafti veebisait
+	ArtCraft website	ArtCrafti veebisait
+	Artistic	Kunstiline
+	Ascending	Kasvavalt
+	Aspect Ratio	Kuvasuhe
+	Assign	Määra
+	Assign Profile…	Määra profiil…
+	Audio	Heli
+	Author	Autor
+	Author:	Autor:
+	Auto	Automaatne
+	Auto ({percent}%)	Automaatne ({percent}%)
+	Auto Color	Automaatvärv
+	Automate	Automatiseeri
+	Automatic	Automaatne
+	Automatically	Automaatselt
+	Available	Saadaval
+	Average	Keskmine
+	Background	Taust
+	Background Color	Taustavärv
+	Background Contents	Tausta sisu
+	Backspace	Tagasilüke
+	Balance	Tasakaal
+	Bar	Joon
+	Baseline	Baasjoon
+	Baseline Shift	Baasjoone nihe
+	Basic	Põhiline
+	Basic Latin	Põhiladin
+	Batch	Hulgitoiming
+	Batch…	Hulgitoiming…
+	Bend:	Painutus:
+	Bicubic	Bikuubiline
+	Binary assets added	Lisatud binaarvarad
+	Binary assets removed	Eemaldatud binaarvarad
+	Bitmap	Rasterpilt
+	Black	Must
+	Black & White	Mustvalge
+	Black and white	Mustvalge
+	Black Intensity	Musta tugevus
+	Blacks	Mustad
+	Blend Mode	Segamisrežiim
+	Blending Mode	Segamisrežiim
+	Block	Plokk
+	Blocks	Plokid
+	Blur	Hägusus
+	Blur Angle	Hägususe nurk
+	Bold	Paks
+	Border Thickness	Äärise paksus
+	Borders	Äärised
+	Both	Mõlemad
+	Both sides	Mõlemad pooled
+	Bottom	All
+	Bottom Left	All vasakul
+	Bottom Right	All paremal
+	Bottom:	All:
+	Break Link	Katkesta link
+	Brick	Tellis
+	Brightness	Heledus
+	Bring Forward	Too ettepoole
+	Bring to Front	Too ette
+	Brown	Pruun
+	Browse	Sirvi
+	Browse…	Sirvi…
+	Brush Size	Pintsli suurus
+	Brush Strokes	Pintslitõmbed
+	Brushes	Pintslid
+	Bulge	Kumerus
+	Bullet	Täpp
+	Burlap	Kotiriie
+	Calculate	Arvuta
+	Can't open the font list	Fondiloendit ei saa avada
+	Cancel	Loobu
+	Cancel the download	Tühista allalaadimine
+	Cancel the download of {family}	Tühista fondi {family} allalaadimine
+	Cancel the download of {style}	Tühista laadi {style} allalaadimine
+	Canvas	Lõuend
+	Caption	Pealdis
+	Cascade	Kaskaad
+	Case Sensitive	Erista suur- ja väiketähti
+	Category	Kategooria
+	Category:	Kategooria:
+	Cell Size	Lahtri suurus
+	Center	Keskele
+	Center X	Kese X
+	Center Y	Kese Y
+	Centered	Keskele joondatud
+	Centimeters	Sentimeetrid
+	Chamfer	Faas
+	Change	Muuda
+	Change All	Muuda kõik
+	Change Case	Muuda tähesuurust
+	Change Panel Layout	Muuda paneelide paigutust
+	Channel	Kanal
+	Channel Mixer	Kanalimikser
+	Channels	Kanalid
+	Character	Märk
+	Character Styles	Märgilaadid
+	Characters	Märgid
+	Check for updates	Kontrolli uuendusi
+	Check Spelling…	Kontrolli õigekirja…
+	Checkerboard	Malelaud
+	Circle	Ring
+	City	Linn
+	Clarity	Selgus
+	Classic	Klassikaline
+	Clear	Tühjenda
+	Clear All	Tühjenda kõik
+	Clear Guides	Eemalda juhikud
+	Clear History	Tühjenda ajalugu
+	Clear Recent Files	Tühjenda hiljutised failid
+	Clipboard	Lõikelaud
+	Clipping Mask	Kärpimismask
+	Clone	Klooni
+	Close	Sule
+	Close All	Sule kõik
+	Close Panel	Sule paneel
+	Cmd	Cmd
+	CMYK Color	CMYK-värv
+	CMYK:	CMYK:
+	Coarse Dots	Jämedad punktid
+	Collapse	Ahenda
+	Collate	Eksemplarikaupa
+	Color	Värv
+	Color Balance	Värvitasakaal
+	Color Burn	Värvi põletus
+	Color Dodge	Värvi heledus
+	Color Management	Värvihaldus
+	Color Mode	Värvirežiim
+	Color Picker	Värvivalija
+	Color Settings	Värvisätted
+	Color Settings…	Värvisätted…
+	Color Space	Värviruum
+	Color Swatches	Värvinäidised
+	Color Table	Värvitabel
+	Color:	Värv:
+	Colorize	Värvi
+	Colors	Värvid
+	Colors:	Värvid:
+	Color…	Värv…
+	Colour	Värv
+	Column width	Veeru laius
+	Columns	Veerud
+	Columns:	Veerud:
+	Combine	Ühenda
+	Command	Käsk
+	Commands:	Käsud:
+	Comment	Kommentaar
+	Comments	Kommentaarid
+	Commits	Commitid
+	Community	Kogukond
+	Company	Ettevõte
+	Compare	Võrdle
+	Comparison	Võrdlus
+	Compatibility	Ühilduvus
+	Composite	Komposiit
+	Compression	Tihendus
+	Cone	Koonus
+	Contains	Sisaldab
+	Continue	Jätka
+	Contributors	Panustajad
+	Convert	Teisenda
+	Convert to Shape	Teisenda kujundiks
+	Convert to sRGB	Teisenda sRGB-sse
+	Copies	Koopiad
+	Copies:	Koopiaid:
+	Copy	Kopeeri
+	Copyright	Autoriõigus
+	Copyrighted	Autoriõigusega kaitstud
+	Corner	Nurk
+	Corners	Nurgad
+	Correction	Parandus
+	Couldn't check for a newer font list. Showing the built-in list.	Uuemat fondiloendit ei õnnestunud kontrollida. Kuvatakse sisseehitatud loend.
+	Couldn't check for a newer font list. Showing the list from {date}.	Uuemat fondiloendit ei õnnestunud kontrollida. Kuvatakse loend kuupäevast {date}.
+	Couldn't open {name}: {e}	{name} avamine nurjus: {e}
+	Couldn't remove copies from your system's fonts folder: {error}	Koopiaid ei õnnestunud süsteemi fondikaustast eemaldada: {error}
+	Couldn't save where this family should be available: {error}	Ei õnnestunud salvestada, kus see perekond peaks saadaval olema: {error}
+	Country	Riik
+	Crack Brightness	Pragude heledus
+	Crack Depth	Pragude sügavus
+	Crack Spacing	Pragude vahe
+	Craft apps stop using this font. Documents that use it show another font in its place.	Crafti rakendused lõpetavad selle fondi kasutamise. Seda kasutavad dokumendid kuvavad selle asemel teist fonti.
+	Create	Loo
+	Create Clipping Mask	Loo kärpimismask
+	Crop	Kärbi
+	Cross	Rist
+	Crosshatch	Ristviirutus
+	Crystallize	Kristalliseeri
+	Crystallize…	Kristalliseeri…
+	Ctrl	Ctrl
+	Current	Praegune
+	Current page	Praegune lehekülg
+	Current Time	Praegune aeg
+	Curvature	Kõverus
+	Curve	Kõver
+	Curves	Kõverad
+	Curves…	Kõverad…
+	Custom	Kohandatud
+	Customize…	Kohanda…
+	Cut	Lõika
+	Cyan	Tsüaan
+	Dark	Tume
+	Dark Gray	Tumehall
+	Dark gray	Tumehall
+	Dark Strokes	Tumedad tõmbed
+	Dark Theme	Tume kujundus
+	Darken	Tumenda
+	Darkness	Tumedus
+	Dashed	Katkendjoon
+	Data	Andmed
+	Data Sets	Andmekomplektid
+	Date and Time	Kuupäev ja kellaaeg
+	Date Created	Loomiskuupäev
+	Date format	Kuupäeva vorming
+	Dates	Kuupäevad
+	De-Interlace	Eemalda ülerealaotus
+	Decrease Font Size	Vähenda fondi suurust
+	Default	Vaikimisi
+	Delete	Kustuta
+	Delete Brush	Kustuta pintsel
+	Delete Group	Kustuta rühm
+	Delete Layer	Kustuta kiht
+	Delete Mask	Kustuta mask
+	Delete Style	Kustuta stiil
+	Delete Workspace	Kustuta tööruum
+	Deleted	Kustutatud
+	Delete…	Kustuta…
+	Depth	Sügavus
+	Desaturate	Vähenda küllastust
+	Descending	Kahanevalt
+	Description:	Kirjeldus:
+	Deselect	Tühista valik
+	Deselect All	Tühista kogu valik
+	Destination	Sihtkoht
+	Destination:	Sihtkoht:
+	Details	Üksikasjad
+	Diagonal	Diagonaal
+	Diameter	Läbimõõt
+	Diamond	Romb
+	Difference	Erinevus
+	Diffuse Glow	Hajutatud kuma
+	Diffusion	Hajutus
+	Digits	Numbrid
+	Dimensions	Mõõtmed
+	Direct Selection Tool	Otsese valiku tööriist
+	Direction Balance	Suuna tasakaal
+	Direction:	Suund:
+	Discord	Discord
+	Discretionary Ligatures	Valikulised ligatuurid
+	Display	Kuva
+	Display name	Kuvatav nimi
+	Distance	Kaugus
+	Distort	Moonuta
+	Distortion	Moonutus
+	Distribute	Jaota
+	Divide	Jaga
+	Dock Panel	Kinnita paneel
+	Document	Dokument
+	Document Title	Dokumendi pealkiri
+	Documents	Dokumendid
+	Don't Save	Ära salvesta
+	Dotted	Punktiir
+	Double-click	Topeltklõps
+	Down	Alla
+	Download canceled.	Allalaadimine tühistati.
+	Draft	Mustand
+	Draw	Joonista
+	Drop Shadow	Langev vari
+	Drop Shadow…	Langev vari…
+	Duplicate	Paljunda
+	Duplicate Layer	Paljunda kiht
+	Duplicate…	Paljunda…
+	Duplication	Paljundamine
+	Duration	Kestus
+	Dutch	Hollandi
+	Dynamic	Dünaamiline
+	Dynamics	Dünaamika
+	Edge	Serv
+	Edge Brightness	Serva heledus
+	Edge Intensity	Serva tugevus
+	Edge Only	Ainult serv
+	Edge Simplicity	Serva lihtsus
+	Edge Thickness	Serva paksus
+	Edge Width	Serva laius
+	Edit Contents	Muuda sisu
+	Edit Original	Muuda originaali
+	Edit Toolbar	Muuda tööriistariba
+	Editing	Redigeerimine
+	Edit…	Muuda…
+	Effect	Efekt
+	Effects	Efektid
+	Elevation	Kõrgus
+	Eliminate	Kõrvalda
+	Ellipse Tool	Ellipsi tööriist
+	Ellipsis	Kolmikpunkt
+	Em Dash	Mõttekriips (em)
+	Em Space	Em-tühik
+	Embed	Manusta
+	Emboss	Reljeef
+	En Dash	Lühike mõttekriips (en)
+	En Space	En-tühik
+	Endpoint	Lõpp-punkt
+	Enlarged	Suurendatud
+	Entire Font	Kogu font
+	Envelope DL	Ümbrik DL
+	Erase	Kustuta
+	Eraser	Kustutuskumm
+	Eraser Tool	Kustutuskummi tööriist
+	Even Fields	Paarisväljad
+	Even pages only	Ainult paarisleheküljed
+	Exact	Täpne
+	Example: {sample}	Näide: {sample}
+	Exclusion	Välistus
+	Expand	Laienda
+	Export	Ekspordi
+	Export As	Ekspordi kui
+	Export As…	Ekspordi kui…
+	Export Options	Ekspordi suvandid
+	Export PDF	Ekspordi PDF
+	Export to	Ekspordi kohta
+	Exported to {path}	Eksporditud asukohta {path}
+	Exported {path}	Eksporditud: {path}
+	Export…	Ekspordi…
+	Exposure	Säritus
+	Expression	Avaldis
+	Extract	Eralda
+	Eyedropper Tool	Pipeti tööriist
+	Faded Film	Pleekinud film
+	Feather	Pehmendus
+	Field	Väli
+	Field properties	Välja atribuudid
+	Fields	Väljad
+	Fields:	Väljad:
+	File	Fail
+	File Format	Failivorming
+	File Handling	Failide käsitlemine
+	File Info…	Faili teave…
+	File Name	Failinimi
+	File Size	Faili suurus
+	Files	Failid
+	Fill	Täide
+	Fill:	Täide:
+	Filters are narrowing the list. Clear them to search every font.	Filtrid kitsendavad loendit. Kõigi fontide otsimiseks tühjenda need.
+	Find	Otsi
+	Find and Replace	Otsi ja asenda
+	Find Next	Otsi järgmine
+	Find:	Otsi:
+	Find…	Otsi…
+	Fine Dots	Peened punktid
+	Finish	Lõpeta
+	First	Esimene
+	First commit	Esimene commit
+	Fit	Sobita
+	Fit in View	Mahuta vaatesse
+	Fixed	Fikseeritud
+	Flash	Välk
+	Flatten	Lamenda
+	Flip	Peegelda
+	Flip Horizontal	Peegelda horisontaalselt
+	Flip Vertical	Peegelda vertikaalselt
+	Focus	Keskendu
+	Folder	Kaust
+	Font	Font
+	Font list from {date}	Fondiloend kuupäevast {date}
+	Font Size	Fondi suurus
+	Font size	Fondi suurus
+	Font Size:	Fondi suurus:
+	Font:	Font:
+	Fonts	Fondid
+	Format	Vorming
+	Format:	Vorming:
+	Fractions	Murrud
+	Frame	Raam
+	Free	Vaba
+	Free Transform	Vaba teisendus
+	French	Prantsuse
+	Frequency	Sagedus
+	From	Alates
+	Frosted	Härmas
+	Full	Täis
+	Full Screen	Täisekraan
+	Full Screen Mode	Täisekraanirežiim
+	Gamma	Gamma
+	Gamma Correction	Gamma parandus
+	Gamut Warning	Värviulatuse hoiatus
+	Gaussian Blur	Gaussi hägusus
+	Gaussian Blur…	Gaussi hägusus…
+	General	Üldine
+	General…	Üldine…
+	Generate	Genereeri
+	German	Saksa
+	GitHub	GitHub
+	Glass	Klaas
+	Global	Globaalne
+	Glow	Kuma
+	Glow Brightness	Kuma heledus
+	Glow Size	Kuma suurus
+	Glyphs	Glüüfid
+	Good	Hea
+	Gradient Tool	Gradiendi tööriist
+	Gradients	Gradiendid
+	Grain	Tera
+	Grain Type	Tera tüüp
+	Graininess	Terulisus
+	Grainy Dots	Teralised punktid
+	Graphic	Pilt
+	Graphics	Graafika
+	Gray Gamma 2.2	Hall gamma 2.2
+	Grayscale	Halltoonid
+	Grid Size:	Ruudustiku suurus:
+	Grid view	Ruudustikuvaade
+	Gridline every	Ruudustikujoon iga
+	Group	Rühmita
+	Group with	Rühmita koos
+	Groups	Rühmad
+	Grout Width	Vuugi laius
+	Guides	Juhikud
+	Halftone Pattern	Pooltoonimuster
+	Hand	Käsi
+	Hand Tool	Käe tööriist
+	Hard	Kõva
+	Hard Light	Kõva valgus
+	Hard Mix	Kõva segu
+	Headings	Pealkirjad
+	Heart	Süda
+	Height:	Kõrgus:
+	Help	Spikker
+	Hexagon	Kuusnurk
+	Hidden	Peidetud
+	Hidden text	Peidetud tekst
+	Hide All	Peida kõik
+	Hide Grid	Peida ruudustik
+	Hide installed fonts	Peida paigaldatud fondid
+	Hide Others	Peida teised
+	High Pass	Kõrgpääs
+	High Resolution	Kõrge eraldusvõime
+	High resolution	Kõrge eraldusvõime
+	Highlight Area	Esiletõstu ala
+	Highlights	Heledad alad
+	Hindi	Hindi
+	Histogram	Histogramm
+	Hollow	Õõnes
+	Home	Avaleht
+	Horizontal	Rõhtne
+	Horizontal scale	Rõhtskaala
+	Horizontally	Rõhtsalt
+	Hue	Värvitoon
+	Hue Shift	Värvitooni nihe
+	Hue/Saturation…	Värvitoon/küllastus…
+	Hyphenation	Poolitus
+	Icon	Ikoon
+	Ignore	Eira
+	Ignore All	Eira kõiki
+	Image	Pilt
+	Image Size	Pildi suurus
+	Images	Pildid
+	Import	Impordi
+	Inches	Tollid
+	Increase Font Size	Suurenda fondi suurust
+	Index	Register
+	Inflate	Paisutus
+	Info	Teave
+	Inner Glow…	Sisemine kuma…
+	Input:	Sisend:
+	Insert	Lisa
+	Inspect Document	Kontrolli dokumenti
+	Install All	Paigalda kõik
+	Install Plug-in	Paigalda plugin
+	Install Plug-in…	Paigalda plugin…
+	Intensity	Tugevus
+	Interface	Kasutajaliides
+	Interface Language	Liidese keel
+	Interface language	Kasutajaliidese keel
+	Interface Theme	Kasutajaliidese kujundus
+	Interlaced	Ülerealaotusega
+	Interpolation	Interpoleerimine
+	Intersect	Ühisosa
+	Invert	Pööra ümber
+	Invert Mask	Pööra mask ümber
+	Isolate	Eralda
+	Italian	Itaalia
+	Italic	Kursiiv
+	Japanese	Jaapani
+	Join	Ühenda
+	Join our Discord	Liitu meie Discordiga
+	Join the ArtCraft Discord	Liitu ArtCrafti Discordiga
+	Join the ArtCraft Discord…	Liitu ArtCrafti Discordiga…
+	Join us on Discord	Liitu meiega Discordis
+	just now	äsja
+	Justification	Joondus
+	Justify	Rööpjoonda
+	Keep:	Säilita:
+	Kerning	Pärlvahe
+	Keyboard Shortcuts	Kiirklahvid
+	Keyboard Shortcuts…	Kiirklahvid…
+	Keywords	Märksõnad
+	Kind	Liik
+	Korean	Korea
+	Lab	Lab
+	Label	Silt
+	Labels	Sildid
+	Landscape	Rõhtpaigutus
+	Language	Keel
+	Language Options	Keele suvandid
+	Language:	Keel:
+	Lasso	Lasso
+	Lasso Tool	Lasso tööriist
+	Last	Viimane
+	Last commit	Viimane commit
+	Layer	Kiht
+	Layers	Kihid
+	Layout	Paigutus
+	Layout:	Paigutus:
+	Leading	Reavahe
+	Left	Vasak
+	Left Diagonal	Vasak diagonaal
+	Left in your system's fonts folder because the copies changed: {files}	Jäeti süsteemi fondikausta, sest koopiad muutusid: {files}
+	Left to Right	Vasakult paremale
+	Left:	Vasakul:
+	Length	Pikkus
+	Length:	Pikkus:
+	Lens Flare	Objektiivi helk
+	Less	Vähem
+	Letter	Kiri
+	Level 4	Tase 4
+	Levels	Tasemed
+	Levels…	Tasemed…
+	Libraries	Teegid
+	Library	Teek
+	License text	Litsentsitekst
+	Light	Hele
+	Light Blue	Helesinine
+	Light Direction	Valguse suund
+	Light Gray	Helehall
+	Light gray	Helehall
+	Light Intensity	Valguse tugevus
+	Light Theme	Hele kujundus
+	Light Type	Valguse tüüp
+	Lighten	Helenda
+	Lighter Color	Heledam värv
+	Lighting	Valgustus
+	Lighting Effects	Valgusefektid
+	Lightness	Heledus
+	Line	Joon
+	Line delta	Ridade muutus
+	Line spacing	Reavahe
+	Linear	Lineaarne
+	Linear Burn	Lineaarne põletus
+	Linear Gradient	Lineaarne gradient
+	Linear Light	Lineaarne valgus
+	Lines	Read
+	Lines +/−	Read +/−
+	Lines added	Lisatud read
+	Lines deleted	Kustutatud read
+	Link	Link
+	Links	Lingid
+	List	Loend
+	List View	Loendivaade
+	List view	Loendivaade
+	Location	Asukoht
+	Location:	Asukoht:
+	Lock	Lukusta
+	Lock Guides	Lukusta juhikud
+	Lock Slices	Lukusta lõigud
+	Long Lines	Pikad jooned
+	Long Strokes	Pikad tõmbed
+	lowercase	väiketähed
+	Luminance	Heledustihedus
+	Luminosity	Helendus
+	Magic Wand Tool	Võlukepi tööriist
+	Magnification	Suurendus
+	Margins	Veerised
+	Mask	Mask
+	Masks	Maskid
+	Matte	Matt
+	Measure	Mõõda
+	Median	Mediaan
+	Medium	Keskmine
+	Medium Dots	Keskmised punktid
+	Medium Gray	Keskmine hall
+	Medium Lines	Keskmised jooned
+	Merge	Ühenda
+	Merge Cells	Ühenda lahtrid
+	Merge Layers	Ühenda kihid
+	Merged PRs	Ühendatud PR-id
+	Mesh	Võrk
+	Message:	Sõnum:
+	Metadata	Metaandmed
+	Method	Meetod
+	Method:	Meetod:
+	Mezzotint	Metsotinto
+	Mezzotint…	Metsotinto…
+	Middle	Keskel
+	Midpoint	Keskpunkt
+	Midtones	Kesktoonid
+	Millimeters	Millimeetrid
+	Mirror	Peegel
+	Mobile	Mobiil
+	Mode	Režiim
+	Mode:	Režiim:
+	Model	Mudel
+	Models	Mudelid
+	Modern	Moodne
+	Modified	Muudetud
+	Monitor RGB	Monitori RGB
+	Mono	Mono
+	Monochrome	Ühevärviline
+	More Install All options	Rohkem kõigi paigaldamise suvandeid
+	More options for {family}	Rohkem suvandeid perekonnale {family}
+	Mosaic	Mosaiik
+	Mosaic Tiles	Mosaiikplaadid
+	Motion	Liikumine
+	Move	Liiguta
+	Move Down	Teisalda alla
+	Move Panel	Liiguta paneeli
+	Move Up	Teisalda üles
+	Multiply	Korruta
+	Name	Nimi
+	Name (A–Z)	Nimi (A–Z)
+	Name:	Nimi:
+	Navigation	Navigeerimine
+	Navigator	Navigeerija
+	Neon Glow	Neoonkuma
+	Never	Mitte kunagi
+	New	Uus
+	New Document	Uus dokument
+	New document	Uus dokument
+	New from Template	Uus mallist
+	New Group	Uus rühm
+	New Guide	Uus juhik
+	New Layer	Uus kiht
+	New Layer…	Uus kiht…
+	New Style…	Uus stiil…
+	New Swatch…	Uus värvinäidis…
+	New Window	Uus aken
+	New Workspace	Uus tööruum
+	New Workspace…	Uus tööruum…
+	New…	Uus…
+	Next	Järgmine
+	Next Appearance Mode	Järgmine ilmerežiim
+	Next Change	Järgmine muudatus
+	Next Page	Järgmine leht
+	Next page	Järgmine lehekülg
+	No	Ei
+	No Color	Värvita
+	No Dither	Ditheringuta
+	No Document	Dokumenti pole
+	No document	Dokumenti pole
+	No document open	Ühtegi dokumenti pole avatud
+	No fonts match “{text}”	Ükski font ei vasta tekstile „{text}”
+	No limit	Piiranguta
+	No matches.	Vasteid pole.
+	No recent files	Hiljutisi faile pole
+	No results	Tulemusi pole
+	No Selection	Valikut pole
+	No selection	Valikut pole
+	Noise	Müra
+	Nonbreaking Space	Poolitamatu tühik
+	None	Puudub
+	Not available	Pole saadaval
+	NTSC Colors	NTSC värvid
+	Number	Number
+	Object	Objekt
+	Octagon	Kaheksanurk
+	Odd Fields	Paaritud väljad
+	Odd pages only	Ainult paaritud leheküljed
+	Off	Väljas
+	Offset	Nihe
+	Offset:	Nihe:
+	OK	OK
+	Omit	Jäta välja
+	On	Sees
+	Only Web Colors	Ainult veebivärvid
+	Only you can make this change, with your own click or key press. An automation client can't.	Selle muudatuse saad teha ainult sina ise klõpsu või klahvivajutusega. Automaatikaklient seda ei saa.
+	Opacity	Läbipaistmatus
+	Open	Ava
+	Open link	Ava link
+	Open Recent	Ava hiljutine
+	Optimized	Optimeeritud
+	Options	Suvandid
+	Options…	Suvandid…
+	Ordinals	Järgarvud
+	Orientation	Suund
+	Orientation:	Suund:
+	Original	Originaal
+	Other	Muu
+	Outer Glow…	Välimine kuma…
+	Outline	Liigendus
+	Output	Väljund
+	Output:	Väljund:
+	Oval	Ovaal
+	Overlap:	Kattuvus:
+	Overlay	Kattekiht
+	Package…	Paki…
+	Page	Leht
+	Page {page} of {pages}	Leht {page} / {pages}
+	Pages	Lehed
+	Painting	Maalimine
+	Panel	Paneel
+	Panel menu	Paneeli menüü
+	Panel Options…	Paneeli suvandid…
+	Paper	Paber
+	Paragraph	Lõik
+	Paragraph Styles	Lõigulaadid
+	Password	Parool
+	Paste	Kleebi
+	Paste Special	Erikleepimine
+	Patchwork	Lapitekk
+	Path:	Tee:
+	Paths	Teed
+	Pattern	Muster
+	Pattern Type	Mustri tüüp
+	Pause	Peata
+	Pen	Pliiats
+	Pen Tool	Sulepea tööriist
+	Pencil	Grafiitpliiats
+	Pencil Tool	Pliiatsi tööriist
+	Pentagon	Viisnurk
+	Percentage	Protsent
+	Performance	Jõudlus
+	Perimeter	Ümbermõõt
+	Perspective	Perspektiiv
+	Photo	Foto
+	Photocopy	Valguskoopia
+	Picas	Piikad
+	Pin Light	Nõelvalgus
+	Pink	Roosa
+	Pixel	Piksel
+	Pixelate	Pikselda
+	Play	Esita
+	Plug-ins	Pluginad
+	Point	Punkt
+	Pointillize	Punktiiri
+	Pointillize…	Punktiiri…
+	Points	Punktid
+	Polygon Tool	Hulknurga tööriist
+	Polyline	Murdjoon
+	Portrait	Püstpaigutus
+	Portuguese	Portugali
+	Position	Asukoht
+	Position:	Asukoht:
+	Postcard	Postkaart
+	Poster	Plakat
+	Poster Edges	Plakatiservad
+	Posterization	Posteriseerimine
+	Posterize	Posteriseeri
+	Preferences…	Eelistused…
+	Prefix	Eesliide
+	Preserve	Säilita
+	Preserve Luminosity	Säilita helendus
+	Preset Manager	Eelseadete haldur
+	Preset:	Eelseade:
+	Presets	Eelseadistused
+	Presets:	Eelseaded:
+	Press keys…	Vajuta klahve…
+	Pressure	Surve
+	Preview	Eelvaade
+	Preview of {family} unavailable	Perekonna {family} eelvaade pole saadaval
+	Previous	Eelmine
+	Previous Change	Eelmine muudatus
+	Previous Page	Eelmine lehekülg
+	Previous page	Eelmine lehekülg
+	Print	Prindi
+	Printer	Printer
+	Printer:	Printer:
+	Printing	Printimine
+	Print…	Prindi…
+	Profile	Profiil
+	Progressive	Progressiivne
+	Proof Setup	Proovitrüki sätted
+	Properties	Atribuudid
+	Protect	Kaitse
+	PRs	PR-id
+	Public Domain	Avalik omand
+	Punctuation	Kirjavahemärgid
+	Purple	Lilla
+	Pyramid	Püramiid
+	Quality	Kvaliteet
+	Quick Actions	Kiirtoimingud
+	Radial Blur	Radiaalne hägusus
+	Radial Blur…	Radiaalne hägusus…
+	Radial Gradient	Radiaalne gradient
+	Radius	Raadius
+	Radius:	Raadius:
+	Range	Vahemik
+	Range:	Vahemik:
+	Rasterize	Rasterda
+	Ratio	Suhe
+	Rays	Kiired
+	Ready	Valmis
+	Real name	Pärisnimi
+	Recent	Hiljutised
+	Recent Colors	Viimati kasutatud värvid
+	Recent Files	Hiljutised failid
+	Recover	Taasta
+	Rectangle	Ristkülik
+	Rectangle Tool	Ristküliku tööriist
+	Redo	Tee uuesti
+	Reduce Noise	Vähenda müra
+	Refine	Täpsusta
+	Reflected	Peegeldatud
+	Refresh	Värskenda
+	Relative	Suhteline
+	Relative Colorimetric	Suhteline kolorimeetriline
+	Relaxed	Hõre
+	Relief	Reljeef
+	Reload	Laadi uuesti
+	Remove	Eemalda
+	Remove Background	Eemalda taust
+	Remove from favorites	Eemalda lemmikutest
+	Remove {family}?	Kas eemaldada {family}?
+	Rename	Nimeta ümber
+	Rename Group…	Nimeta rühm ümber…
+	Rename Style	Nimeta stiil ümber
+	Rename…	Nimeta ümber…
+	Repeat	Korda
+	Replace	Asenda
+	Replace {family}?	Kas asendada {family}?
+	Replace:	Asenda:
+	Reply	Vasta
+	Report	Aruanne
+	Report an Issue…	Teata probleemist…
+	Reselect	Vali uuesti
+	Reset	Lähtesta
+	Reset Preferences	Lähtesta eelistused
+	Reset…	Lähtesta…
+	Resolution	Eraldusvõime
+	Resolution:	Eraldusvõime:
+	Result	Tulemus
+	Resume	Jätka
+	Reveal in Finder	Näita Finderis
+	Reverse	Pööra järjestus
+	Reverse the order	Pööra järjestus ümber
+	Revert	Taasta
+	Review	Läbivaatus
+	RGB	RGB
+	RGB Color	RGB-värv
+	RGB:	RGB:
+	Right	Parem
+	Right Diagonal	Parem diagonaal
+	Right:	Paremal:
+	Rotate	Pööra
+	Rotate:	Pööra:
+	Rotation	Pööramine
+	Rotation:	Pööre:
+	Rounded Rectangle	Ümarnurkadega ristkülik
+	Roundness	Ümarus
+	Roundness:	Ümarus:
+	Rows	Read
+	Ruler	Joonlaud
+	Rulers & Grids	Joonlauad ja ruudustikud
+	Russian	Vene
+	Same name installed	Sama nimega font on paigaldatud
+	Sample Size	Näidise suurus
+	Samples load when you reconnect.	Näidised laaditakse, kui ühendus taastub.
+	Sandstone	Liivakivi
+	Saturation	Küllastus
+	Save	Salvesta
+	Save a Copy	Salvesta koopia
+	Save a Copy…	Salvesta koopia…
+	Save As	Salvesta nimega
+	Save as PDF	Salvesta PDF-ina
+	Save as Template	Salvesta mallina
+	Save as Template…	Salvesta mallina…
+	Save Preset…	Salvesta eelseade…
+	Save Selection	Salvesta valik
+	Save Selection…	Salvesta valik…
+	Saved	Salvestatud
+	Save…	Salvesta…
+	Scale	Mõõtkava
+	Scale:	Skaala:
+	Scaling	Skaleerimine
+	Scratch Disks	Töökettad
+	Scratch Disks…	Töökettad…
+	Screen	Ekraan
+	Search	Otsi
+	Security	Turvalisus
+	Segments	Lõigud
+	Select	Vali
+	Select a font to see its styles.	Laadide nägemiseks vali font.
+	Select All	Vali kõik
+	Select Objects	Vali objektid
+	Select:	Vali:
+	Selected pages	Valitud leheküljed
+	Selection	Valik
+	Selection Tool	Valiku tööriist
+	Selective	Valikuline
+	Send Backward	Saada tahapoole
+	Send to Back	Saada taha
+	Sensitivity	Tundlikkus
+	Sent to {printer}	Saadetud printerisse {printer}
+	Services	Teenused
+	Set	Määra
+	Set as Default	Määra vaikevalikuks
+	Set:	Komplekt:
+	Settings:	Sätted:
+	Settings…	Sätted…
+	Shadow	Vari
+	Shadows	Varjud
+	Shape	Kujund
+	Shape Effects	Kujundi efektid
+	Shape:	Kujund:
+	Shapes	Kujundid
+	Share	Jaga
+	Sharpness	Teravus
+	Shift	Shift
+	Short Lines	Lühikesed jooned
+	Short Strokes	Lühikesed tõmbed
+	Shortcut	Kiirklahv
+	Shortcuts	Kiirklahvid
+	Show	Kuva
+	Show All	Kuva kõik
+	Show Grid	Kuva ruudustik
+	Show Guides	Kuva juhikud
+	Show in Folder	Kuva kaustas
+	Show Installed	Kuva paigaldatud
+	Show License Text	Kuva litsentsitekst
+	Show Mask	Kuva mask
+	Show Mesh	Kuva võrk
+	Show Notice	Kuva teade
+	Show Rulers	Kuva joonlauad
+	Show rulers	Kuva joonlauad
+	Show Tool Tips	Kuva kohtspikrid
+	Show:	Kuva:
+	Sides:	Külgi:
+	Simplify	Lihtsusta
+	Size	Suurus
+	Size:	Suurus:
+	Sketch	Visand
+	Skew	Kalluta
+	Slice	Lõik
+	Slice Options	Lõigu suvandid
+	Slice Options…	Lõigu suvandid…
+	Slice Tool	Lõikamise tööriist
+	Slices	Lõigud
+	Small Caps	Kapiteelkiri
+	Smart Blur	Nutikas hägusus
+	Smart Blur…	Nutikas hägusus…
+	Smart Guides	Nutikad juhikud
+	Smart quotes	Nutikad jutumärgid
+	Smoothness	Siledus
+	Snap to Grid	Joonda ruudustikule
+	Soft Light	Pehme valgus
+	Softness	Pehmus
+	Solarize	Solariseeri
+	Some styles haven't been copied to your system's fonts folder yet	Mõnda laadi pole veel süsteemi fondikausta kopeeritud
+	Sort	Sordi
+	Sort by	Sordi välja järgi
+	Source	Allikas
+	Source code on GitHub	Lähtekood GitHubis
+	Spaces	Tühikud
+	Spacing	Vahe
+	Spacing:	Vahe:
+	Spanish	Hispaania
+	Spatter	Pritsmed
+	Special	Erimärgid
+	Speckle	Täpid
+	Speed	Kiirus
+	Spelling	Õigekiri
+	Spherize	Kerasta
+	Split	Tükelda
+	Spot Color	Lisavärv
+	Spray Radius	Pihusti raadius
+	Square	Ruudukujuline
+	Square Size	Ruudu suurus
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Stacked	Virnas
+	Stained Glass	Vitraaž
+	Stamp	Tempel
+	Standard	Standard
+	Standard Ligatures	Tavaligatuurid
+	Star	Täht
+	Start at:	Alusta kohalt:
+	Statistics	Statistika
+	Status Bar	Olekuriba
+	Stippled	Täpiline
+	Stop	Lõpeta
+	Strength	Tugevus
+	Stretch	Venita
+	Strikethrough	Läbikriipsutus
+	Stroke	Joon
+	Stroke Color	Joone värv
+	Stroke Length	Tõmbe pikkus
+	Stroke Options	Joone suvandid
+	Stroke:	Joon:
+	Studio	Stuudio
+	Style	Stiil
+	Style:	Laad:
+	Styles	Laadid
+	Stylize	Stiliseeri
+	Subdivisions	Alajaotused
+	Subject	Teema
+	Subscript	Allindeks
+	Subset	Alamhulk
+	Subtitle	Alapealkiri
+	Subtract	Lahuta
+	Sumi-e	Sumi-e
+	Summary	Kokkuvõte
+	Superscript	Ülaindeks
+	Swatches	Värvinäidised
+	Symbol	Sümbol
+	Symbols	Sümbolid
+	Sync with system	Sünkrooni süsteemiga
+	System	Süsteem
+	Tab	Tabeldus
+	Table	Tabel
+	Table style	Tabelistiil
+	Tables	Tabelid
+	Tabs	Tabelduskohad
+	Taper	Kitsene
+	Target	Siht
+	Target:	Siht:
+	Temperature	Temperatuur
+	Templates	Mallid
+	Text	Tekst
+	Text color	Teksti värv
+	Text:	Tekst:
+	Texture	Tekstuur
+	The font list offered is older than the one in use, so it wasn't used.	Pakutud fondiloend on vanem kui kasutusel olev, seega seda ei kasutatud.
+	The fonts for {families} couldn't be updated in your system's fonts folder. Open a family to see why.	Perekondade {families} fonte ei õnnestunud süsteemi fondikaustas uuendada. Põhjuse nägemiseks ava perekond.
+	The list on this computer is damaged. Your installed fonts still work.	Selle arvuti loend on rikutud. Paigaldatud fondid töötavad endiselt.
+	The passwords don't match.	Paroolid ei ühti.
+	The {source} family of this name is installed. Install offers to replace it.	Selle nimega perekond allikast {source} on paigaldatud. Paigaldamine pakub selle asendamist.
+	Theme	Kujundus
+	There are no font files to remove.	Eemaldatavaid fondifaile pole.
+	Thickness	Paksus
+	This family comes from a source you added ({url}). Craft doesn't review its fonts or their licenses.	See perekond pärineb sinu lisatud allikast ({url}). Craft ei vaata selle fonte ega nende litsentse üle.
+	Threshold	Lävi
+	Thumbnails	Pisipildid
+	Tile	Paan
+	Tile Size	Paani suurus
+	Tilt	Kalle
+	Time	Aeg
+	Timecode	Ajakood
+	Timeline	Ajajoon
+	Tint	Toon
+	Tint Color	Tooni värv
+	Title	Pealkiri
+	To	Kuni
+	Tolerance	Tolerants
+	Tolerance:	Tolerants:
+	Tool	Tööriist
+	Toolbars	Tööriistaribad
+	Tools	Tööriistad
+	Top	Ülal
+	Top Left	Ülal vasakul
+	Top Right	Ülal paremal
+	Top:	Ülal:
+	Total	Kokku
+	Total:	Kokku:
+	Tracking	Jälitus
+	Transform	Teisenda
+	Translate	Tõlgi
+	Transparency	Läbipaistvus
+	Transparent	Läbipaistev
+	Trap…	Ülekate…
+	Triangle	Kolmnurk
+	Try {family} again	Proovi perekonda {family} uuesti
+	Turbulent	Turbulentne
+	Twirl	Keeruta
+	Twist	Vääna
+	Type	Tüüp
+	Type Tool	Teksti tööriist
+	Type:	Tüüp:
+	Typewriter	Kirjutusmasin
+	Type…	Tipp…
+	Underline	Allakriipsutus
+	Undo	Võta tagasi
+	Undo {action}	Võta tagasi: {action}
+	Ungroup	Tühista rühmitus
+	Uniform	Ühtlane
+	Units	Ühikud
+	Unknown	Tundmatu
+	Unlock	Ava lukust
+	Unsharp Mask	Teravusmask
+	Untitled	Pealkirjata
+	Up	Üles
+	Updates	Uuendused
+	UPPERCASE	SUURTÄHED
+	Use Default	Kasuta vaikeväärtust
+	User	Kasutaja
+	Username	Kasutajanimi
+	Value	Väärtus
+	Variables	Muutujad
+	Version	Versioon
+	Vertical	Püstine
+	Vertical Alignment	Püstjoondus
+	Vertical Type Tool	Püstteksti tööriist
+	Vertically	Püstiselt
+	Very High	Väga kõrge
+	Vibrance	Elavus
+	Video	Video
+	View	Vaade
+	Visibility	Nähtavus
+	Vivid Light	Ere valgus
+	Voice	Hääl
+	W:	L:
+	Warnings	Hoiatused
+	Warp	Kooluta
+	Watermark	Vesimärk
+	Wave	Laineline
+	Wave…	Laine…
+	Web	Veeb
+	Website	Veebisait
+	Weight	Jämedus
+	Wet	Märg
+	White	Valge
+	White Intensity	Valge tugevus
+	White Is High	Valge on kõrge
+	Whites	Valged
+	Width and Height	Laius ja kõrgus
+	Width:	Laius:
+	Window	Aken
+	Windows	Aknad
+	Words	Sõnad
+	Working CMYK	Töö-CMYK
+	Workspaces	Tööruumid
+	X	X
+	Y	Y
+	Yes	Jah
+	yesterday	eile
+	You're offline	Ühendus puudub
+	Your changes will be lost if you don't save them.	Salvestamata muudatused lähevad kaotsi.
+	Zoom	Suum
+	Zoom In	Suurenda
+	Zoom in	Suurenda
+	Zoom Out	Vähenda
+	Zoom out	Vähenda
+	Zoom Tool	Suumi tööriist
+	{family} can't be installed	Fonti {family} ei saa paigaldada
+	{family} couldn't be removed: {error}	Fonti {family} ei õnnestunud eemaldada: {error}
+	{family} from {installed} is being installed. When that is done, you can replace it with the {source} version.	Fonti {family} allikast {installed} paigaldatakse. Kui see on tehtud, saad selle asendada allika {source} versiooniga.
+	{family} is already installed from {installed}. Replace it with the {source} version?	{family} on juba paigaldatud allikast {installed}. Kas asendada see allika {source} versiooniga?
+	{family} is installed.	{family} on paigaldatud.
+	{family} is {size} from {host}, the server of {source}, a source you added. Your answer applies to every ArtCraft app.	Fondi {family} suurus on {size} ja see laaditakse serverist {host}, mis kuulub sinu lisatud allikale {source}. Sinu vastus kehtib igas rakenduses.
+	{family} is {size} from {source}. Your answer applies to every ArtCraft app.	Fondi {family} suurus on {size} ja see laaditakse allikast {source}. Sinu vastus kehtib igas rakenduses.
+	{n} files	{n} faili
+	{n} h ago	{n} h tagasi
+	{n} min ago	{n} min tagasi
+	{shown} of {total} families	Perekondi: {shown}/{total}
+	{styles}, {size}	{styles}, {size}
+	{what}, {percent}% of {size}	{what}, {percent}% / {size}
+	{what}: {error}	{what}: {error}
+	● Recording	● Salvestamine
+@id	language.name	Eesti
+@msg	Couldn't open {name}: {e}	{name} avamine nurjus: {e}
+@plural	+{n} more|+{n} more	+{n} veel|+{n} veel
+@plural	Accept All ({n})|Accept All ({n})	Nõustu kõigiga ({n})|Nõustu kõigiga ({n})
+@plural	Filters: {n} on|Filters: {n} on	Filtreid sees: {n}|Filtreid sees: {n}
+@plural	Reject All ({n})|Reject All ({n})	Lükka kõik tagasi ({n})|Lükka kõik tagasi ({n})
+@plural	Undo {n} Action|Undo {n} Actions	Võta tagasi {n} toiming|Võta tagasi {n} toimingut
+@plural	{n} autosave version|{n} autosave versions	{n} automaatsalvestuse versioon|{n} automaatsalvestuse versiooni
+@plural	{n} byte|{n} bytes	{n} bait|{n} baiti
+@plural	{n} commit|{n} commits	{n} commit|{n} commit'i
+@plural	{n} contributor|{n} contributors	{n} kaasautor|{n} kaasautorit
+@plural	{n} error|{n} errors	{n} viga|{n} viga
+@plural	{n} family|{n} families	{n} perekond|{n} perekonda
+@plural	{n} font source couldn't be loaded|{n} font sources couldn't be loaded	{n} fondiallikat ei õnnestunud laadida|{n} fondiallikat ei õnnestunud laadida
+@plural	{n} glyph|{n} glyphs	{n} glüüf|{n} glüüfi
+@plural	{n} item|{n} items	{n} üksus|{n} üksust
+@plural	{n} Layer|{n} Layers	{n} kiht|{n} kihti
+@plural	{n} message|{n} messages	{n} teade|{n} teadet
+@plural	{n} page|{n} pages	{n} lehekülg|{n} lehekülge
+@plural	{n} result|{n} results	{n} tulemus|{n} tulemust
+@plural	{n} session has unsaved changes:|{n} sessions have unsaved changes:	{n} seansil on salvestamata muudatusi:|{n} seansil on salvestamata muudatusi:
+@plural	{n} step|{n} steps	{n} samm|{n} sammu
+@plural	{n} style installed|{n} styles installed	{n} laad paigaldatud|{n} laadi paigaldatud
+@plural	{n} style|{n} styles	{n} laad|{n} laadi
+@plural	{n} warning|{n} warnings	{n} hoiatus|{n} hoiatust
+theme	Appearance	Ilme
+unit	{n} B	{n} B
+unit	{n} GB	{n} GB
+unit	{n} GiB	{n} GiB
+unit	{n} KB	{n} KB
+unit	{n} KiB	{n} KiB
+unit	{n} MB	{n} MB
+unit	{n} MiB	{n} MiB
+unit	{n} TB	{n} TB
+unit	{n} TiB	{n} TiB

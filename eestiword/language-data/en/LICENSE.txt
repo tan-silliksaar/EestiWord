@@ -1,0 +1,9 @@
+English word list and hyphenation patterns used by EestiWord, taken from Tan Silliksaar's Keeleabi wasm-en dictionaries (en_US.txt, en_US.patterns, en_US.exceptions).
+
+The English word list is the Aspell/SCOWL en_US list:
+
+Copyright 2000-2026 by Kevin Atkinson
+
+Permission to use, copy, modify, distribute, and sell any part of SCOWLv2, or word lists created from it, is hereby granted without fee, provided that the above copyright notice appears in all copies and that both the above copyright notice and this notice appear in supporting documentation.
+
+Hyphenation follows the Keeleabi English hyphenator (Liang patterns and compound splitting).

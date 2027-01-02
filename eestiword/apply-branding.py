@@ -37,6 +37,14 @@ This distribution keeps WordCraft's MIT OR Apache-2.0 license and the notices
 below. ArtCraft trademarks and brand files from docs/brand/ are not included,
 as required for modified versions.
 
+EestiWord language data
+- Estonian word lists `eestiword/language-data/et/` (lemmad.txt, vormid.txt, silbitus.dic) —
+  Eesti Keele Instituut, https://arhiiv.eki.ee/tarkvara/wordlist/, EKI licence / CC BY 4.0.
+  See `eestiword/language-data/et/LICENSE.txt`.
+- English word list and hyphenation patterns `eestiword/language-data/en/` — Aspell/SCOWL
+  en_US list (Kevin Atkinson) and Keeleabi English hyphenation data.
+  See `eestiword/language-data/en/LICENSE.txt`.
+
 ----- Original WordCraft NOTICE -----
 
 """
@@ -137,7 +145,48 @@ def update_attribution() -> None:
         for line in text.splitlines(keepends=True)
         if not line.startswith("| `docs/brand/")
     ]
-    write_if_changed(ROOT / "ATTRIBUTION.md", "".join(lines))
+    text = "".join(lines)
+    marker = "| `crates/validate/src/model.rs`"
+    extra = [
+        "| `logo.svg` | Tan Silliksaar | original EestiWord logo artwork supplied for this fork | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Master EestiWord mark used for the website, app icon, and PWA icons |",
+        "| `assets/app-icon/eestiword.svg` | Tan Silliksaar | copy of `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | EestiWord application icon source |",
+        "| `assets/app-icon/eestiword.ico` | Tan Silliksaar | rendered from `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Favicon for the Eesti Word web app |",
+        "| `eestiword/web/icon.svg` | Tan Silliksaar | copy of `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Favicon and installable-web icon |",
+        "| `eestiword/web/icons/apple-touch-icon.png` | Tan Silliksaar | rendered from `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Apple touch icon for the installable web app |",
+        "| `eestiword/web/icons/icon-192.png` | Tan Silliksaar | rendered from `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | 192 px PWA icon |",
+        "| `eestiword/web/icons/icon-512.png` | Tan Silliksaar | rendered from `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | 512 px PWA icon |",
+        "| `eestiword/web/icons/icon-512-maskable.png` | Tan Silliksaar | rendered from `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Maskable 512 px PWA icon |",
+        "| `eestiword/www/logo.svg` | Tan Silliksaar | copy of `logo.svg` | MIT OR Apache-2.0, like the code ([`LICENSE-MIT`](LICENSE-MIT), [`LICENSE-APACHE`](LICENSE-APACHE)) | Marketing-site logo for www.eestiword.ee |",
+    ]
+    extra.extend(
+        f"| `crates/ui-egui/icons/{name}` | Tan Silliksaar | original drawing for EestiWord proofing-tool choices | MIT OR Apache-2.0 | UI icon |"
+        for name in (
+            "proofAi.svg",
+            "proofAnthropic.svg",
+            "proofAzure.svg",
+            "proofBuiltin.svg",
+            "proofDeepseek.svg",
+            "proofGemini.svg",
+            "proofGroq.svg",
+            "proofMistral.svg",
+            "proofOff.svg",
+            "proofOpenai.svg",
+            "proofOpenrouter.svg",
+            "proofTartu.svg",
+            "proofTogether.svg",
+            "proofVabamorf.svg",
+            "proofXai.svg",
+        )
+    )
+    missing = [row for row in extra if row.split("|")[1].strip() not in text]
+    if missing:
+        insert_at = text.find(marker)
+        if insert_at == -1:
+            text = text.rstrip() + "\n" + "\n".join(missing) + "\n"
+        else:
+            line_end = text.find("\n", insert_at)
+            text = text[: line_end + 1] + "\n".join(missing) + "\n" + text[line_end + 1 :]
+    write_if_changed(ROOT / "ATTRIBUTION.md", text)
 
 
 def apply_source_branding() -> None:
@@ -221,7 +270,22 @@ def apply_source_branding() -> None:
     )
     replace_in_file(
         "crates/ui-egui/src/prefs.rs",
-        [("show_discord: true,", "show_discord: false,")],
+        [
+            ("show_discord: true,", "show_discord: false,"),
+            (
+                "language: i18n::AUTO.into(),",
+                'language: if cfg!(test) { i18n::AUTO.into() } else { i18n::DEFAULT.into() },',
+            ),
+        ],
+    )
+    replace_in_file(
+        "crates/ui-egui/src/options.rs",
+        [
+            (
+                '("language.interface", Choice(crate::i18n::AUTO.to_string()))',
+                '("language.interface", Choice(if cfg!(test) { crate::i18n::AUTO.to_string() } else { crate::i18n::DEFAULT.to_string() }))',
+            )
+        ],
     )
     replace_in_file(
         "crates/ui-egui/src/app/commands.rs",
@@ -291,6 +355,15 @@ def apply_source_branding() -> None:
                 'assert_eq!(version(BuildFlavor::NightlyV1, "0.18.1"), "WordCraft 0.18.1 (nightly-v1)");',
                 'assert_eq!(version(BuildFlavor::NightlyV1, "0.18.1"), "EestiWord 0.18.1 (nightly-v1)");',
             ),
+        ],
+    )
+    replace_in_file(
+        "apps/wordcraft-web/index.html",
+        [
+            ("<title>WordCraft</title>", "<title>Eesti Word</title>"),
+            ('href="../../assets/app-icon/wordcraft.ico"', 'href="../../assets/app-icon/eestiword.ico"'),
+            ("Loading WordCraft&hellip;", "Loading Eesti Word&hellip;"),
+            ('<html lang="en">', '<html lang="et">'),
         ],
     )
     replace_in_file(
@@ -436,9 +509,21 @@ def apply_source_branding() -> None:
             )
         ],
     )
+    apply_sample()
     replace_in_file(
         "crates/engine/src/sample.rs",
         [('link: Some("https://getartcraft.com/".into())', f'link: Some("{GITHUB}".into())')],
+    )
+    replace_in_file(
+        "crates/engine/src/cmd/tools/tests.rs",
+        [
+            ('{"text": "Membership"}', '{"text": "Liikmesus"}'),
+            ('ends_with("Membership")', 'ends_with("Liikmesus")'),
+        ],
+    )
+    replace_in_file(
+        "crates/engine/src/cmd/packs.rs",
+        [("Session::new(crate::sample::sample_document())", "Session::new(wordcraft_doc::Document::new())")],
     )
     replace_in_file(
         "crates/ui-egui/src/i18n/audit.rs",
@@ -485,6 +570,9 @@ def verify() -> None:
         problems.append("ATTRIBUTION.md lost the asset policy paragraph")
     if "| `docs/brand/" in attribution:
         problems.append("ATTRIBUTION.md still lists ArtCraft brand files")
+    sample = (ROOT / "crates/engine/src/sample.rs").read_text(encoding="utf-8")
+    if "Avatud stuudio käsiraamat" not in sample:
+        problems.append("sample.rs is missing the Estonian sample document")
     if problems:
         print("branding verification failed:", file=sys.stderr)
         for problem in problems:
@@ -493,11 +581,51 @@ def verify() -> None:
     print("branding verification passed")
 
 
+def apply_sample() -> None:
+    src = ROOT / "eestiword" / "sample.rs"
+    dst = ROOT / "crates/engine/src/sample.rs"
+    if src.exists():
+        write_if_changed(dst, src.read_text(encoding="utf-8"))
+
+
+def apply_i18n() -> None:
+    overlay = ROOT / "eestiword" / "i18n" / "apply-et.py"
+    if overlay.exists():
+        subprocess.run([sys.executable, str(overlay)], cwd=ROOT, check=True)
+    path = ROOT / "crates/ui-egui/src/i18n.rs"
+    text = path.read_text(encoding="utf-8")
+    new = text
+    if 'pub const DEFAULT: &str = "et";' not in new:
+        new = new.replace(
+            'pub const AUTO: &str = "auto";\n',
+            'pub const AUTO: &str = "auto";\n\n/// EestiWord\'s default interface language.\npub const DEFAULT: &str = "et";\n',
+            1,
+        )
+    new = new.replace(
+        "first_starting(tags.iter().map(String::as_str), starts_by_itself).unwrap_or(Lang::EN)",
+        "first_starting(tags.iter().map(String::as_str), starts_by_itself).unwrap_or_else(fallback_lang)",
+    )
+    if "fn fallback_lang()" not in new:
+        new = new.replace(
+            "/// The system language (looked up once).",
+            "/// The language used when the system language is missing or unsupported.\n"
+            "fn fallback_lang() -> Lang {\n"
+            "    Lang::from_code(DEFAULT).unwrap_or(Lang::EN)\n"
+            "}\n\n"
+            "/// The system language (looked up once).",
+            1,
+        )
+    if new != text:
+        path.write_text(new, encoding="utf-8")
+        print("updated crates/ui-egui/src/i18n.rs")
+
+
 def main() -> None:
     remove_brand_files()
     update_notice()
     update_attribution()
     apply_source_branding()
+    apply_i18n()
     regen = ROOT / "eestiword" / "regen-readme.sh"
     subprocess.run(["sh", str(regen)], cwd=ROOT, check=True)
     verify()

@@ -2722,11 +2722,11 @@ fn accessibility_and_quick_parts() {
     let mut s = Session::new(crate::sample::sample_document());
     let r = s.run("file.accessibility", &json!({})).unwrap();
     assert!(r["issues"].is_array());
-    s.run("select.text", &json!({"text": "Membership"})).unwrap();
+    s.run("select.text", &json!({"text": "Liikmesus"})).unwrap();
     s.run("insert.quickParts", &json!({"save": "m"})).unwrap();
     s.run("caret.docEnd", &json!({})).unwrap();
     s.run("insert.quickParts", &json!({"insert": "m"})).unwrap();
-    assert!(s.doc.plain_text(StoryRef::Body).ends_with("Membership"));
+    assert!(s.doc.plain_text(StoryRef::Body).ends_with("Liikmesus"));
 }
 
 /// #407 Language: the selection's language and "do not check", the default language and

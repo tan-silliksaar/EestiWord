@@ -27,6 +27,13 @@ EestiWord-only files live in `eestiword/`:
 | `eestiword/regen-readme.sh` | Rebuilds root `README.md` with EestiWord first and WordCraft second |
 | `eestiword/apply-branding.py` | Re-applies license and branding rules after an upstream merge |
 | `eestiword/sync-upstream.sh` | Fetches WordCraft, merges `upstream/main`, reapplies branding, regenerates `README.md` |
+| `eestiword/i18n/` | Vendored interface catalogs, including the complete Estonian overlay |
+| `eestiword/i18n/apply-et.py` | Rebuilds the Estonian catalogs from the overlay translations |
+| `eestiword/sample.rs` | Estonian showcase sample copied onto `crates/engine/src/sample.rs` |
+| `eestiword/language-data/` | Estonian EKI word lists and English Keeleabi dictionaries used for proofing |
+| `eestiword/www/` | Public website for www.eestiword.ee |
+| `eestiword/prepare-web.py` | Renames the built web files to `eestiword-*` and writes `home.html` for the marketing site |
+| `eestiword/publish-bunny.py` | Uploads the prepared site to Bunny storage without touching `vabamorf/` |
 
 Git remotes:
 
@@ -72,6 +79,27 @@ These are the EestiWord changes currently applied on top of WordCraft.
 - Left crate names, binary names, and most internal WordCraft identifiers unchanged so later WordCraft updates merge cleanly.
 - Allowed the EestiWord product name in the interface-string audit, which previously special-cased WordCraft.
 - Left the WordCraft application icon in place for now; it is WordCraft artwork under the project license, not an ArtCraft trademark.
+
+### Language
+
+- Made Estonian the default interface language.
+- Kept Automatic and every other language WordCraft currently supports.
+- Vendored the craft-i18n catalogs in `eestiword/i18n` so those languages work without a separate checkout.
+- Completed the Estonian catalogs for the strings the app uses, including command labels, dialogs, status text, plural counts such as “1 font not installed”, and the shared Craft interface strings.
+- Used Microsoft Estonian Word terminology for standard commands where a public term exists, such as Fail, Avaleht, Salvesta nimega, Paks, Kursiiv, Allakriipsutus, Spikker, Suvandid, and Laadid.
+- Replaced the built-in sample handbook with an Estonian document, *Avatud stuudio käsiraamat*.
+- When the system prefers a dark appearance and the interface theme is not Light, the sample and a default new document are drawn as light text on a dark page. Opened files and the other templates keep their own page.
+- Proofs Estonian with the EKI word lists (`silbitus.dic`, `vormid.txt`, `lemmad.txt`) for spelling and hyphenation, in the same WASM as the rest of the app.
+- Uses Keeleabi English hyphenation and dictionaries, with WordCraft’s English tools kept as a fallback.
+- Detects Estonian and English paragraph by paragraph from those dictionaries, and treats an uncertain paragraph as Estonian.
+- Makes Estonian the default proofing language for new documents when the interface is Estonian.
+- Adds an optional TartuNLP switch for Estonian grammar correction. The setting is saved with the other preferences, including in the browser’s `localStorage`.
+- The status-bar language control opens a proofing-tools window with three choices: built-in language tools, a pasted AI API key, or no spelling or grammar check.
+- Built-in tools can use the built-in dictionaries, TartuNLP, or Filosoft Vabamorf. Hyphenation always uses the built-in lists and is turned on or off in Layout › Hyphenation.
+- Vabamorf is loaded at runtime from the published WASM module; it is not bundled in this repository.
+- Bring-your-own-key proofreading sends one JSON prompt that asks for issues and the paragraph language. The detected language is shown under the AI options and on the status bar.
+- The web app page title is Eesti Word. Published favicon, JavaScript and WebAssembly files use the `eestiword-` prefix.
+- A push to `main` builds the web app and marketing site and uploads them to Bunny storage at `eestiword`. The marketing `index.html` is stored as `home.html`. The `vabamorf/` folder in that storage is left unchanged.
 
 ### README
 

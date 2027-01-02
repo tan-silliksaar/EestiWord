@@ -444,7 +444,7 @@ impl WordApp {
         v.single_column.hash(&mut h);
         v.fit.hash(&mut h);
         v.zoom.to_bits().hash(&mut h);
-        v.dark_mode.hash(&mut h);
+        crate::canvas::dark_page(self).hash(&mut h);
         v.show_markup.hash(&mut h);
         v.track_changes_pane.hash(&mut h);
         v.proofing.hash(&mut h);
@@ -568,7 +568,7 @@ impl WordApp {
         self.session.view.read_zoom.to_bits().hash(&mut h);
         // The zoom the bar draws. The page takes the session's zoom only after the bar's turn in the pass.
         self.canvas.zoom().to_bits().hash(&mut h);
-        self.session.view.dark_mode.hash(&mut h);
+        crate::canvas::dark_page(self).hash(&mut h);
         self.session.view.marks.hash(&mut h);
         self.session.view.field_codes.hash(&mut h);
         self.session.view.show_markup.hash(&mut h);

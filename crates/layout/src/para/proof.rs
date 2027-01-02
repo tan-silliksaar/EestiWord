@@ -20,7 +20,20 @@ impl ProofRun {
 /// formatting ([`CellText::chr`]) for a paragraph in a table, as layout resolves it.
 pub fn proof_runs(doc: &Document, p: &Paragraph, table: Option<&CharProps>) -> Vec<ProofRun> {
     let style = p.props.style.as_deref();
-    p.run_ranges().map(|(r, c)| ProofRun::of(r, &doc.styles.resolve_char_in(style, table, c))).collect()
+    let mut runs: Vec<ProofRun> = p.run_ranges().map(|(r, c)| ProofRun::of(r, &doc.styles.resolve_char_in(style, table, c))).collect();
+    detect_paragraph_langs(doc, p, &mut runs);
+    runs
+}
+
+/// Rewrites English and Estonian runs to the paragraph's detected language.
+pub fn detect_paragraph_langs(doc: &Document, p: &Paragraph, runs: &mut [ProofRun]) {
+    let fallback_et = doc.styles.default_chr.lang.as_deref().is_some_and(|t| t.to_ascii_lowercase().starts_with("et"))
+        || runs.iter().any(|r| wordcraft_eesti_proof::is_estonian(r.lang));
+    let mut spans: Vec<(std::ops::Range<usize>, wordcraft_proof::ProofLang)> = runs.iter().map(|r| (r.range.clone(), r.lang)).collect();
+    wordcraft_eesti_proof::detect_runs(&p.text, &mut spans, fallback_et);
+    for (run, span) in runs.iter_mut().zip(spans) {
+        run.lang = span.1;
+    }
 }
 
 /// The language of the run holding byte `off` (English past the last run).
@@ -47,7 +60,7 @@ pub fn paragraph_issues(
     let text = proof_text(p);
     let spans: Vec<(std::ops::Range<usize>, wordcraft_proof::ProofLang)> = runs.iter().map(|r| (r.range.clone(), r.lang)).collect();
     let skipped = skipped_ranges(runs);
-    let issues = wordcraft_proof::check_text_with(&text, &spans, spelling, grammar, list_item);
+    let issues = wordcraft_eesti_proof::check_text_with(&text, &spans, spelling, grammar, list_item);
     if skipped.is_empty() {
         return issues;
     }

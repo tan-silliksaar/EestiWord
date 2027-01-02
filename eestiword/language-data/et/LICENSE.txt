@@ -1,0 +1,15 @@
+Eesti Keele Instituut word lists (lemmad.txt, vormid.txt, silbitus.dic)
+Source: https://arhiiv.eki.ee/tarkvara/wordlist/
+Licence: EKI software licence / Creative Commons BY 4.0 as published by the Institute of the Estonian Language.
+
+The present Licence Agreement gives the user of this Software Product the right to use the Product for whatever purpose (incl. distribution, copying, altering, inclusion in other software, and selling) on the following conditions:
+
+1. The present Licence Agreement should belong unaltered to each copy ever made of this Product;
+2. Neither the Institute of the Estonian Language nor the author(s) of the Product will take responsibility for any detriment, direct or indirect, possibly ensuing from the application of the Product;
+3. The IEL is ready to share the Product with other users as we wish to advance research on the Estonian language and to promote the use of Estonian in rapidly developing infotechnology, yet we refuse to bind ourselves to any further obligation.
+
+Institute of the Estonian Language
+Roosikrantsi 6, 10119 Tallinn, ESTONIA
+tarkvara@eki.ee
+
+EestiWord uses these lists for Estonian spelling, hyphenation and paragraph language detection. Syllable and compound marks from silbitus.dic drive hyphenation.

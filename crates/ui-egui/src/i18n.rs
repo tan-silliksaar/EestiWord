@@ -5,14 +5,16 @@
 //! one entry at a time, and a missing translation never fails a build, a test or a release.
 //!
 //! The catalogs live in [storytold/craft-i18n](https://github.com/storytold/craft-i18n)
-//! (`locales/<locale>/common.tsv` and `wordcraft.tsv`), not in this repository. `build.rs` embeds
-//! them from `CRAFT_I18N_DIR` (CI and releases check out the SHA in `craft-i18n.rev`); without it
-//! the build is English only. Lookup, fallback (`pt-br` → `pt` → English, app rows over shared
+//! (`locales/<locale>/common.tsv` and `wordcraft.tsv`). EestiWord vendors them in
+//! `eestiword/i18n` and overlays a complete Estonian catalog. `build.rs` embeds the vendored
+//! set by default, or `CRAFT_I18N_DIR` when that checkout is set; the Estonian files still come
+//! from the overlay. Lookup, fallback (`pt-br` → `pt` → English, app rows over shared
 //! ones), plurals, language names and locale matching are the `craft-i18n` crate's (craft-libs).
 //!
-//! The `language` setting is `auto` by default: the UI follows the operating system's language
-//! (Windows display language, macOS preferred languages, `LANG`/`LC_*` elsewhere) when there is a
-//! catalog for it, and English otherwise. File ▸ Options ▸ Interface language picks one by hand.
+//! The `language` setting is Estonian (`et`) by default. `auto` follows the operating system's
+//! language (Windows display language, macOS preferred languages, `LANG`/`LC_*` elsewhere) when
+//! there is a catalog for it, and Estonian otherwise. File ▸ Options ▸ Interface language picks
+//! any currently supported language, including Automatic and English.
 //!
 //! # Adding or changing a translation
 //! In craft-i18n: add rows to `locales/<locale>/wordcraft.tsv` (its `docs/integration.md`); they
@@ -66,6 +68,9 @@ pub fn catalogs() -> std::sync::Arc<I18n> {
 /// The `language` setting that follows the system.
 pub const AUTO: &str = "auto";
 
+/// EestiWord's default interface language.
+pub const DEFAULT: &str = "et";
+
 /// One interface language WordCraft offers: what the app needs beyond the catalogs. Its name and
 /// translations come from craft-i18n.
 pub struct LangInfo {
@@ -107,7 +112,8 @@ pub static LANGUAGES: [LangInfo; 36] = [
     // grammar, hyphenation), so new documents are written in Polish with this interface.
     LangInfo { code: "pl", prefer_hans: false, editing_lang: Some("pl-PL") },
     LangInfo { code: "cs", prefer_hans: false, editing_lang: Some("cs-CZ") },
-    LangInfo { code: "et", prefer_hans: false, editing_lang: None },
+    // Estonian: EestiWord proofs it from the EKI word lists, so new documents are written in Estonian.
+    LangInfo { code: "et", prefer_hans: false, editing_lang: Some("et-EE") },
     // German, neutral across Germany, Austria and Switzerland; `de`, `de-DE`, `de-AT`, `de-CH` …
     // resolve here.
     LangInfo { code: "de", prefer_hans: false, editing_lang: None },
@@ -317,7 +323,13 @@ pub fn first_supported<'a>(tags: impl IntoIterator<Item = &'a str>) -> Option<La
     tags.into_iter().find_map(lang_from_tag)
 }
 
-/// The system language (looked up once). English when it can't be determined or isn't supported.
+/// The language used when the system language is missing or unsupported.
+fn fallback_lang() -> Lang {
+    Lang::from_code(DEFAULT).unwrap_or(Lang::EN)
+}
+
+/// The system language (looked up once). English in tests; otherwise Estonian when the system
+/// language can't be determined or isn't supported.
 pub fn system_lang() -> Lang {
     // Tests drive the UI by its English labels whatever the machine's language is.
     if cfg!(test) {
@@ -334,7 +346,7 @@ fn detect_system_lang() -> Lang {
         return l;
     }
     let tags: Vec<String> = sys_locale::get_locales().take(16).collect();
-    first_starting(tags.iter().map(String::as_str), starts_by_itself).unwrap_or(Lang::EN)
+    first_starting(tags.iter().map(String::as_str), starts_by_itself).unwrap_or_else(fallback_lang)
 }
 
 /// [`first_supported`], passing over the languages `starts` refuses by their code.

@@ -3895,3 +3895,53 @@ fn special_characters_uses_the_dialog_width_for_names_and_shortcuts() {
     let right = dialog.right() - table.right();
     assert!(right <= left * 2.0, "table {table:?} leaves unused space in {dialog:?}");
 }
+
+#[test]
+fn proof_tools_opens_settings_under_the_selected_choice() {
+    use egui::accesskit::Role;
+    let mut h = app_harness(app_with("Tere"));
+    h.run_steps(3);
+    open_named(&mut h, "proofTools", json!({}));
+    h.run_steps(5);
+    assert!(h.query_by_role_and_label(Role::List, "Mark selected text as:").is_some(), "built-in settings sit under the built-in choice");
+    assert!(h.query_by_role_and_label(Role::RadioButton, "Tartu NLP").is_some(), "nested checker choices stay under the built-in choice");
+    let builtin = h.get_by_role_and_label(Role::RadioButton, "Built-in language tools").rect();
+    let languages = h.get_by_role_and_label(Role::List, "Mark selected text as:").rect();
+    let byok = h.get_by_role_and_label(Role::RadioButton, "Bring your own AI API key").rect();
+    assert!(languages.top() >= builtin.bottom(), "the language list sits under the built-in choice");
+    assert!(languages.left() > builtin.left(), "the built-in settings indent under that choice");
+    assert!(byok.top() >= languages.bottom(), "the AI choice sits under the built-in settings");
+    assert!(h.query_by_label("Provider").is_none(), "AI settings stay closed until that choice is selected");
+    h.get_by_role_and_label(Role::RadioButton, "Built-in language tools").click();
+    h.run_steps(2);
+    let mut reached_detect = false;
+    for _ in 0..24 {
+        h.key_press(egui::Key::Tab);
+        h.run_steps(2);
+        if h.query_by_role_and_label(Role::CheckBox, "Detect language automatically").is_some_and(|n| n.is_focused()) {
+            reached_detect = true;
+            break;
+        }
+    }
+    assert!(reached_detect, "Tab reaches the built-in settings under the selected choice");
+    h.get_by_role_and_label(Role::RadioButton, "Bring your own AI API key").click();
+    h.run_steps(5);
+    assert!(h.query_by_label("Provider").is_some(), "AI settings open under the AI choice");
+    let byok = h.get_by_role_and_label(Role::RadioButton, "Bring your own AI API key").rect();
+    let provider = h.get_by_role_and_label(Role::ComboBox, "Provider").rect();
+    let off = h.get_by_role_and_label(Role::RadioButton, "Do not check spelling or grammar").rect();
+    assert!(provider.top() >= byok.bottom(), "the provider field sits under the AI choice");
+    assert!(provider.left() > byok.left(), "the AI settings indent under that choice");
+    let model = h.get_by_role_and_label(Role::TextInput, "Model").rect();
+    let key = h.get_by_role_and_label(Role::PasswordInput, "API key").rect();
+    assert!((provider.left() - model.left()).abs() <= 1.0, "the AI inputs share one left edge");
+    assert!((model.left() - key.left()).abs() <= 1.0, "the AI inputs share one left edge");
+    assert!(off.top() >= provider.bottom(), "the off choice sits under the AI settings");
+    assert!(h.query_by_role_and_label(Role::List, "Mark selected text as:").is_none(), "built-in settings close when another choice is selected");
+    assert!(h.query_by_label("Detecting the paragraph language…").is_none(), "the AI settings leave paragraph language to the status bar");
+    assert!(h.query_by_label("Paragraph language: English (United States)").is_none());
+    h.get_by_role_and_label(Role::RadioButton, "Do not check spelling or grammar").click();
+    h.run_steps(5);
+    assert!(h.query_by_label("Spelling and grammar stay unmarked.").is_some(), "the off choice opens its note under that choice");
+    assert!(h.query_by_label("Provider").is_none(), "AI settings close when another choice is selected");
+}

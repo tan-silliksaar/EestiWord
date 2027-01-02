@@ -167,7 +167,7 @@ pub(crate) fn style_revision(app: &mut WordApp, mode: Mode) -> Revision {
         styles,
         wordcraft_fonts::FontDb::global().generation(),
         crate::i18n::current().code(),
-        app.session.view.dark_mode,
+        crate::canvas::dark_page(app),
         mode == Mode::Dark,
     )
 }
@@ -523,7 +523,7 @@ pub fn style_preview_image(app: &mut WordApp, id: &str, ty: &str, size: Vec2, pp
             Block::Para(p)
         }
     };
-    let dark_page = app.session.view.dark_mode;
+    let dark_page = crate::canvas::dark_page(app);
     let mut img = snippet_blocks(
         &app.session.doc,
         vec![block],

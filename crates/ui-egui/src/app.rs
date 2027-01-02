@@ -43,6 +43,17 @@ static APP_SIZES: std::sync::LazyLock<std::sync::Arc<craft::theme::AppSizes>> = 
     std::sync::Arc::new(craft::theme::AppSizes { all, ..Default::default() })
 });
 
+/// Whether a session starts on the sample or a default blank document.
+fn starts_auto_dark(session: &Session) -> bool {
+    if session.path.is_some() {
+        return false;
+    }
+    if session.doc.core.title == wordcraft_engine::sample::SAMPLE_TITLE {
+        return true;
+    }
+    session.doc.plain_text(wordcraft_engine::doc::StoryRef::Body).trim().is_empty()
+}
+
 impl WordApp {
     /// Creates the app: adopts the system locale, then initializes the document session, UI state,
     /// services, printing, canvas, dialogs, previews and font tracking.
@@ -100,6 +111,7 @@ impl WordApp {
             backstage_page,
             nav_collapsed,
         } = window_ui::WindowUi::new(session.document_id());
+        let auto_dark_docs = if starts_auto_dark(&session) { vec![session.document_id()] } else { Vec::new() };
         WordApp {
             session,
             ui: super::prefs::Prefs { tab, backstage, backstage_page, nav_collapsed, ..super::prefs::Prefs::default() },
@@ -157,6 +169,7 @@ impl WordApp {
             font_catalog: None,
             recovery_seen: false,
             no_document: None,
+            auto_dark_docs,
             parked: Default::default(),
             windows: windows::Windows::new(shown_document),
             closing: None,
@@ -268,6 +281,38 @@ impl WordApp {
         self.resolved_root().mode == craft::theme::Mode::Dark
     }
 
+    /// Whether the OS asks for a dark appearance (`prefers-color-scheme: dark` on the web).
+    pub(crate) fn system_prefers_dark(&self) -> bool {
+        let Some(ctx) = &self.ctx else { return false };
+        craft::ui::runtime::env::system_appearance(ctx).appearance.mode == Some(craft::theme::Mode::Dark)
+    }
+
+    /// Sample and default new documents draw light text on a dark page when the system prefers
+    /// dark and the user has not chosen the Light interface theme.
+    pub(crate) fn auto_dark_page(&self) -> bool {
+        self.ui.theme != theme::Appearance::Light && self.system_prefers_dark() && self.auto_dark_docs.contains(&self.session.document_id())
+    }
+
+    /// Remember or forget whether the shown document follows [`WordApp::auto_dark_page`].
+    pub(crate) fn note_auto_dark_document(&mut self, id: &str, params: &Value) {
+        let doc = self.session.document_id();
+        if id == "file.open" {
+            self.auto_dark_docs.retain(|d| *d != doc);
+            return;
+        }
+        if id != "file.new" {
+            return;
+        }
+        let template = params.get("template").and_then(Value::as_str).unwrap_or("blank");
+        if matches!(template, "blank" | "sample") {
+            if !self.auto_dark_docs.contains(&doc) {
+                self.auto_dark_docs.push(doc);
+            }
+        } else {
+            self.auto_dark_docs.retain(|d| *d != doc);
+        }
+    }
+
     /// Whether interface animations run now: the choice and the system's reduced-motion setting resolved.
     pub(crate) fn animations_on(&self) -> bool {
         self.resolved_root().motion != craft::behavior::MotionMode::Off
@@ -304,6 +349,7 @@ impl WordApp {
         self.fonts_frames = self.fonts_frames.saturating_add(1).min(2);
         let lang = i18n::Lang::from_pref(&self.ui.language);
         i18n::apply_language(lang);
+        wordcraft_eesti_proof::set_llm_ui_language(lang.code(), lang.name());
         if self.host.lang() != lang.craft_lang() {
             self.host = std::sync::Arc::new(self.host.with_lang(lang.craft_lang()));
         }
@@ -370,6 +416,7 @@ impl WordApp {
         }
         updates_ui::tick(self, ctx);
         crate::language_packs::tick(self);
+        pump_ai_grammar(ctx);
         // PDFs and prints show a page reference or a REF to a missing bookmark in the
         // interface's language, as Word prints them in its own.
         wordcraft_engine::set_bookmark_error(i18n::tr(lang, "Error! Bookmark not defined."));
@@ -521,5 +568,50 @@ impl WordApp {
         }
         // The synthetic step this frame took is done even when drawing ended early.
         self.control_ui(&ctx);
+    }
+}
+
+/// Fetches TartuNLP and BYOK results, loads Vabamorf, and asks for a redraw when they arrive.
+fn pump_ai_grammar(ctx: &egui::Context) {
+    #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
+    {
+        if wordcraft_eesti_proof::vabamorf_needs_load() {
+            let ctx = ctx.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let _ = wordcraft_eesti_proof::vabamorf_load_async().await;
+                ctx.request_repaint();
+            });
+        }
+        for text in wordcraft_eesti_proof::take_grammar_pending() {
+            let ctx = ctx.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let issues = wordcraft_eesti_proof::check_async(&text).await.unwrap_or_default();
+                wordcraft_eesti_proof::store_grammar(text, issues);
+                ctx.request_repaint();
+            });
+        }
+        if wordcraft_eesti_proof::llm_enabled() {
+            for text in wordcraft_eesti_proof::take_llm_pending() {
+                let ctx = ctx.clone();
+                wasm_bindgen_futures::spawn_local(async move {
+                    let cfg = wordcraft_eesti_proof::llm_config();
+                    match wordcraft_eesti_proof::llm_check_async(&text, &cfg).await {
+                        Ok((issues, lang)) => wordcraft_eesti_proof::store_llm(text, issues, lang),
+                        Err(_) => wordcraft_eesti_proof::store_llm(text, Vec::new(), None),
+                    }
+                    ctx.request_repaint();
+                });
+            }
+        }
+    }
+    #[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
+    {
+        if wordcraft_eesti_proof::vabamorf_needs_load() {
+            wordcraft_eesti_proof::vabamorf_mark_unavailable("Vabamorf spelling runs in the web app");
+            ctx.request_repaint();
+        }
+    }
+    if wordcraft_eesti_proof::grammar_enabled() || wordcraft_eesti_proof::llm_enabled() || wordcraft_eesti_proof::vabamorf_wanted() {
+        ctx.request_repaint_after(std::time::Duration::from_millis(250));
     }
 }

@@ -70,6 +70,20 @@ pub struct Prefs {
     pub marks: wordcraft_layout::display::FormattingMarks,
     /// Mark grammar errors as you type (with Check spelling as you type on).
     pub mark_grammar: bool,
+    /// Use TartuNLP to check Estonian grammar (File › Options › Proofing). Off by default.
+    pub ai_grammar: bool,
+    /// Status-bar proofing tools: `builtin`, `byok`, or `off`.
+    pub proof_mode: String,
+    /// Built-in checker: `dictionary`, `tartu`, or `vabamorf`. Empty follows [`Prefs::ai_grammar`].
+    pub builtin_checker: String,
+    /// Bring-your-own-key provider id (`openai`, `gemini`, …, `custom`).
+    pub llm_provider: String,
+    /// Model name for the chosen provider. Empty uses the provider default.
+    pub llm_model: String,
+    /// OpenAI-compatible or Azure base URL. Empty uses the provider default.
+    pub llm_base_url: String,
+    /// User-supplied API key. Saved with the other preferences; never returned by commands.
+    pub llm_api_key: String,
     /// Check spelling as you type (File › Options › Proofing). The live value is
     /// `ViewState::proofing`; this is the copy that is saved and restored (#1792).
     pub check_spelling: bool,
@@ -109,6 +123,13 @@ impl Default for Prefs {
             default_file_location: None,
             marks: Default::default(),
             mark_grammar: true,
+            ai_grammar: false,
+            proof_mode: "builtin".into(),
+            builtin_checker: String::new(),
+            llm_provider: "openai".into(),
+            llm_model: String::new(),
+            llm_base_url: String::new(),
+            llm_api_key: String::new(),
             check_spelling: true,
             read_page_color: Default::default(),
             ignore_uppercase: true,
@@ -179,5 +200,17 @@ mod tests {
         let saved: Prefs = serde_json::from_str(r#"{"readPageColor":"sepia"}"#).unwrap();
         assert_eq!(saved.read_page_color, ReadPageColor::Sepia);
         assert_eq!(serde_json::to_value(saved).unwrap()["readPageColor"], "sepia");
+    }
+
+    #[test]
+    fn proof_tools_load_from_old_prefs() {
+        let old: Prefs = serde_json::from_str(r#"{"aiGrammar":true}"#).unwrap();
+        assert!(old.ai_grammar);
+        assert_eq!(old.proof_mode, "builtin");
+        assert!(old.builtin_checker.is_empty());
+        let saved: Prefs = serde_json::from_str(r#"{"proofMode":"byok","llmProvider":"gemini","llmApiKey":"secret"}"#).unwrap();
+        assert_eq!(saved.proof_mode, "byok");
+        assert_eq!(saved.llm_provider, "gemini");
+        assert_eq!(saved.llm_api_key, "secret");
     }
 }

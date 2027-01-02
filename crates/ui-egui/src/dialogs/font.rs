@@ -225,7 +225,7 @@ impl FontForm {
             start: serde_json::Map::new(),
             names,
             paper: Some(app.session.doc.settings.page_color.unwrap_or(Rgb(255, 255, 255))),
-            dark: app.session.view.dark_mode,
+            dark: crate::canvas::dark_page(app),
             ..FontForm::default()
         };
         form.opened();

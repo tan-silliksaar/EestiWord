@@ -202,6 +202,7 @@ impl WordApp {
             saves_in_flight: _,
             recovery_seen: _,
             no_document: _,
+            auto_dark_docs: _,
             windows: _,
             print_document: _,
             chooser_parents: _,

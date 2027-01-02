@@ -202,7 +202,18 @@ fn manual_hyphenation(s: &mut Session, v: &Value) -> CmdResult {
                 {
                     continue;
                 }
-                let points = wordcraft_proof::hyphen::hyphen_points(word, &lim);
+                let lang = s
+                    .doc
+                    .para_at(&at)
+                    .map(|p| {
+                        wordcraft_layout::para::proof_runs(&s.doc, p, None)
+                            .into_iter()
+                            .find(|r| r.range.start <= line.start && line.start < r.range.end)
+                            .map(|r| r.lang)
+                            .unwrap_or_default()
+                    })
+                    .unwrap_or_default();
+                let points = wordcraft_eesti_proof::hyphen_points_in(word, &lim, lang);
                 // The room left at the end of the line above, and the width of each first part.
                 let room = prev.right - prev.end_x();
                 let hyphen_w = para

@@ -1,0 +1,54 @@
+# Build the EestiWord web app and marketing site, then upload them to Bunny storage.
+# Runs on every push to main. The vabamorf/ folder in the storage zone is left untouched.
+name: EestiWord publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eestiword-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to Bunny
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            static.rust-lang.org:443
+            crates.io:443
+            static.crates.io:443
+            index.crates.io:443
+            storage.bunnycdn.com:443
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust wasm target
+        run: |
+          rustup target add wasm32-unknown-unknown
+          rustc --version
+      - name: Install Trunk
+        run: cargo install trunk --locked --version 0.21.14
+      - name: Build the web app
+        run: |
+          cd apps/wordcraft-web
+          trunk build --release
+      - name: Rename outputs and add the marketing site
+        run: python3 eestiword/prepare-web.py --assemble
+      - name: Upload to Bunny storage
+        env:
+          BUNNY_KEY: ${{ secrets.BUNNY_KEY }}
+        run: python3 eestiword/publish-bunny.py

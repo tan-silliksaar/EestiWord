@@ -73,7 +73,19 @@ impl Session {
         let outline = (mode == ViewMode::Outline).then(|| self.view.outline.view());
         // A dictionary or Language pack installed, removed or edited (in this document's window or
         // any other) proofs it again, open or parked.
-        let rev = (self.rev, wordcraft_proof::dictionary_generation());
+        wordcraft_eesti_proof::apply_proof_prefs(
+            &self.prefs.proof_mode,
+            &self.prefs.builtin_checker,
+            self.prefs.ai_grammar,
+            &self.prefs.llm_provider,
+            &self.prefs.llm_model,
+            &self.prefs.llm_base_url,
+            &self.prefs.llm_api_key,
+        );
+        if !self.prefs.mark_grammar {
+            wordcraft_eesti_proof::set_grammar_enabled(false);
+        }
+        let rev = (self.rev, wordcraft_proof::dictionary_generation(), wordcraft_eesti_proof::proof_generation());
         let (proofing, numeral) = (self.view.proofing, self.view.numeral);
         let fits = |e: &Option<LayoutEntry>| {
             e.as_ref().is_some_and(|(r, w, h, m, sp, _, pf, o, hd, n, t, sh)| {

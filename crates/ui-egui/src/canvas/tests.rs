@@ -313,6 +313,45 @@ fn drawing_over_the_pages_follows_the_read_mode_page_color() {
     assert_eq!(blank(&a), Rgb::WHITE, "the paper under the raster, not the page color");
 }
 
+/// Sample and default new documents draw light text on a dark page when the system prefers dark,
+/// and stay light when the user has chosen the Light theme.
+#[test]
+fn sample_and_new_documents_follow_a_dark_system_unless_the_theme_is_light() {
+    use wordcraft_doc::props::Rgb;
+    let sample = WordApp::new(wordcraft_engine::Session::new(wordcraft_engine::sample::sample_document()), Default::default());
+    let mut h = crate::test_harness::builder().with_size(egui::vec2(800.0, 600.0)).build_ui_state(
+        |ui, app: &mut WordApp| {
+            app.logic(ui.ctx());
+        },
+        sample,
+    );
+    let dark_paper = Rgb(wordcraft_render::DARK_PAPER, wordcraft_render::DARK_PAPER, wordcraft_render::DARK_PAPER);
+    let prefer = |h: &mut H, dark: bool| {
+        h.input_mut().events.push(egui::Event::SystemTheme(if dark { egui::Theme::Dark } else { egui::Theme::Light }));
+        h.app_frame();
+    };
+    prefer(&mut h, true);
+    assert!(dark_page(h.state()), "the sample follows a dark system");
+    assert_eq!(page_render_options(h.state(), false).blank_paper(), dark_paper);
+    h.state_mut().run("ui.theme", json!({"value": "light"})).unwrap();
+    prefer(&mut h, true);
+    assert!(!dark_page(h.state()), "Light theme keeps the page light");
+    h.state_mut().run("ui.theme", json!({"value": "dark"})).unwrap();
+    prefer(&mut h, false);
+    assert!(!dark_page(h.state()), "a light system keeps the page light even with a Dark theme");
+    prefer(&mut h, true);
+    assert!(dark_page(h.state()), "Dark theme still follows a dark system");
+    h.state_mut().run("ui.theme", json!({"value": "system"})).unwrap();
+    h.state_mut().run("file.new", json!({"template": "letter"})).unwrap();
+    prefer(&mut h, true);
+    assert!(!dark_page(h.state()), "a letter template stays as written");
+    h.state_mut().run("file.new", json!({})).unwrap();
+    prefer(&mut h, true);
+    assert!(dark_page(h.state()), "a default new document follows a dark system");
+    prefer(&mut h, false);
+    assert!(!dark_page(h.state()));
+}
+
 /// #8019: at 1440 x 900 Read Mode lays out several narrow columns (v0.19.1: 4), not the two the body
 /// text's measure gave after the port.
 #[test]

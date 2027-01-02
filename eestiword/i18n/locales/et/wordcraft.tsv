@@ -1,0 +1,3756 @@
+# Eesti (et) interface catalog for WordCraft / EestiWord.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+#   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
+#            word is a label that tells apart two meanings of the same English.
+#   escapes  \n  \t  \\  inside a column. `{name}` placeholders must appear in both columns (in any
+#            order), and a trailing "…" in one needs one in the other.
+#   @plural  English `one|other`; the translation lists this language's plural forms, `|`-separated.
+#   Lines starting with # and blank lines are ignored. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary. No other product's localisation, string table or translated UI was
+# consulted or copied; add entries the same way.
+# EestiWord overlay: missing strings filled; Word command names follow Microsoft Estonian terminology where a public term exists.
+
+	(All)	(Kõik)
+	(no style)	(stiil puudub)
+	(no suggestions)	(soovitused puuduvad)
+	(normal text)	(tavatekst)
+	(not matched)	(vastendamata)
+	(picture or object)	(pilt või objekt)
+	*Bold* and _italic_ as real formatting	*Paks* ja _kursiiv_ päris vorminguna
+	+Bin	+Bin
+	+LOC	+LOC
+	0 or More Characters	0 või rohkem märki
+	0 picks a free port; AI apps find it by themselves	0 valib vaba pordi; tehisintellekti rakendused leiavad selle ise
+	1 pt	1 pt
+	1. Formatting restrictions	1. Vormingupiirangud
+	1.5 Line Spacing	Reavahe 1,5
+	1.5 lines	1,5 rida
+	1/4 Em Space	1/4 Em-tühik
+	100%	100%
+	1×2 Empty Matrix	1×2 tühi maatriks
+	1×3 Empty Matrix	1×3 tühi maatriks
+	2. Editing restrictions	2. Muutmispiirangud
+	2×1 Empty Matrix	2×1 tühi maatriks
+	2×2 Determinant	2×2 determinant
+	2×2 Empty Matrix	2×2 tühi maatriks
+	2×2 Identity Matrix	2×2 ühikmaatriks
+	2×2 Identity Matrix (sparse)	2×2 ühikmaatriks (hõre)
+	2×2 Matrix in Brackets	2×2 maatriks nurksulgudes
+	2×2 Matrix in Double Bars	2×2 maatriks topeltkriipsude vahel
+	2×2 Matrix in Parentheses	2×2 maatriks ümarsulgudes
+	2×3 Empty Matrix	2×3 tühi maatriks
+	3 pt	3 pt
+	3-D	Ruumiline
+	3. Start enforcement	3. Kaitse jõustamine
+	3D Models	3D-mudelid
+	3×1 Empty Matrix	3×1 tühi maatriks
+	3×2 Empty Matrix	3×2 tühi maatriks
+	3×3 Empty Matrix	3×3 tühi maatriks
+	3×3 Identity Matrix	3×3 ühikmaatriks
+	3×3 Identity Matrix (sparse)	3×3 ühikmaatriks (hõre)
+	6 pt	6 pt
+	<< Less	<< Vähem
+	<< Remove	<< Eemalda
+	<<Selection in document>>	<<Valik dokumendis>>
+	@{login}: {prs}, {commits}, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs}, {commits}, +{added} / −{deleted} rida (Δ {delta}), +{binAdded} / −{binDeleted} kahendvara, {first} – {last}
+	[ ] needs at least one character	[ ] vajab vähemalt ühte märki
+	[{from}-{to}] is not in ascending order	[{from}-{to}] ei ole kasvavas järjekorras
+	A ( needs a closing )	Märgil ( puudub sulgev )
+	A ) has no ( before it	Märgil ) puudub eelnev (
+	A [ needs a closing ]	Märgil [ puudub sulgev ]
+	A \\ must be followed by a character it can escape	Märgile \\ peab järgnema märk, mida see saab paomärgina kasutada
+	A custom-word dictionary file (.dic or plain text) used in conjunction with the main dictionary. Empty uses custom-dictionary.txt.	Kohandatud sõnade sõnastikufail (.dic või lihttekst), mida kasutatakse koos põhisõnastikuga. Tühi väärtus kasutab faili custom-dictionary.txt.
+	a drawing canvas can't be ungrouped	joonistuslõuendi rühmitust ei saa tühistada
+	a drawing canvas can't go inside a text box	joonistuslõuendit ei saa panna tekstivälja sisse
+	A file dialog is already open.	Failidialoog on juba avatud.
+	A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team.	Tasuta avatud lähtekoodiga tekstitöötlusprogramm, mis on kirjutatud Rustis.\nArtCrafti meeskonna Crafting Appsi osa.
+	a group holding Word ink can't be ungrouped yet	Wordi tindiga rühma ei saa veel lahutada
+	A group name must be a word, used once	Rühma nimi peab olema sõna ja seda tohib kasutada ainult korra
+	A mail merge field	Kirjakoostevälja
+	A number between {low} and {high} is required. Closest value inserted.	Vaja on arvu vahemikus {low} kuni {high}. Sisestati lähim väärtus.
+	A numbered sequence (figures, tables…)	Nummerdatud jada (joonised, tabelid…)
+	A password is required to open this document.	Selle dokumendi avamiseks on vaja parooli.
+	A range of a [ ] class must go up, as in [a-z]	[ ] klassi vahemik peab kasvama, näiteks [a-z]
+	A repeat count is a number, a number and a comma, or two numbers with the first not above the second	Korduste arv on arv, arv ja koma või kaks arvu, millest esimene ei ole teisest suurem
+	a shape inside a drawing canvas is placed by the canvas	joonistuslõuendil oleva kujundi paigutab lõuend
+	A table of contents	Sisukord
+	A value between {low} and {high} is required. Closest value inserted.	Vaja on väärtust vahemikus {low} kuni {high}. Sisestati lähim väärtus.
+	A window for “{name}” could not be opened, so that document has no window.	Dokumendi „{name}“ akent ei õnnestunud avada, seega pole sellel dokumendil akent.
+	A xor B	A välistav või B
+	A, B, C, …	A, B, C, …
+	a, b, c, …	a, b, c, …
+	AaBbCcDd	AaBbCcDdÕÄÖÜ
+	AaBbYyZz	AaBbYyZz ÕõÄäÖöÜü
+	About EestiWord	EestiWordi teave
+	About WordCraft	EestiWordi teave
+	About {app}	Rakenduse {app} teave
+	Above Chart	Diagrammi kohal
+	Above the item	Objekti kohal
+	Above/below	Ülal/all
+	Absolute value cases	Absoluutväärtuse juhud
+	Accent	Rõhumärk
+	Accent Gradient	Rõhuvärvi üleminek
+	Accent with Reflection	Rõhuvärv peegeldusega
+	Accent {n}	Rõhk {n}
+	Accents	Rõhumärgid
+	Accept	Nõustu
+	Accept All Changes	Nõustu kõigi muudatustega
+	Accept All Changes and Stop Tracking	Nõustu kõigi muudatustega ja lõpeta jälitamine
+	Accept and Move to Next	Nõustu ja liigu järgmisele
+	Accept This Change	Nõustu selle muudatusega
+	Accepted	Nõustutud
+	Accessed on	Vaadatud
+	Accessibility findings	Hõlbustusleiud
+	Accessibility Pane	Ligipääsetavuse paan
+	Account	Konto
+	Actions	Toimingud
+	Acute	Akuut
+	Add\nNote	Lisa\nmärkus
+	Add\nPen	Lisa\npliiats
+	Add\nShape	Lisa\nkujund
+	Add >>	Lisa >>
+	Add a language	Lisa keel
+	Add a language…	Lisa keel…
+	Add a period with double-space	Lisa punkt topelttühikuga
+	Add a reply	Lisa vastus
+	Add a Table	Lisa tabel
+	Add at least one field.	Lisa vähemalt üks väli.
+	Add Blank Paragraphs Between	Lisa vahele tühjad lõigud
+	Add Chart Element	Lisa diagrammi element
+	Add Condition	Lisa tingimus
+	Add Field	Lisa väli
+	Add Font…	Lisa font…
+	Add gradient stop	Lisa ülemineku punkt
+	Add line numbering	Lisa reanummerdus
+	Add New Source…	Lisa uus allikas…
+	Add Note	Lisa märkus
+	Add Object to Selection	Lisa objekt valikusse
+	Add Pen	Lisa pliiats
+	Add Row	Lisa rida
+	Add Series	Lisa sari
+	Add Shape	Lisa kujund
+	Add Space Before Paragraph	Lisa lõigu ette vahe
+	Add space between Asian and Latin text	Lisa vahe Aasia ja ladina teksti vahele
+	Add space between Asian text and numbers	Lisa vahe Aasia teksti ja numbrite vahele
+	Add tab stop at:	Lisa tabelduskoht kohal:
+	Add Text	Lisa tekst
+	Add the chapter number	Lisa peatüki number
+	Add to AutoCorrect	Lisa automaatkorrektuuri
+	Add to Document	Lisa dokumenti
+	Add to Quick Access Toolbar	Lisa kiirpääsuribale
+	Add to Style Gallery	Lisa stiilivalikusse
+	Add whether it is above or below	Lisa, kas see on üleval või all
+	Add/Edit\nBibliography	Lisa/muuda\nallikaloendit
+	Add/Edit\nCitation	Lisa/muuda\nviidet
+	Add/Edit Bibliography	Lisa/muuda allikaloendit
+	Add/Edit Citation	Lisa/muuda viidet
+	Added 1 font	Lisati 1 font
+	Added Fonts	Lisatud fondid
+	Added {n} fonts	Lisati {n} fonti
+	Address	Aadress
+	Address\nBlock	Aadressi\nplokk
+	Address Block	Aadressiplokk
+	Address labels	Aadressisildid
+	Address part	Aadressiosa
+	Address parts	Aadressiosad
+	Address:	Aadress:
+	Adjust right indent for document grid	Kohanda paremat taanet dokumendi ruudustiku järgi
+	Adjust spaces when pasting after punctuation	Kohanda tühikuid, kui kleebid kirjavahemärgi järele
+	Advanced Find	Täpsem otsing
+	Advanced Find…	Täpsem otsing…
+	Advanced Properties…	Täpsemad atribuudid…
+	Afrikaans	afrikaani
+	After	Pärast
+	After text	Pärast teksti
+	After:	Pärast:
+	Agents	Agendid
+	Agents can connect on 127.0.0.1:{port}.	Agendid saavad ühenduda aadressil 127.0.0.1:{port}.
+	Agents can't connect: Allow Agent Control is off in the preferences file.	Agendid ei saa ühenduda: eelistuste failis on agentide juhtimine välja lülitatud.
+	Agents can't connect: the control port {port} is outside 0 to 65535.	Agendid ei saa ühenduda: juhtport {port} ei ole vahemikus 0 kuni 65535.
+	Agents can't connect: the token file could not be written: {error}	Agendid ei saa ühenduda: loa faili ei õnnestunud kirjutada: {error}
+	Agents can't connect: {app} has no settings folder (no home folder).	Agendid ei saa ühenduda: rakendusel {app} pole sätete kausta (kodukausta pole).
+	Agents can't open or save files: there is no agent folder. Choose one below.	Agendid ei saa faile avada ega salvestada: agendikausta pole. Vali see allpool.
+	Agents can't open or save files: {error}	Agendid ei saa faile avada ega salvestada: {error}
+	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	EestiWordiga ühendatud agendid saavad assistendi kaudu sulle sõnumeid näidata. Kui need on vaigistatud, antakse agentidele teada, et sa seda ei soovi.
+	Ah, Latin. The language of deadlines.	Ah, ladina keel. Sama surnud kui eilne tähtaeg.
+	Ah, the editing phase. My favourite. Very decisive.	Ah, toimetamise faas. Minu lemmik. Väga otsustav.
+	AI apps on this computer connect through `wordcraft-cli mcp` given WordCraft's agent folders as its roots (Documents/ArtCraft/Agents/WordCraft, unless WordCraft's settings file names others), and open and save files only there.	Selle arvuti tehisintellekti rakendused ühenduvad `wordcraft-cli mcp` kaudu, mille juurteks on EestiWordi agendikaustad (kui sätetefail ei nimeta teisi), ning avavad ja salvestavad faile ainult seal.
+	AI apps such as Claude can open, edit and save documents in this window while ArtCraft Launcher › Settings › AI agents › Let AI agents use Craft apps is on. Only programs on this computer can connect.	Tehisintellekti rakendused, näiteks Claude, saavad selles aknas dokumente avada, muuta ja salvestada, kui agentide kasutus on lubatud. Ühenduda saavad ainult selle arvuti programmid.
+	Albanian	albaania
+	Align Bottom Center	Joonda alla keskele
+	Align Bottom Left	Joonda alla vasakule
+	Align Bottom Right	Joonda alla paremale
+	Align Center	Joonda keskele
+	Align Center Left	Joonda keskele vasakule
+	Align Center Right	Joonda keskele paremale
+	Align Top Center	Joonda üles keskele
+	Align Top Left	Joonda üles vasakule
+	Align Top Right	Joonda üles paremale
+	Aligned at:	Joondatud kohal:
+	All - Linear	Kõik – lineaarne
+	All - Professional	Kõik – professionaalne
+	All Borders	Kõik äärised
+	All caps	Suurtähed
+	All Classes	Kõik klassid
+	All Commands	Kõik käsud
+	All documents based on the Normal template?	Kõik dokumendid, mis põhinevad mallil Tavaline?
+	All done. We made {n} replacements.	Valmis. Tegime {n} asendust.
+	All Fonts	Kõik fondid
+	All Levels	Kõik tasemed
+	All Markup	Kõik märgistused
+	All pages in the range	Kõik vahemiku leheküljed
+	All releases are listed at	Kõik väljalasked on loetletud aadressil
+	All Scripts	Kõik kirjasüsteemid
+	All symbol sets	Kõik sümbolikogud
+	All system fonts are already available.	Kõik süsteemifondid on juba saadaval.
+	Allow Agent Control	Luba agentide juhtimine
+	Allow hanging punctuation	Luba rippuvad kirjavahemärgid
+	Allow Latin text to wrap in the middle of a word	Luba ladina tekstil murduda keset sõna
+	Allow line breaks	Luba reavahetused
+	Allow row to break across pages	Luba tabelirea jaotamine mitmele lehele
+	Alphabetical	Tähestikuline
+	Alt\nText	Asendus-\ntekst
+	Alt Text	Asendustekst
+	Alt text	Asendustekst
+	Alt Text Pane	Asendusteksti paan
+	Alt:	Asendustekst:
+	an agent	agent
+	An export is still in progress. Try again when it finishes.	Eksport on veel pooleli. Proovi uuesti, kui see lõpeb.
+	An installed Language pack is used after this folder.	Installitud keelepaketti kasutatakse pärast seda kausta.
+	An integer between {low} and {high} is required. Closest value inserted.	Vaja on täisarvu vahemikus {low} kuni {high}. Sisestati lähim väärtus.
+	An opening brace needs a closing brace	Avav looksulg vajab sulgevat looksulgu
+	An opening bracket needs a closing bracket	Avav sulg vajab sulgevat sulgu
+	And	Ja
+	Angle	Nurk
+	Angle Brackets	Nurksulud
+	Angle Brackets with Separator	Nurksulud eraldajaga
+	Angle Brackets with Two Separators	Nurksulud kahe eraldajaga
+	Angola	Angola
+	Animate the caret (it glides and fades)	Animeeri tekstikursorit (libiseb ja hajub)
+	Animation effects are turned off because the window is drawn using software rendering.	Animatsiooniefektid on välja lülitatud, sest aken joonistatakse tarkvaraliselt.
+	Animation effects:	Animatsiooniefektid:
+	Annotation Reference	Kommentaari viide
+	Annotation Subject	Kommentaari teema
+	Annotation Text	Kommentaari tekst
+	Annoying	Tüütult
+	Another file	Muu fail
+	Any	Mis tahes
+	Any Character	Suvaline märk
+	Any Digit	Suvaline number
+	Any field	Mis tahes väli
+	Any Kind	Mis tahes liik
+	Any Letter	Suvaline täht
+	Any Number of Characters	Mis tahes arv märke
+	Any Single Character	Mis tahes üks märk
+	Anyone can open this document. Encrypt it with a password to keep it private.	Seda dokumenti saab avada igaüks. Privaatsena hoidmiseks krüpti see parooliga.
+	Anyone who opens the document will need this password.	Igaüks, kes dokumendi avab, vajab seda parooli.
+	APA	APA
+	API key	API võti
+	API URL	API URL
+	Appearance	Ilme
+	Applies the next time WordCraft starts.	Rakendub EestiWordi järgmisel käivitamisel.
+	Applies to new and opened documents. Saved document zoom takes priority unless you override it.	Kehtib uutele ja avatud dokumentidele. Dokumendi salvestatud suum on ülimuslik, kui sa seda ei tühista.
+	Apply as you type	Rakenda tippimise ajal
+	Apply Asian line-breaking rules (kinsoku)	Rakenda Aasia reamurdmisreegleid (kinsoku)
+	Apply formatting to:	Rakenda vormindus:
+	Apply Style	Rakenda stiil
+	Apply Styles	Rakenda stiilid
+	Apply to the whole document	Rakenda kogu dokumendile
+	Arabic	Araabia
+	Arch Down	Kaar alla
+	Arch Up	Kaar üles
+	Argentina	Argentina
+	Armenian	armeenia
+	Around	Ümber
+	Arrange\nAll	Paiguta\nkõik
+	Arrange All	Korralda kõik
+	artboard, canvas	joonistusala, lõuend
+	Article I.	Artikkel I.
+	Artistic Effects	Kunstilised efektid
+	As Recommended	Soovitatud järjestuses
+	As you type	Kirjutamise ajal
+	ASAP	ESIMENE VÕIMALUS
+	Asian text font:	Aasia teksti font:
+	Asian Typography	Aasia tüpograafia
+	Ask to open {app}	Küsi rakenduse {app} avamist
+	Assistant	Assistent
+	Assistant Suggestions	Assistendi soovitused
+	At	Kohas
+	At least	Vähemalt
+	At least {n}	Vähemalt {n}
+	Atelier	Ateljee
+	Atmosphere	Atmosfäär
+	Attach Template	Manusta mall
+	Attach…	Manusta…
+	Australia	Austraalia
+	Austria	Austria
+	Auto orientation	Automaatne suund
+	Auto-Collapse Iconic Panels	Ahenda ikoonipaanid automaatselt
+	AutoCorrect	Automaatparandus
+	AutoCorrect Options	Automaatparanduse valikud
+	AutoCorrect Options…	Automaatkorrektuuri suvandid…
+	AutoFit	Automaatne sobitus
+	AutoFit behavior	Automaatne sobitamine
+	AutoFit Column by Double-Clicking	Veeru automaatne sobitus topeltklõpsuga
+	AutoFit Contents	Sobita sisuga
+	AutoFit to contents	Sobita sisuga
+	AutoFit to window	Sobita aknaga
+	AutoFit Window	Sobita aknaga
+	AutoFormat As You Type	Automaatvorming tippimisel
+	Automatic ({language})	Automaatne ({language})
+	Automatic ({region})	Automaatne ({region})
+	Automatic bulleted lists	Automaatsed täpploendid
+	Automatic follows your system's language. Menus and commands change; your documents don't.	Automaatne valik kasutab süsteemi keelt. Menüüde ja käskude keel muutub. Dokumentide keel ei muutu.
+	Automatic numbered lists	Automaatsed nummerloendid
+	Automatic space after	Automaatne vahe pärast
+	Automatic space before	Automaatne vahe enne
+	Automatic Table 1 (3 levels)	Automaatne sisukord 1 (3 taset)
+	Automatic Table 2 (2 levels)	Automaatne sisukord 2 (2 taset)
+	Automatically add words to list (First Letter)	Lisa sõnad loendisse automaatselt (esimene täht)
+	Automatically add words to list (INitial CAps)	Lisa sõnad loendisse automaatselt (eBATAVALISED sUURTÄHED)
+	Automatically as you type	Automaatselt tippimise ajal
+	Automatically hyphenate document	Poolita dokumenti automaatselt
+	Automatically Update Document Styles	Uuenda dokumendi stiile automaatselt
+	Automatically update document styles	Uuenda dokumendi stiile automaatselt
+	AutoSave	Automaatsalvestus
+	AutoSave documents you have saved in WordCraft	Salvesta EestiWordis salvestatud dokumendid automaatselt
+	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Automaatsalvestus ebaõnnestus: {error}. Selle uuesti sisse lülitamiseks salvesta dokument.
+	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Automaatsalvestus pole brauseris saadaval: see ei saa sinu faile kirjutada. Salvestamine laadib alla koopia.
+	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Automaatsalvestus hoiab ainult .docx-, .odt- ja .rtf-faile; {name} ei säilita kogu vormingut. Automaatsalvestuse sisselülitamiseks salvesta .docx-failina.
+	AutoSave saves every change to the file (needs a saved document)	Automaatsalvestus salvestab iga muudatuse faili (dokument peab olema salvestatud)
+	AutoSave writes your changes to the file a moment after you stop typing.	Automaatsalvestus kirjutab muudatused faili veidi pärast seda, kui lõpetad kirjutamise.
+	AutoText	Automaattekst
+	B4 (JIS)	B4 (JIS)
+	B4 (JIS)   10.12" × 14.33"	B4 (JIS)   10.12" × 14.33"
+	B5 (JIS)	B5 (JIS)
+	B5 (JIS)   7.17" × 10.12"	B5 (JIS)   7.17" × 10.12"
+	Back	Tagasi
+	Back-references (\\1) work in Replace with, not in Find what	Tagasiviited (\\1) töötavad väljal Asenda millega, mitte väljal Otsitav
+	Back-references and look-around are not supported	Tagasiviiteid ja ümbruse kontrolli ei toetata
+	background, bg	taust, bg
+	Balloons	Mullid
+	Banded Columns	Vahelduvad veerud
+	Banded Rows	Vahelduvad read
+	Base text:	Alustekst:
+	Based on: {style}	Põhineb stiilil: {style}
+	Baseline Dots	Baasjoone punktid
+	Basic Cycle	Lihtne tsükkel
+	Basic List	Lihtne loend
+	Basic Math	Põhimatemaatika
+	Basic Matrix	Lihtne maatriks
+	Basic Process	Lihtne protsess
+	Basic Pyramid	Lihtne püramiid
+	Basic Radial	Lihtne radiaal
+	Basic Venn	Lihtne Venni diagramm
+	Bayes' rule	Bayesi reegel
+	Before	Enne
+	Before text	Enne teksti
+	Before:	Enne:
+	Beginning of Word	Sõna algus
+	Behind Text	Teksti taga
+	Belarus	Valgevene
+	Belarusian	valgevene
+	Belgium	Belgia
+	Below text	Teksti all
+	Below the item	Objekti all
+	Bengali	Bengali
+	Between	Vahel
+	Bibliography	Allikaloend
+	Binomial Coefficient	Binoomkordaja
+	Binomial Coefficient (angle)	Binoomkordaja (nurksulud)
+	Binomial Coefficient with Angle Brackets	Binoomkordaja nurksulgudega
+	Binomial expansion of (x+a)ⁿ	Avaldise (x+a)ⁿ binoomiarendus
+	Blackletter	Fraktuur
+	Blank	Tühi
+	Blank (Three Columns)	Tühi (kolm veergu)
+	Blank document	Tühi dokument
+	Blank Page	Tühi leht
+	Block\nAuthors	Blokeeri\nautorid
+	Block Authors	Blokeeri autorid
+	Blue	Sinine
+	Blue:	Sinine:
+	Body Text	Põhitekst
+	Body text in a short paragraph to show spacing.	Põhitekst lühikeses lõigus, et näidata vahesid.
+	Bold choice. Ctrl+Z is right there if you need it.	Julge valik. Ctrl+Z on kohe käepärast, kui vaja.
+	Bolivia	Boliivia
+	Book	Raamat
+	Book Title	Raamatu pealkiri
+	Book title	Raamatu pealkiri
+	Booklets: duplex on the short edge. Blank pages are added at the end.	Brošüürid: kahepoolne printimine lühikeselt servalt. Lõppu lisatakse tühjad lehed.
+	Bookmark	Järjehoidja
+	Bookmark name:	Järjehoidja nimi:
+	Bookmark text	Järjehoidja tekst
+	Bookmark:	Järjehoidja:
+	Bookmarks	Järjehoidjad
+	Boom	Pauk
+	Border	Ääris
+	Border\nPainter	Äärise-\npintsel
+	Border lines	Äärisjooned
+	Border Painter	Äärisepintsel
+	Borders and Shading	Äärised ja varjustus
+	Borders and Shading…	Äärised ja varjustus…
+	Borders:	Äärised:
+	Bosnia and Herzegovina	Bosnia ja Hertsegoviina
+	Bosnian	bosnia
+	Both Sides	Mõlemal küljel
+	Bottom Border	Alumine ääris
+	Bottom left	All vasakul
+	Bottom Left Cell	Alumine vasak lahter
+	Bottom Margin	Alumine veeris
+	Bottom of Page	Lehe allserv
+	Bottom right	All paremal
+	Bottom Right Cell	Alumine parem lahter
+	Box	Kast
+	Boxed Formula	Raamis valem
+	Boxed Formula (example)	Raamis valem (näide)
+	Boxed Formulas	Raamis valemid
+	Braces	Looksulud
+	Braces with Separator	Looksulud eraldajaga
+	Bracket	Sulg
+	Brackets	Nurksulud
+	Brackets with Separators	Nurksulud eraldajatega
+	Brazil	Brasiilia
+	Break Latin words at line end	Poolita ladina sõnad rea lõpus
+	Breaks	Piirid
+	Breve	Kaar
+	Bright Green	Erkroheline
+	Brighter +20%	Heledam +20%
+	Brightness, contrast and sharpness	Heledus, kontrastsus ja teravus
+	Bring your own AI API key	Kasuta oma tehisintellekti API võtit
+	Browse in WordCraft…	Sirvi EestiWordis…
+	Building Block Gallery Content Control	Ehitusplokkide galerii sisujuhtelement
+	Built in	Sisseehitatud
+	Built-In	Sisseehitatud
+	Built-in Heading styles	Sisseehitatud pealkirjalaadid
+	Built-in language data: {languages}	Sisseehitatud keeleandmed: {languages}
+	Built-in language tools	Sisseehitatud keeletööriistad
+	Built-in spell checker	Sisseehitatud õigekirjakontroll
+	Built-in style	Sisseehitatud stiil
+	Built-in styles can't be deleted.	Sisseehitatud stiile ei saa kustutada.
+	Bulgarian	bulgaaria
+	Bullet character	Täpp
+	Bullet Library	Täpitähiste kogu
+	Bullets	Täpploend
+	By	Autor
+	By author	Autori järgi
+	by {developer}	autor {developer}
+	Cabo Verde	Cabo Verde
+	Calendar	Kalender
+	Can't be deleted	Ei saa kustutada
+	Can't find a command? Press Alt+Q and type what you want to do.	Ei leia käsku? Vajuta Alt+Q ja kirjuta, mida soovid teha.
+	Can't find a command? Press {key} and type what you want to do.	Ei leia käsku? Vajuta {key} ja kirjuta, mida soovid teha.
+	can't split at the first row	tabelit ei saa esimese rea kohalt tükeldada
+	Canada	Kanada
+	Cancel printing	Tühista printimine
+	Cancellation could not be confirmed here. The printer driver may still be processing the job. If it appears in the system's print queue, cancel it there.	Tühistamist ei õnnestunud siin kinnitada. Printeridraiver võib tööd veel töödelda. Kui see on süsteemi prindijärjekorras, tühista see seal.
+	Cancelled	Tühistatud
+	Cannot auto-update this installation type. Please download manually.	Seda paigaldusviisi ei saa automaatselt uuendada. Laadi uuendus ise alla.
+	Canvas Member	Lõuendi element
+	Cap type	Otsa tüüp
+	Capitalize Each Word	Iga sõna suure algustähega
+	Capitalize first letter of sentences	Lausete esitäht suureks
+	Capitalize first letter of table cells	Tabelilahtrite esitäht suureks
+	Capitalize names of days	Nädalapäevade nimed suure algustähega
+	Capitalize the first word of a sentence	Alusta lauset suure tähega
+	Caps Only	Ainult suurtähed
+	Caption Numbering	Pealdiste nummerdamine
+	Caption text	Pealdise tekst
+	Caption:	Pealdis:
+	Captions	Pealdised
+	Careful, any further back and we'll undo the invention of paper.	Ettevaatust, veel natuke tagasi ja võtame tagasi paberi leiutamise.
+	Caret Character	Katusmärk
+	Case	Tõstutundlikkus
+	Case changes	Tähesuuruse muutused
+	Case-sensitive	Erista suur- ja väiketähti
+	Cases (Three Conditions)	Juhud (kolm tingimust)
+	Cases (Two Conditions)	Juhud (kaks tingimust)
+	Cases and Stacks	Juhud ja virnad
+	Catalan	katalaani
+	Catalan (Valencian)	katalaani (valentsia)
+	Categories	Kategooriad
+	Categories:	Kategooriad:
+	Category {n}	Kategooria {n}
+	Ceiling	Lagi
+	Cell	Lahter
+	Cell\nMargins	Lahtri\nveerised
+	Cell Margins	Lahtri veerised
+	Center Glow	Keskne kuma
+	center, centre	keskele, keskpunkt
+	Centered as Group	Joondatud rühmana keskele
+	Centimetres	Sentimeetrid
+	Centre	Keskele
+	Change\nChart Type	Muuda\ndiagrammi tüüpi
+	Change\nColors	Muuda\nvärve
+	Change Chart Type	Muuda diagrammi tüüpi
+	Change Colors	Muuda värve
+	Change in y over change in x	y muutus jagatud x-i muutusega
+	Change Layout	Muuda paigutust
+	Change List Level	Muuda loendi taset
+	Change Password…	Muuda parooli…
+	Change Picture	Muuda pilti
+	Change Picture…	Muuda pilti…
+	Change Shape	Muuda kujundit
+	Change Structure	Muuda struktuuri
+	Change to Display	Muuda eraldi reaks
+	Change to Inline	Muuda tekstisiseseks
+	Change to Level 1	Muuda tasemeks 1
+	Change to Level 2	Muuda tasemeks 2
+	Change to Level 3	Muuda tasemeks 3
+	Change to Level 4	Muuda tasemeks 4
+	Change to Level 5	Muuda tasemeks 5
+	Change to Level 6	Muuda tasemeks 6
+	Change to Level 7	Muuda tasemeks 7
+	Change to Level 8	Muuda tasemeks 8
+	Change to Level 9	Muuda tasemeks 9
+	Change to Level {n}	Muuda tasemeks {n}
+	Change to:	Muuda:
+	Change view	Muuda vaadet
+	Changed lines:	Muudetud read:
+	Changes	Muudatused
+	changes to this document are tracked	selle dokumendi muudatusi jälgitakse
+	Change…	Muuda…
+	Chapter 1	Peatükk 1
+	Chapter in a book	Peatükk raamatus
+	Chapters begin at:	Peatükid algavad:
+	Character Border	Märgi ääris
+	Character border	Märgiääris
+	Character code:	Märgikood:
+	Character in Range	Märk vahemikus
+	Character level	Märgi tasandil
+	Character Position	Märgi asend
+	Character Scale	Märgi mõõtkava
+	Character Shading	Märgi taust
+	Character Spacing	Märkide vahe
+	Character spacing	Märkide vahe
+	Character style	Märgistiil
+	Characters (no spaces)	Märgid (tühikuteta)
+	Characters (with spaces)	Märgid (tühikutega)
+	Characters per line	Märke real
+	Characters per line:	Märke reas:
+	Chart	Diagramm
+	Chart data	Diagrammi andmed
+	Chart Design	Diagrammi kujundus
+	Chart Layouts	Diagrammi paigutused
+	Chart Title	Diagrammi pealkiri
+	Chart types	Diagrammitüübid
+	charts and diagrams can't be moved or resized yet	diagramme ja skeeme ei saa veel teisaldada ega nende suurust muuta
+	Check	Kontrolli
+	Check\nAccessibility	Kontrolli\nligipääsetavust
+	Check Accessibility	Kontrolli ligipääsetavust
+	Check Again	Kontrolli uuesti
+	Check box	Märkeruut
+	Check Box Content Control	Märkeruudu sisujuhtelement
+	Check Compatibility	Kontrolli ühilduvust
+	Check for\nUpdates…	Otsi\nvaleurendusi…
+	Check for Errors	Kontrolli vigu
+	Check for Updates	Otsi värskendusi
+	Check Now	Kontrolli kohe
+	Check Spelling as You Type	Kontrolli õigekirja kirjutamise ajal
+	Check spelling as you type	Kontrolli õigekirja kirjutamise ajal
+	Check your browser for the font download page.	Vaata fondi allalaadimislehte oma brauserist.
+	Checked	Märgitud
+	Checked styles are allowed:	Märgitud laadid on lubatud:
+	Checked symbol	Märgitud sümbol
+	Checking for updates…	Otsin värskendusi…
+	Checkmark	Märge
+	Chevron Down	Sparre alla
+	Chevron Up	Sparre üles
+	Chicago	Chicago
+	Chile	Tšiili
+	China	Hiina
+	Chinese (Simplified)	Hiina (lihtsustatud)
+	Chinese (Traditional)	Hiina (traditsiooniline)
+	Choose a command	Vali käsk
+	Choose a paper size from the selected printer.	Vali paberi suurus valitud printeri järgi.
+	Choose a shortcut	Vali kiirklahv
+	Choose a workspace	Vali tööruum
+	Choose an app to open the file with.	Vali rakendus, millega fail avada.
+	Choose date	Vali kuupäev
+	Choose item	Vali üksus
+	Choose List Item	Vali loendi üksus
+	Choose the sheet that holds the recipients.	Valige leht, millel on adressaadid.
+	Choose…	Vali…
+	Circle above	Ring ülal
+	Circle area from its radius	Ringi pindala raadiuse järgi
+	Circled Dot	Ringis punkt
+	Circled Plus	Ringis pluss
+	Circled Times	Ringis korrutusmärk
+	Citation Provider	Viidete pakkuja
+	Citation Style	Viitamisstiil
+	Citations	Viited
+	Citations & Bibliography	Viited ja allikaloend
+	Clear All Formatting	Eemalda kogu vormindus
+	Clear Character Formatting	Eemalda märgivormindus
+	Clear Character Style	Eemalda märgistiil
+	Clear Formatting Level	Eemalda vormindustase
+	Clear Highlighting	Eemalda esiletõst
+	Clear Paragraph Formatting	Eemalda lõiguvormindus
+	Clear search	Tühjenda otsing
+	Clear Similar Fonts	Tühjenda sarnased fondid
+	Click a border between two cells to merge them. Esc stops.	Klõpsa kahe lahtri vahelist äärist, et need ühendada. Esc lõpetab.
+	Click an item to paste it.	Kleepimiseks klõpsa üksust.
+	Click level to modify:	Klõpsa muudetavat taset:
+	Click the empty text box the text should continue in (Esc cancels)	Klõpsa tühjal tekstiväljal, kus tekst peaks jätkuma (Esc tühistab)
+	Click to sort.	Klõpsa sortimiseks.
+	Click to switch back to inserting	Klõpsa, et naasta lisamisrežiimi
+	Clipboard Contents	Lõikelaua sisu
+	Clipboard Items	Lõikelaua üksused
+	Clipboard Pane	Lõikelaua paan
+	Clipped to the layer below	Kärbitud alumise kihi järgi
+	Close\nOutline View	Sule\nliigendusvaade
+	Close (Esc)	Sule (Esc)
+	Close Document	Sule dokument
+	Close Equation	Sulge võrrand
+	Close Header and Footer	Sulge päis ja jalus
+	Close Outline\nView	Sule\nliigendusvaade
+	Close Outline View	Sule liigendusvaade
+	Close panel window	Sule paaniaken
+	Close Tab Group	Sule vahekaartide rühm
+	Close {name}	Sule {name}
+	Close {tab}	Sule {tab}
+	Clustered Bar	Rühmitatud ribad
+	Clustered Column	Rühmitatud tulbad
+	cm	cm
+	Col #:	Veerg nr:
+	Collapse (Alt-click: all groups)	Ahenda (Alt-klõps: kõik rühmad)
+	Collapse all pages	Ahenda kõik lehed
+	Collapse Class and Tag List	Ahenda klasside ja siltide loend
+	Collapse column to icons	Ahenda veerg ikoonideks
+	Collapse Selection	Ahenda valik
+	Collapse the Ribbon	Ahenda lint
+	Collapse to Icons	Ahenda ikoonideks
+	Collapse {row}	Ahenda {row}
+	Collate copies	Järjesta koopiad
+	Collect entries from:	Kirjed võetakse:
+	Colombia	Colombia
+	Colon Equal	Koolon ja võrdusmärk
+	Color model:	Värvimudel:
+	Color only	Ainult värv
+	color, colour	värv, värvus
+	Color: {color}	Värv: {color}
+	Colorful	Värviline
+	Column	Veerg
+	Column Break	Veerupiir
+	Column divider	Veerueraldaja
+	Column Selection	Veeruvalik
+	Column {n}	Veerg {n}
+	Column:	Veerg:
+	Combine Documents	Ühenda dokumendid
+	Combo Box Content Control	Liitboksi sisujuhtelement
+	Comma above	Koma ülal
+	Commands	Käsud
+	Commas	Komad
+	Comment edits paused. Reopen the comment with the draft.	Kommentaari muutmine on peatatud. Ava mustandiga kommentaar uuesti.
+	Comment on: {text}	Kommentaar tekstile: {text}
+	Comments beside each page and tracked changes in PDFs, prints and images; a comment list at the end of web pages, Markdown and text.	Kommentaarid iga lehe kõrval ja jälitatud muudatused PDF-ides, väljatrükkides ja piltides; kommentaaride loend veebilehtede, Markdowni ja teksti lõpus.
+	Comments Pane	Kommentaaripaan
+	Comments {n}	Kommentaarid {n}
+	Common Accent Objects	Levinud rõhumärgiobjektid
+	Common Brackets	Levinud sulud
+	Common Fractions	Levinud murrud
+	Common Functions	Levinud funktsioonid
+	Common Large Operators	Levinud suured tehtemärgid
+	Common Operator Structures	Levinud tehtemärgi struktuurid
+	Common Operators	Levinud tehtemärgid
+	Common Radicals	Levinud juured
+	Common Subscripts and Superscripts	Levinud ala- ja ülaindeksid
+	Communication	Suhtlus
+	Community\nDiscord	Discordi\nkogukond
+	Compact	Tihe
+	Compare Documents	Võrdle dokumente
+	Compare to	Võrdle väärtusega
+	Compared: {changes} changes	Võrreldud: {changes} muudatust
+	Comparing with another file needs the desktop app.	Teise failiga võrdlemiseks on vaja töölauarakendust.
+	Comparison settings	Võrdlemise sätted
+	Completed	Lõpetatud
+	Complex script	Keerukas kiri
+	Complex-script language	Keeruka kirja keel
+	Compress Pictures	Tihenda pildid
+	Compress punctuation at line start	Tihenda kirjavahemärke rea alguses
+	Compress punctuation at the start of a line	Tihenda kirjavahemärke rea alguses
+	Conference	Konverents
+	Conference paper	Konverentsiartikkel
+	CONFIDENTIAL	KONFIDENTSIAALNE
+	Confirm password:	Kinnita parool:
+	Connect Shapes	Ühenda kujundid
+	Connection sites	Ühenduskohad
+	Container Title	Kogumiku pealkiri
+	Content Control at Selection	Valiku sisujuhtelement
+	Content Control Properties	Sisujuhtelemendi atribuudid
+	Content controls	Sisujuhtelemendid
+	Contents can't be edited	Sisu ei saa redigeerida
+	Context	Kontekst
+	Context Menu	Kontekstimenüü
+	Contextual	Kontekstipõhine
+	Contextual Tabs	Kontekstilindid
+	Continue from previous section	Jätka eelmisest jaotisest
+	Continue Insert Object…	Jätka objekti lisamist…
+	Continue without restoring	Jätka taastamata
+	Continuous	Pidev
+	Continuous numbering	Pidev nummerdus
+	Contour Integral	Kontuurintegraal
+	Contour Integral with Limits	Kontuurintegraal rajadega
+	Contour Integral with Stacked Limits	Kontuurintegraal virnastatud rajadega
+	Contour Integrals	Kontuurintegraalid
+	Contrast	Kontrastsus
+	Control Port	Juhtport
+	Controls	Juhtelemendid
+	Conversions	Teisendused
+	Convert between built-up and linear form	Teisenda mitmetasandilise ja lineaarse kuju vahel
+	Convert Indents to Spaces	Teisenda taanded tühikuteks
+	Convert Line Breaks to Paragraphs	Teisenda reavahetused lõikudeks
+	Convert Notes	Teisenda märkused
+	Convert Spaces to Indentation	Teisenda tühikud taandeks
+	Convert Text to Table	Teisenda tekst tabeliks
+	Convert Text to Table…	Teisenda tekst tabeliks…
+	Convert to Shapes	Teisenda kujunditeks
+	Convert to Text	Teisenda tekstiks
+	Copied the document path	Dokumendi tee kopeeriti
+	Coproduct	Kaaskorrutis
+	Coproduct with Limits	Kaaskorrutis rajadega
+	Coproduct with Lower Limit	Kaaskorrutis alumise rajaga
+	Coproduct with Subscript-Superscript Limits	Kaaskorrutis ala- ja ülaindeksi rajadega
+	Copy Formatting	Kopeeri vormindus
+	Copy of the text a bookmark marks	Järjehoidjaga märgitud teksti koopia
+	Copy path	Kopeeri tee
+	Copy Styles	Kopeeri stiilid
+	Copy text	Kopeeri tekst
+	Copy to	Kopeeri asukohta
+	Copyright Sign	Autoriõiguse märk
+	Corporate Author	Asutus autorina
+	Correct accidental usage of cAPS LOCK key	Paranda kogemata sisse jäänud cAPS LOCK
+	Correct TWo INitial CApitals	Paranda KAks SUurt algustähte
+	Corrections	Parandused
+	Cosecant Function	Koosekansfunktsioon
+	Cosine 2x	Koosinus 2x
+	Cosine Function	Koosinusfunktsioon
+	Costa Rica	Costa Rica
+	Cotangent Function	Kootangensfunktsioon
+	Could not check for updates:\n{error}	Uuendusi ei õnnestunud kontrollida:\n{error}
+	Could not open printer properties: {error}	Printeri atribuute ei õnnestunud avada: {error}
+	Could not save the preferences: {error}	Eelistusi ei õnnestunud salvestada: {error}
+	Couldn't copy the document path.	Dokumendi teed ei õnnestunud kopeerida.
+	Couldn't download {name}: {error}	Faili {name} allalaadimine ebaõnnestus: {error}
+	Couldn't get the list of languages: {error}	Keelte loendit ei õnnestunud hankida: {error}
+	Couldn't install: {error}	Paigaldamine nurjus: {error}
+	Couldn't listen on 127.0.0.1:{port}: {error}	Aadressil 127.0.0.1:{port} ei õnnestunud kuulata: {error}
+	Couldn't make a copy to open: {error}	Avamiseks koopiat ei õnnestunud teha: {error}
+	Couldn't make WordCraft the default: {error}	EestiWordi ei õnnestunud vaikerakenduseks määrata: {error}
+	Couldn't open {path}: {error}	Faili {path} avamine ebaõnnestus: {error}
+	Couldn't publish the agent connection: {error}	Agendiühendust ei õnnestunud avaldada: {error}
+	Couldn't remove: {error}	Eemaldamine nurjus: {error}
+	Couldn't save preferences: {error}. Retrying…	Eelistusi ei õnnestunud salvestada: {error}. Proovin uuesti…
+	Couldn't save {name}, so it is still open and nothing was lost: {error}	Faili {name} ei õnnestunud salvestada, seega on see endiselt avatud ja midagi ei läinud kaotsi: {error}
+	Couldn't show the app chooser ({error}). Use Save As instead.	Rakenduse valijat ei õnnestunud näidata ({error}). Kasuta selle asemel käsku Salvesta nimega.
+	Couldn't turn on downloading: {error}	Allalaadimist ei õnnestunud sisse lülitada: {error}
+	Count by:	Samm:
+	Count words in text boxes and notes	Loenda sõnad ka tekstiväljadel ja märkustes
+	Counts go up to {max}	Loendurid ulatuvad väärtuseni {max}
+	Courtesy Title	Pöördumisvorm
+	Cover Page	Esileht
+	Craft	Käsitöö
+	Create a Style	Loo stiil
+	Create an interactive outline of your document.\n\nIt's a great way to keep track of where you are or quickly move your content around.\n\nTo get started, go to the Home tab and apply Heading styles to the headings in your document.	Loo dokumendi interaktiivne liigendus.\n\nSee aitab leida oma asukohta ja sisu kiiresti ümber paigutada.\n\nAlustamiseks ava vahekaart Avaleht ja rakenda dokumendi pealkirjadele pealkirjastiilid.
+	Create Graphic	Loo graafika
+	Create Link	Loo link
+	Create New Document from Current State	Loo praegusest olekust uus dokument
+	Create New Snapshot	Loo uus hetktõmmis
+	Create New Style	Loo uus stiil
+	Create Source	Loo allikas
+	Created	Loodud
+	Croatian	Horvaadi
+	Crop on the page works on unturned pictures: set Rotation to 0° first, or use the crop boxes	Lehel kärpimine töötab pööramata piltidel: sea esmalt pööramine 0° peale või kasuta kärpimiskaste
+	Cross-reference	Ristviide
+	Cross-reference text:	Ristviite tekst:
+	Cross-reference:	Ristviide:
+	Ctrl+Enter starts a new page. Much tidier than pressing Enter until it happens.	Ctrl+Enter alustab uut lehekülge. Palju korralikum kui Enterit vajutada, kuni see juhtub.
+	Ctrl+H finds and replaces text, formatting and special characters.	Ctrl+H otsib ja asendab teksti, vormingut ja erimärke.
+	Ctrl+K turns the selected text into a link.	Ctrl+K muudab valitud teksti lingiks.
+	Ctrl+Shift+G counts your words, characters and paragraphs.	Ctrl+Shift+G loendab sõnad, märgid ja lõigud.
+	Cuba	Kuuba
+	Cube Root	Kuupjuur
+	Current - Linear	Praegune – lineaarne
+	Current - Professional	Praegune – professionaalne
+	Current Document	Praegune dokument
+	Current Position	Praegune asukoht
+	Current record	Praegune kirje
+	Current style: {style}	Praegune stiil: {style}
+	Curved Arrow Connector	Kaardus noolega ühendusjoon
+	Curved Connector	Kaardus ühendusjoon
+	Custom dictionary	Kohandatud sõnastik
+	Custom Document Properties	Dokumendi kohandatud atribuudid
+	Custom format	Kohandatud vorming
+	Custom Margins…	Kohandatud veerised…
+	Custom mark:	Kohandatud märk:
+	Custom OpenAI-compatible URL	Kohandatud OpenAI-ühilduv URL
+	Custom Properties	Kohandatud atribuudid
+	Custom range	Kohandatud vahemik
+	Custom size	Kohandatud suurus
+	Custom Table of Contents…	Kohandatud sisukord…
+	Custom Watermark	Kohandatud vesimärk
+	Custom Watermark…	Kohandatud vesimärk…
+	Customize	Kohanda
+	Customize Keyboard	Kohanda klaviatuuri
+	Customize Quick Access Toolbar	Kohanda kiirpääsuriba
+	Customize Quick Access Toolbar…	Kohanda kiirpääsuriba…
+	Customize Ribbon	Kohanda linti
+	Customize the Ribbon…	Kohanda linti…
+	Cycle	Tsükkel
+	Cyprus	Küpros
+	Czech	Tšehhi
+	Danish	Taani
+	Dark Blue	Tumesinine
+	Dark Mode	Tume režiim
+	Dark page (white text on black)	Tume leht (valge tekst mustal taustal)
+	Dark Red	Tumepunane
+	Dark Variations	Tumedad variandid
+	Dark with Shadow	Tume varjuga
+	Dark Yellow	Tumekollane
+	Darker −20%	Tumedam −20%
+	Darkroom	Pimik
+	Dash type	Kriipsu tüüp
+	Data Labels	Andmesildid
+	Date	Kuupäev
+	Date & Time	Kuupäev ja kellaaeg
+	Date formats:	Kuupäevavormingud:
+	Date Picker Content Control	Kuupäevavalija sisujuhtelement
+	Day	Päev
+	Decibels	Detsibellid
+	Decimal	Kümnendkoht
+	Decorative	Dekoratiivne
+	Decorative objects only add visual interest: screen readers skip them.	Dekoratiivsed objektid lisavad ainult visuaalset huvi: ekraanilugerid jätavad need vahele.
+	Decorative Text	Dekoratiivtekst
+	Decorative Text Styles	Dekoratiivteksti laadid
+	Decrease Indent	Vähenda taanet
+	Deep	Sügav
+	Default (field language)	Vaikimisi (välja keel)
+	Default document zoom:	Dokumendi vaikesuum:
+	Default font	Vaikefont
+	Default format saved.	Vaikevorming salvestati.
+	Default formatting	Vaikevorming
+	Default local file location:	Kohalike failide vaikekoht:
+	Default Paragraph Font	Lõigu vaikefont
+	Default tab stops:	Vaikimisi tabelduskohad:
+	Defaults were kept. Choose a date format to save new defaults.	Vaikeväärtused jäeti alles. Uute vaikeväärtuste salvestamiseks vali kuupäevavorming.
+	Define New Bullet	Määra uus täpitähis
+	Define New Bullet…	Määra uus täpp…
+	Define New Multilevel List	Uue mitmetasemelise loendi määratlemine
+	Define New Multilevel List…	Määratle uus mitmetasemeline loend…
+	Define New Number Format	Määra uus numbrivorming
+	Deflate	Kokkutõmme
+	Degrees	Kraadid
+	Delete All Comments in Document	Kustuta dokumendi kõik kommentaarid
+	Delete All Resolved Comments	Kustuta kõik lahendatud kommentaarid
+	Delete Around Caret in Equation	Kustuta võrrandis tekstikursori ümbrus
+	Delete Back in Equation	Kustuta võrrandis tagasi
+	Delete Blank Paragraphs	Kustuta tühjad lõigud
+	Delete Blank Paragraphs in the Whole Document	Kustuta tühjad lõigud kogu dokumendis
+	Delete Bookmark	Kustuta järjehoidja
+	Delete Cells	Kustuta lahtrid
+	Delete Clipboard Item	Kustuta lõikelaua üksus
+	Delete Columns	Kustuta veerud
+	Delete Comment	Kustuta kommentaar
+	Delete Current State	Kustuta praegune olek
+	Delete in Equation	Kustuta võrrandis
+	Delete Label	Kustuta silt
+	Delete Next Word	Kustuta järgmine sõna
+	Delete Previous Sentence	Kustuta eelmine lause
+	Delete Previous Word	Kustuta eelmine sõna
+	Delete Rows	Kustuta read
+	Delete Selected Ink	Kustuta valitud tint
+	Delete Table	Kustuta tabel
+	Delete Table Style	Kustuta tabelistiil
+	Deletions:	Kustutused:
+	Delivery address:	Saaja aadress:
+	Delta Equal To	Delta võrdub
+	Delta over arrow	Delta noole kohal
+	Demote	Langeta taset
+	Demote to Body Text	Langeta põhitekstiks
+	Density:	Tihedus:
+	Derivative as a limit	Tuletis piirväärtusena
+	Describe what this object shows, for people who can't see it.	Kirjeldage, mida see objekt näitab, neile, kes seda ei näe.
+	Describe what this table shows, for people who can't see it.	Kirjeldage, mida see tabel näitab, neile, kes seda ei näe.
+	Description	Kirjeldus
+	Design	Kujundus
+	Design Mode	Kujundusrežiim
+	Detach Template	Eemalda mall
+	Detect language automatically	Tuvasta keel automaatselt
+	Detecting the paragraph language…	Lõigu keele tuvastamine…
+	Devanagari	Devanaagari
+	Developer	Arendaja
+	development build	Arendusversioon
+	Diagonal Dots	Diagonaalpunktid
+	Diagram	Skeem
+	Diagram Design	Skeemi kujundus
+	Diagram Styles	Skeemi laadid
+	Diameter:	Läbimõõt:
+	Dictate	Dikteeri
+	Dictionaries	Sõnastikud
+	Dictionaries folder:	Sõnastike kaust:
+	Dictionary file:	Sõnastikufail:
+	Dictionary files	Sõnastikufailid
+	Different First Page	Erinev esileht
+	Different Odd & Even Pages	Erinevad paaris- ja paaritud lehed
+	Differential	Diferentsiaal
+	Differential theta	Diferentsiaal teeta
+	Differential x	Diferentsiaal x
+	Differential y	Diferentsiaal y
+	Differentials	Diferentsiaalid
+	Direct formatting	Otsevormindus
+	Direction	Suund
+	Directory	Kataloog
+	Disabled	Keelatud
+	Discard	Hülga
+	Discard recovery copy	Hülga taastekoopiad
+	Discard the recovery copy of {name}?	Kas hüljata dokumendi {name} taastekoopia?
+	Discard…	Hülga…
+	Discord community	Discordi kogukond
+	Discretionary	Valikuline
+	Dismiss	Sulge teade
+	Display for Review	Kuva läbivaatuseks
+	Display server:	Kuvaserver:
+	Display text	Kuvatav tekst
+	Distance from text	Kaugus tekstist
+	Distance from text:	Kaugus tekstist:
+	Distribute Columns	Jaota veerud ühtlaselt
+	Distribute letters	Jaota tähed
+	Distribute Rows	Jaota read ühtlaselt
+	Distribute spacing	Jaota vahed
+	Distributed	Hajutatud
+	Do Not Check Spelling or Grammar	Ära kontrolli õigekirja ega grammatikat
+	Do not check spelling or grammar	Ära kontrolli õigekirja ega grammatikat
+	DO NOT COPY	ÄRA KOPEERI
+	Do Not Show in TOC	Ära kuva sisukorras
+	Do you want to save changes to {name}?	Kas soovid faili {name} muudatused salvestada?
+	Dock Left	Kinnita vasakule
+	Dock Right	Kinnita paremale
+	Document\nPreferences	Dokumendi\neelistused
+	Document background	Dokumendi taust
+	Document End	Dokumendi lõpp
+	Document fitted to 1 page (font: -2.0 pt, spacing: 88%).	Dokument mahutati 1 lehele (font: −2,0 pt, vahe: 88%).
+	Document Fonts	Dokumendi fondid
+	Document Formatting	Dokumendi vormindus
+	Document Grid	Dokumendi ruudustik
+	Document Information	Dokumendi teave
+	Document name	Dokumendi nimi
+	Document Preferences	Dokumendi eelistused
+	Document Property	Dokumendi atribuut
+	Document Setup	Dokumendi häälestus
+	Document Start	Dokumendi algus
+	Document Tabs	Dokumendi vahekaardid
+	Document template:	Dokumendi mall:
+	Document Text	Dokumendi tekst
+	Document1	Dokument1
+	Documents you open will show up here.	Avatud dokumendid kuvatakse siin.
+	Does not contain	Ei sisalda
+	DOI	DOI
+	Dominican Republic	Dominikaani Vabariik
+	Don't add space between paragraphs of the same style	Ära lisa sama stiiliga lõikude vahele vahet
+	Don't capitalize after:	Ära muuda suureks pärast:
+	Don't check spelling or grammar	Ära kontrolli õigekirja ega grammatikat
+	Don't hyphenate	Ära poolita
+	Don't read Zotero, Mendeley or EndNote citations and bibliographies	Ära loe ette Zotero, Mendeley ega EndNote'i viiteid ja allikaloendeid
+	Don't Replace	Ära asenda
+	Don't show again	Ära näita uuesti
+	Don't show me this tip again	Ära seda nõuannet enam näita
+	Don't show this again	Ära näita seda uuesti
+	Done	Valmis
+	Dot	Punkt
+	Dot above	Punkt ülal
+	Dot below	Punkt all
+	Dot dash	Punktkriips
+	Dot-dash	Punkt-kriipsjoon
+	Dot-dot-dash	Punkt-punkt-kriipsjoon
+	Dots	Punktid
+	Double	Kahekordne
+	Double Bar	Topeltkriips
+	Double Closing Quote	Kahekordne lõpujutumärk
+	Double Dot	Topeltpunkt
+	Double Integral	Kaksikintegraal
+	Double Integral with Limits	Kaksikintegraal rajadega
+	Double Integral with Stacked Limits	Kaksikintegraal virnastatud rajadega
+	Double Left Arrow with Text Above	Topeltnool vasakule tekstiga ülal
+	Double Left Arrow with Text Below	Topeltnool vasakule tekstiga all
+	Double Left Right Arrow with Text Above	Topeltnool vasakule-paremale tekstiga ülal
+	Double Left Right Arrow with Text Below	Topeltnool vasakule-paremale tekstiga all
+	Double Opening Quote	Kahekordne algusjutumärk
+	Double Right Arrow with Text Above	Topeltnool paremale tekstiga ülal
+	Double Right Arrow with Text Below	Topeltnool paremale tekstiga all
+	Double Spacing	Kahekordne reavahe
+	Double Square Brackets	Topeltnurksulud
+	Double Strikethrough	Kahekordne läbikriipsutus
+	Double strikethrough	Kahekordne läbikriipsutus
+	Double summation	Topeltsumma
+	Double Underline	Kahekordne allajoon
+	Double Vertical Bars	Topeltpüstkriipsud
+	Doughnut	Rõngas
+	Download	Laadi alla
+	Download fetches the dictionary from LibreOffice's dictionary collection into the dictionaries folder. Each keeps its own licence (GPL, LGPL or MPL) and stays a separate file that WordCraft only reads.	Allalaadimine toob sõnastiku LibreOffice'i sõnastikukogust sõnastike kausta. Igal on oma litsents (GPL, LGPL või MPL) ja see jääb eraldi failiks, mida EestiWord ainult loeb.
+	Download the font. If it comes as a .zip file, unpack it.	Laadi font alla. Kui see on .zip-fail, paki see lahti.
+	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Allalaadimine on välja lülitatud. Klõps nupul „Lisa keel…“ või „Installi“ lülitab selle sisse: siis laadib EestiWord keelepaketid ja fondid GitHubist alla.
+	Downloading the {language} dictionary…	Laadin alla keele {language} sõnastikku…
+	Downloading {name}	Laadin alla: {name}
+	Downloading…	Allalaadimine…
+	DRAFT	MUSTAND
+	Drag a rectangle to draw a table, or a line across cells to split them. Esc stops.	Lohista ristkülik, et joonistada tabel, või joon üle lahtrite, et need tükeldada. Esc lõpetab.
+	Drag its edge to resize it.	Suuruse muutmiseks lohista selle serva.
+	Drag to move the column.	Veeru teisaldamiseks lohista.
+	Draw\nTable	Joonista\ntabel
+	Draw Ink	Joonista tindiga
+	Draw Table	Joonista tabel
+	Drawing\nCanvas	Joonistus-\nlõuend
+	Drawing Canvas	Joonistuslõuend
+	Drawing Tools	Joonistusriistad
+	Drop Cap	Süvisinitsiaal
+	Drop cap	Süvisinitsiaal
+	Drop Cap Options…	Süvisinitsiaali suvandid…
+	drop caps can't go in a table	tabelisse ei saa lisada hiidtähte
+	Drop-Down List Content Control	Ripploendi sisujuhtelement
+	Dropped	Tekstis
+	Drops all formatting and pastes plain text.	Eemaldab kogu vorminduse ja kleebib lihtteksti.
+	duplicate, clone	paljunda, klooni
+	Dutch, Nederlands or nl	Hollandi, Nederlands või nl
+	E-mail Address	Meiliaadress
+	E-mail address:	Meiliaadress:
+	E-mail Messages	E-kirjad
+	East	Ida
+	East Asian	Ida-Aasia
+	East Asian language	Ida-Aasia keel
+	East Asian theme font	Ida-Aasia kujundusfont
+	East Asian typography	Ida-Aasia tüpograafia
+	Ecuador	Ecuador
+	Edit	Redigeeri
+	Edit\nData	Redigeeri\nandmeid
+	Edit\nRecipient List	Muuda\nadressaatide loendit
+	Edit and query text box anchor	Muuda ja päri tekstivälja ankrut
+	Edit Chart Title	Muuda diagrammi pealkirja
+	Edit Comment	Muuda kommentaari
+	Edit Data	Redigeeri andmeid
+	Edit Document	Redigeeri dokumenti
+	Edit Equation	Muuda võrrandit
+	Edit Field Code	Redigeeri väljakoodi
+	Edit Field…	Redigeeri välja…
+	Edit Footer	Muuda jalust
+	Edit Header	Muuda päist
+	Edit Hyperlink	Muuda hüperlinki
+	Edit Individual Documents…	Redigeeri üksikdokumente…
+	Edit Items	Redigeeri üksusi
+	Edit Recipient List	Muuda adressaatide loendit
+	Edit Source	Muuda allikat
+	Edit Then New	Muuda, siis uus
+	Edit Title…	Muuda pealkirja…
+	Edited	Muudetud
+	Editing endnote	Lõpumärkuse redigeerimine
+	Editing footnote	Allmärkuse redigeerimine
+	Editing header/footer	Päise või jaluse redigeerimine
+	Editing in this document is restricted.	Selle dokumendi muutmine on piiratud.
+	Editing is blocked in Viewing mode.	Vaatamisrežiimis on muutmine keelatud.
+	Editing — edit the document directly	Redigeerimine — muuda dokumenti otse
+	Edition	Väljaanne
+	Editor	Toimetaja
+	EestiWord	EestiWord
+	EestiWord by Tan Silliksaar.\nA modified version of WordCraft, a free open-source word processor.\nBased on WordCraft by the ArtCraft team.	EestiWord, autor Tan Silliksaar.\nWordCrafti muudetud versioon, tasuta avatud lähtekoodiga tekstitöötlusprogramm.\nPõhineb ArtCrafti meeskonna WordCraftil.
+	EestiWord on GitHub	EestiWord GitHubis
+	Egypt	Egiptus
+	El Salvador	El Salvador
+	Elbow Arrow Connector	Nurgeline noolega ühendusjoon
+	Elbow Connector	Nurgeline ühendusjoon
+	Ellipse	Ellips
+	Embedded file	Manustatud fail
+	Emphasis	Rõhutus
+	Emphasis Mark	Rõhumärk
+	Emphasis mark	Rõhumärk
+	Empty Matrices	Tühjad maatriksid
+	Enable	Luba
+	Enclose Characters	Ümbritsetud märgid
+	Enclosure	Ümbris
+	Encrypt with Password	Krüpti parooliga
+	Encrypt with Password…	Krüpti parooliga…
+	End	Lõpp
+	End of document	Dokumendi lõpus
+	End of section	Jaotise lõpus
+	End of Word	Sõna lõpp
+	Endnote Mark	Lõpumärkuse märk
+	Endnote Reference	Lõpumärkuse viide
+	Endnote Text	Lõpumärkuse tekst
+	Endnotes	Lõpumärkused
+	Endnotes to footnotes	Lõpumärkused allmärkusteks
+	English (Australia)	Inglise (Austraalia)
+	English (Canada)	Inglise (Kanada)
+	English (India)	Inglise (India)
+	English (Ireland)	Inglise (Iirimaa)
+	English (New Zealand)	Inglise (Uus-Meremaa)
+	English (South Africa)	Inglise (Lõuna-Aafrika)
+	English (United Kingdom)	Inglise (Ühendkuningriik)
+	English (United States)	Inglise (Ameerika Ühendriigid)
+	English, the languages of this document and every installed Language pack. Language packs add spelling dictionaries and hyphenation.	Inglise keel, selle dokumendi keeled ja iga installitud keelepakett. Keelepaketid lisavad õigekirjasõnastikke ja poolitusreegleid.
+	Engrave	Süvend
+	Enlarge symbol	Suurenda sümbolit
+	Enter	Enter
+	Enter a number.	Sisesta arv.
+	Enter an API key.	Sisesta API võti.
+	Enter bookmark name:	Sisesta järjehoidja nimi:
+	Enter formatting for number:	Sisesta numbri vorming:
+	Enter in Equation	Reavahetus võrrandis
+	Enter page number:	Sisesta leheküljenumber:
+	Enter the OpenAI-compatible URL.	Sisesta OpenAI-ühilduv URL.
+	Entire caption	Kogu pealdis
+	Entry marked.	Kirje märgitud.
+	Envelope #10	Ümbrik nr 10
+	Envelope #10   4.12" × 9.50"	Ümbrik #10   4.12" × 9.50"
+	Envelope Address	Ümbriku aadress
+	Envelope DL   4.33" × 8.66"	Ümbrik DL   4.33" × 8.66"
+	Envelope Return	Ümbriku saatja
+	Envelope size:	Ümbriku suurus:
+	Envelopes	Ümbrikud
+	Ephemeral	Ajutine
+	Equal by Definition	Definitsiooni järgi võrdne
+	Equal column width	Võrdne veerulaius
+	Equal Equal	Võrdub-võrdub
+	Equal to	Võrdne
+	Equals:	Võrdub:
+	Equation	Võrrand
+	Equation frame	Võrrandi raam
+	Equation Gallery	Võrrandite kogu
+	Equation Info	Võrrandi teave
+	Equation Number	Võrrandi number
+	Equation Options	Võrrandi valikud
+	Equation options	Võrrandi suvandid
+	Equatorial Guinea	Ekvatoriaal-Guinea
+	Erase Ink	Kustuta tint
+	Error	Tõrge
+	Error! Bookmark not defined.	Tõrge! Järjehoidjat pole määratud.
+	Error! Reference source not found.	Tõrge! Viite allikat ei leitud.
+	Errors ({n})	Vead ({n})
+	Escape	Paomärk
+	Esperanto	esperanto
+	Estonian	Eesti
+	Euler's identity	Euleri samasus
+	Even Banded Columns	Paaris vahelduvad veerud
+	Even Banded Rows	Paaris vahelduvad read
+	Even Page	Paarisleht
+	Every change is recorded as a tracked change.	Iga muudatus salvestatakse jälitatud muudatusena.
+	Every command is available to scripts and AI agents: run `wordcraft-cli mcp` for an MCP server, or start the app with `--control <port>` for the JSON control channel.	Kõik käsud on saadaval skriptidele ja tehisintellekti agentidele. MCP-serveri jaoks käivita `wordcraft-cli mcp`. JSON-juhtkanali jaoks käivita rakendus valikuga `--control <port>`.
+	Every field needs a name.	Igal väljal peab olema nimi.
+	Everyone	Kõik
+	Exactly	Täpselt
+	Exactly {n}	Täpselt {n}
+	Exceptions (optional)	Erandid (valikuline)
+	Exceptions…	Erandid…
+	Executive	Executive
+	Executive   7.25" × 10.50"	Executive   7.25" × 10.50"
+	Existing File or Web Page	Olemasolev fail või veebileht
+	Exit	Välju
+	Exit Focus	Välju fookusest
+	Exit Focus (Esc)	Välju fookusest (Esc)
+	Expand (Alt-click: all groups)	Laienda (Alt-klõps: kõik rühmad)
+	Expand all pages	Laienda kõik lehed
+	Expand column	Laienda veergu
+	Expand or Collapse Heading	Laienda või ahenda pealkiri
+	Expand Panels	Laienda paane
+	Expand Selection	Laienda valikut
+	Expand {row}	Laienda {row}
+	Exponential	Eksponent
+	Exponential series	Eksponentrida
+	Export a copy to share (PDF, Word document)	Ekspordi koopia jagamiseks (PDF, Wordi dokument)
+	Export copy	Ekspordi koopia
+	Export Page as PNG	Ekspordi leht PNG-na
+	Export radio choices	Ekspordi raadionuppude valikud
+	Extend Selection	Laienda valikut
+	Extend Selection by Units	Laienda valikut ühikute kaupa
+	Extra space	Lisavahe
+	Eyedropper	Pipett
+	eyedropper, dropper	pipett, värvivalija
+	F4 repeats your last action. Formatting ten headings is suddenly one click and nine taps.	F4 kordab viimast toimingut. Kümne pealkirja vormindamine on äkki üks klõps ja üheksa vajutust.
+	F7 checks the spelling and grammar of the whole document.	F7 kontrollib kogu dokumendi õigekirja ja grammatikat.
+	Facing Pages	Kõrvutiasetsevad lehed
+	Fast	Kiire
+	Faster: {command} is {key} on the keyboard.	Kiiremini: {command} on klaviatuuril {key}.
+	Favorite {row}	Lemmik {row}
+	Favorites	Lemmikud
+	Feet	Jalad
+	Feet & Inches	Jalad ja tollid
+	Field Code	Väljakood
+	Field code:	Väljakood:
+	Field Codes	Väljakoodid
+	Field codes	Väljakoodid
+	Field codes:	Väljakoodid:
+	Field name	Välja nimi
+	Field name:	Välja nimi:
+	Field names must be different.	Väljade nimed peavad olema erinevad.
+	Field names:	Väljade nimed:
+	Field:	Väli:
+	Field…	Väli…
+	Figure	Joonis
+	Figures	Joonised
+	File locations	Failide asukohad
+	File name:	Faili nimi:
+	File not found	Faili ei leitud
+	File type	Failitüüp
+	File type: {type}	Failitüüp: {type}
+	File › New lists the .dotx and .dotm templates here under Personal; Save as Word Template starts here.	Fail › Uus loetleb siinsed .dotx- ja .dotm-mallid jaotises Isiklik; Salvesta Wordi mallina alustab siit.
+	Files you open show here.	Avatud failid kuvatakse siin.
+	Fill color:	Täitevärv:
+	Filling in forms	Vormide täitmine
+	Film	Film
+	Filosoft Vabamorf	Filosofti Vabamorf
+	Filter	Filter
+	Filter and Sort	Filtreerimine ja sortimine
+	Filter by class	Filtreeri klassi järgi
+	Filter comments	Filtreeri kommentaare
+	Filter Recipients	Filtreeri adressaate
+	Filtering {filters}	Filtreerin: {filters}
+	Find in list:	Otsi loendist:
+	Find Next Editable Region	Leia järgmine muudetav piirkond
+	Find options	Otsingu suvandid
+	Find Previous	Otsi eelmine
+	Find Recipient	Otsi adressaat
+	Find text	Otsi teksti
+	Find What Expression	Otsitav avaldis
+	Find What Text	Otsitav tekst
+	Find what:	Otsitav tekst:
+	Find whole words only	Otsi ainult terveid sõnu
+	Find “{text}” in the document	Otsi dokumendist „{text}“
+	Finding printers…	Printerite otsimine…
+	Finish &\nMerge	Lõpeta ja\nühenda
+	Finish & Merge	Lõpeta ja ühenda
+	Finished	Valmis
+	Finland	Soome
+	Finnish	Soome
+	First Column	Esimene veerg
+	First line	Esimene rida
+	First line (characters)	Esimene rida (märki)
+	First line:	Esimene rida:
+	First Name	Eesnimi
+	First Record	Esimene kirje
+	First row of data contains column headers	Andmete esimene rida sisaldab veerupäiseid
+	Fit\nOne Page	Mahuta\nühele lehele
+	Fit One Page	Mahuta ühele lehele
+	Fix Position on Page	Fikseeri asukoht lehel
+	Fixed Column Width	Fikseeritud veerulaius
+	Flat OpenDocument Text (*.fodt)	Lame OpenDocumenti tekst (*.fodt)
+	Float	Uju
+	Floor	Põrand
+	Folder agents can open from	Kaust, kust agendid saavad avada
+	Folder agents can save to	Kaust, kuhu agendid saavad salvestada
+	Folder path	Kausta tee
+	Folder unavailable	Kaust pole saadaval
+	Follow number with:	Numbrile järgneb:
+	font '{family}' is not installed; text may render using a fallback face	fonti '{family}' pole paigaldatud; tekst võidakse kuvada asendusfondiga
+	Font Color	Fondi värv
+	Font color	Fondi värv
+	Font color:	Fondi värv:
+	Font Dialog	Fondi dialoog
+	Font information is loading.	Fonditeavet laaditakse.
+	Font Preview Size	Fondi eelvaate suurus
+	Font preview: {family}	Fondi eelvaade: {family}
+	Font Technology	Fonditehnoloogia
+	font, typeface	font, kiri
+	Font: {font}	Font: {font}
+	Fonts come with licence terms. Read the publisher's terms on the download page: following them is up to you.	Fontidel on litsentsitingimused. Loe kirjastaja tingimusi allalaadimislehel: nende järgimine on sinu otsustada.
+	Font…	Font…
+	Footer	Jalus
+	Footer Margin	Jaluse veeris
+	Footnote and Endnote	Allmärkus ja lõpumärkus
+	Footnote Mark	Allmärkuse märk
+	Footnote Reference	Allmärkuse viide
+	Footnote Text	Allmärkuse tekst
+	Footnotes	Allmärkused
+	Footnotes and endnotes	Allmärkused ja lõpumärkused
+	Footnotes to endnotes	Allmärkused lõpumärkusteks
+	For which item:	Millise üksuse jaoks:
+	Format Page Numbers	Vorminda leheküljenumbrid
+	Format Page Numbers…	Vorminda leheküljenumbrid…
+	Format Painter	Vormingupintsel
+	Format Shape	Kujundi vormindamine
+	Format Shape Pane	Kujundi vormindamise paan
+	Format Shape…	Vorminda kujund…
+	Formatted	Vormindatud
+	Formatted Text	Vormindatud tekst
+	Formatting	Vorming
+	Formatting at Selection	Valiku vormindus
+	Formatting exceptions	Vormindamise erandid
+	Formatting marks	Vormindusmärgid
+	Formatting saved for new documents:	Uute dokumentide jaoks salvestatud vorming:
+	Formatting, case changes, white space and tables are compared; the other settings are kept for later.	Võrreldakse vormingut, tähesuurust, tühikuid ja tabeleid; ülejäänud sätted jäävad hilisemaks.
+	Formula	Valem
+	Formula:	Valem:
+	Forward	Edasi
+	Fraction	Murd
+	Fractions (1/2) as fraction characters (½)	Murrud (1/2) murrumärkidena (½)
+	Frames	Raamid
+	Frames and effects	Raamid ja efektid
+	Frames/Second	Kaadrit sekundis
+	France	Prantsusmaa
+	French (France)	Prantsuse (Prantsusmaa)
+	From Bottom Left Corner	Nurgast (all vasakul)
+	From Bottom Right Corner	Nurgast (all paremal)
+	From Center	Keskelt
+	From text:	Tekstist:
+	From Top Left Corner	Nurgast (ülal vasakul)
+	From Top Right Corner	Nurgast (ülal paremal)
+	from Unicode (hex)	Unicode (kuueteistkümnend)
+	From {name}	Saatja: {name}
+	From:	Alates:
+	Fuchsia	Fukssia
+	Full\nScreen	Täis-\nekraan
+	Full page of the same label	Terve leht sama silti
+	Full Saturation 100%	Täisküllastus 100%
+	Full Screen View	Täisekraanvaade
+	Fun fact: a blank page is just a draft that hasn't been told yet.	Huvitav fakt: tühi lehekülg on lihtsalt mustand, kes veel ei tea, millest ta räägib.
+	Function	Funktsioon
+	Functions	Funktsioonid
+	Galician	galeegi
+	Gallery	Galerii
+	GB/T 7714	GB/T 7714
+	Geometry	Geomeetria
+	Georgian	gruusia
+	German (Germany)	Saksa (Saksamaa)
+	Germany	Saksamaa
+	Get Add-ins	Hangi lisandmoodulid
+	Get the list of languages again	Hangi keelte loend uuesti
+	Get the Missing Fonts	Hangi puuduvad fondid
+	Get the Missing Fonts…	Hangi puuduvad fondid…
+	getartcraft.com/apps/wordcraft	getartcraft.com/apps/wordcraft
+	Gets the list of Language packs, then this language's pack if there is one.	Toob keelepakettide loendi ja seejärel selle keele paketi, kui see on olemas.
+	Getting the list of languages…	Hangin keelte loendit…
+	GitHub's request limit was reached. Try again later.	GitHubi päringupiirang sai täis. Proovi hiljem uuesti.
+	github.com/tan-silliksaar/EestiWord	github.com/tan-silliksaar/EestiWord
+	Give it a title or description (table.altText)	Anna sellele pealkiri või kirjeldus (table.altText)
+	Glow Colors	Kuma värvid
+	Glow opacity	Kuma läbipaistmatus
+	Glow size	Kuma suurus
+	Go Back	Mine tagasi
+	Go To	Mine
+	Go to	Mine
+	Go To (⌘⌥G)	Mine (⌘⌥G)
+	Go to Record	Mine kirjele
+	Go to what:	Mine:
+	Go To…	Mine…
+	Gone! Like it was never written. Mostly because it now wasn't.	Läinud! Nagu poleks seda kunagi kirjutatud. Peamiselt seepärast, et nüüd polegi.
+	Good afternoon	Tere päevast
+	Good evening	Tere õhtust
+	Good morning	Tere hommikust
+	GOST (name sort)	GOST (nime järgi)
+	GOST (title sort)	GOST (pealkirja järgi)
+	Grab bag	Koondvaade
+	Gradient	Üleminek
+	Gradient fill	Üleminekutäide
+	Gradient stops	Ülemineku punktid
+	Grammar built in	Grammatika on sisseehitatud
+	Grave	Graavis
+	Gray	Hall
+	Gray 0%	Hall 0%
+	gray, grey	hall
+	Gray-25%	Hall-25%
+	Gray-50%	Hall-50%
+	grayscale, greyscale	halltoonid
+	Greater than	Suurem kui
+	Greater than or equal	Suurem või võrdne
+	Greek	Kreeka
+	Greek Letters	Kreeka tähed
+	Green	Roheline
+	Green:	Roheline:
+	Greeting\nLine	Tervitus-\nrida
+	Greeting Line	Tervitusrida
+	Grid	Ruudustik
+	Grid Table 1 Light	Ruudustiktabel 1 hele
+	Grid Table 4 – Blue	Ruudustiktabel 4 – sinine
+	Grid Table 4 – Green	Ruudustiktabel 4 – roheline
+	Grid Table 4 – Orange	Ruudustiktabel 4 – oranž
+	Grid Table 4 – Purple	Ruudustiktabel 4 – lilla
+	Gridlines	Ruudujooned
+	Grouping Character Above	Rühmitusmärk ülal
+	Grouping Character Below	Rühmitusmärk all
+	Grow Font 1 Point	Suurenda fonti 1 punkti võrra
+	Guatemala	Guatemala
+	Gujarati	Gudžarati
+	Gurmukhi	Gurmukhi
+	Gutter	Köiteveeris
+	H:	K:
+	Ha	Ha
+	Handwritten	Käsitsi kirjutatud
+	Hanging	Rippuv
+	Hanging Indent	Eenduv taane
+	Hanging punctuation	Rippuvad kirjavahemärgid
+	Hardness:	Kõvadus:
+	Harvard (Anglia)	Harvard (Anglia)
+	Hat	Kübar
+	Header	Päis
+	Header & Footer	Päis ja jalus
+	Header Margin	Päise veeris
+	Header Row	Päiserida
+	Header row	Päiserida
+	Header/Footer Position	Päise ja jaluse asukoht
+	Headers and footers	Päised ja jalused
+	Heading	Pealkiri
+	Heading 1	Pealkiri 1
+	Heading 2	Pealkiri 2
+	Heading 3	Pealkiri 3
+	Heading styles (levels 1–{n})	Pealkirjalaadid (tasemed 1–{n})
+	Heading text	Pealkirja tekst
+	Heading {n}	Pealkiri {n}
+	Heavy	Paks
+	Hebrew	Heebrea
+	Height	Kõrgus
+	Hex color	Kuueteistkümnendvärv
+	Hex:	Hex:
+	Hi! I'm Nib, your writing assistant. I offer tips, shortcuts and the occasional unsolicited opinion. Shall I stick around?	Tere! Mina olen Nib, sinu kirjutamisassistent. Pakun nõuandeid, otseteid ja aeg-ajalt soovimatut arvamust. Kas jään alles?
+	Hidden bookmarks	Peidetud järjehoidjad
+	Hidden in web view	Veebivaates peidetud
+	Hidden text is not shown unless you display it.	Peidetud teksti ei kuvata, kui sa seda ei näita.
+	Hide	Peida
+	Hide\nInk	Peida\ntint
+	Hide bar	Peida riba
+	Hide Codes	Peida koodid
+	Hide Font Classes	Peida fondiklassid
+	Hide from style lists	Peida stiililoenditest
+	Hide Ink	Peida tint
+	Hide Quick Access Toolbar	Peida kiirpääsuriba
+	Hide styles	Peida laadid
+	Hide White Space	Peida tühi ala lehtede vahel
+	Hierarchy	Hierarhia
+	High	Kõrge
+	Highlight	Esiletõst
+	Highlight\nMerge Fields	Tõsta ühendamis-\nväljad esile
+	Highlight All	Tõsta kõik esile
+	Highlight click	Tõsta klõps esile
+	Highlight Merge Fields	Tõsta ühendamisväljad esile
+	Highlighter	Marker
+	Highlighter off	Marker väljas
+	Highlighter off: {error}	Marker väljas: {error}
+	Historical	Ajalooline
+	History	Ajalugu
+	History Brush Source	Ajaloo pintsli allikas
+	Hold {chord}	Hoia all {chord}
+	Home folder	Kodukaust
+	Honduras	Honduras
+	Hong Kong SAR	Hongkongi erihalduspiirkond
+	Horizontal guide	Rõhtne abijoon
+	Horizontal Line	Rõhtjoon
+	How many pages the whole document has	Kogu dokumendi lehekülgede arv
+	How many pages this section has	Selle jaotise lehekülgede arv
+	How many words the document holds	Dokumendi sõnade arv
+	HTML Format	HTML-vorming
+	Hue:	Toon:
+	Hungarian	ungari
+	Hunspell .aff and .dic files here (pl_PL, pt_BR, it_IT, hr_HR, tr_TR) are used before the system's.	Selle kausta Hunspelli .aff- ja .dic-failid (pl_PL, pt_BR, it_IT, hr_HR, tr_TR) on eelistatud süsteemi omadele.
+	Hunspell .aff and .dic files here (pl_PL, pt_BR, it_IT, hr_HR, tr_TR) are used before the system's.\nAn installed Language pack is used after this folder.	Siinsed Hunspelli .aff- ja .dic-failid (pl_PL, pt_BR, it_IT, hr_HR, tr_TR) on süsteemi omadest eespool.\nPaigaldatud keelepaketti kasutatakse pärast seda kausta.
+	Hyperbolic Cosecant Function	Hüperboolne koosekansfunktsioon
+	Hyperbolic Cosine Function	Hüperboolne koosinusfunktsioon
+	Hyperbolic Cotangent Function	Hüperboolne kootangensfunktsioon
+	Hyperbolic Functions	Hüperboolsed funktsioonid
+	Hyperbolic Secant Function	Hüperboolne seekansfunktsioon
+	Hyperbolic Sine Function	Hüperboolne siinusfunktsioon
+	Hyperbolic Tangent Function	Hüperboolne tangensfunktsioon
+	Hyperlink	Hüperlink
+	Hyphenate at:	Poolita kohast:
+	Hyphenate words in CAPS	Poolita SUURTÄHTEDES sõnu
+	Hyphenation Options…	Poolitussätted…
+	Hyphenation zone:	Poolitusala:
+	Hyphens	Sidekriipsud
+	Hyphens (--) as dashes (—)	Sidekriipsud (--) mõttekriipsudena (—)
+	Hypotenuse	Hüpotenuus
+	I promise it's saved. I checked. Twice.	Luban, et see on salvestatud. Kontrollisin. Kaks korda.
+	I'd write something myself, but I'm all nib and no ink.	Kirjutaksin ise ka midagi, aga olen vaid terav ots ilma tindita. Palju teravust, null sisu.
+	I, II, III, …	I, II, III, …
+	i, ii, iii, …	i, ii, iii, …
+	Icelandic	islandi
+	Icon Color	Ikooni värv
+	Icons	Ikoonid
+	Identity Matrices	Ühikmaatriksid
+	IEEE	IEEE
+	If you have the font file, add it with Add Font… at the end of this list.	Kui sul on fondifail, lisa see selle loendi lõpus käsuga Lisa font….
+	If…Then…Else	Kui…Siis…Muidu
+	If…Then…Else…	Kui…Siis…Muidu…
+	Ignore Once	Eira üks kord
+	Ignore punctuation characters	Eira kirjavahemärke
+	Ignore web and file addresses	Eira veebi- ja failiaadresse
+	Ignore white-space characters	Eira tühikumärke
+	Ignore words in capitals	Eira suurtähtedega sõnu
+	Ignore words with numbers	Eira numbritega sõnu
+	Illustrations	Illustratsioonid
+	image, picture, photo, img, bitmap	pilt, foto, img, raster
+	Immersive	Süvenemine
+	Immersive\nReader	Süva-\nluger
+	Immersive Reader	Süvaluger
+	Imported 1 source	Imporditi 1 allikas
+	Imported {n} sources	Imporditi {n} allikat
+	Import…	Impordi…
+	In Default apps, choose WordCraft for the document types you want it to open.	Vali jaotises „Vaikerakendused“ EestiWord nende dokumenditüüpide jaoks, mida see peaks avama.
+	In equations, typing a name after a backslash replaces it with its symbol.	Võrrandites asendatakse kaldkriipsu järel tipitud nimi selle sümboliga.
+	In Front of Text	Teksti ees
+	In Line with Text	Tekstiga reas
+	In margin	Veerisel
+	In the margin	Veerisel
+	Include label and number	Lisa silt ja number
+	Include level number from:	Kaasa taseme number tasemelt:
+	Include page numbers	Lisa leheküljenumbrid
+	Increase Indent	Suurenda taanet
+	Indent	Taane
+	Indent from left	Taane vasakult
+	Indent from left:	Taane vasakult:
+	Indent Leading Spaces	Taanda algustühikud
+	Indentation	Taandus
+	Indented	Taandega
+	Indents	Taanded
+	Indents and Spacing	Taanded ja vahed
+	Indents to Leading Spaces	Taanded algustühikuteks
+	Index and Tables	Register ja tabelid
+	Index Heading	Registri pealkiri
+	Index {n}	Register {n}
+	India	India
+	Indic fonts	India kirja fondid
+	Indigo	Indigosinine
+	Indonesian	Indoneesia
+	Initial column width:	Veeru algne laius:
+	Initials:	Initsiaalid:
+	Ink	Tint
+	Ink\nReplay	Esita\nkäsikiri
+	Ink Equation	Tindivõrrand
+	Ink Replay	Esita käsikiri
+	Ink to\nMath	Käsikiri\nvalemiks
+	Ink to\nShape	Käsikiri\nkujundiks
+	Ink to Math	Tint matemaatikaks
+	Ink to Shape	Käsikiri kujundiks
+	Inline	Tekstisisene
+	Input Format	Sisendvorming
+	Insert\nAbove	Lisa\nüles
+	Insert\nCaption	Lisa\npealdis
+	Insert\nCitation	Lisa\nviide
+	Insert\nFootnote	Lisa\nallmärkus
+	Insert a new equation (Alt+=)	Lisa uus võrrand (Alt+=)
+	Insert Above	Lisa üles
+	Insert Below	Lisa alla
+	Insert Blank Paragraphs Between	Lisa vahele tühjad lõigud
+	Insert Caption	Lisa pealdis
+	Insert Caption…	Lisa pealdis…
+	Insert Chart	Lisa diagramm
+	Insert Citation	Lisa viide
+	Insert Columns to the Left	Lisa veerud vasakule
+	Insert Columns to the Right	Lisa veerud paremale
+	Insert Date Field	Lisa kuupäevaväli
+	Insert Diagram	Lisa skeem
+	Insert Endnote	Lisa lõpumärkus
+	Insert Footnote	Lisa allmärkus
+	Insert Hyperlink	Lisa hüperlink
+	Insert Index	Lisa register
+	Insert Left	Lisa vasakule
+	Insert Merge\nField	Lisa ühendamis-\nväli
+	Insert Merge Field	Lisa ühendamisväli
+	Insert New Equation	Lisa uus võrrand
+	Insert one text or another, depending on a field's value.	Lisa üks või teine tekst välja väärtuse järgi.
+	Insert Page Field	Lisa leheküljeväli
+	Insert reference to:	Lisa viide:
+	Insert Right	Lisa paremale
+	Insert Row or Column by Clicking	Rea või veeru lisamine klõpsates
+	Insert Rows Above	Lisa read üles
+	Insert Rows Below	Lisa read alla
+	Insert Shapes	Lisa kujundid
+	Insert SmartArt	Lisa SmartArt
+	Insert Spike	Lisa kogujast
+	Insert Structure	Lisa struktuur
+	Insert Symbol	Lisa sümbol
+	Insert Table	Lisa tabel
+	Insert Table of Authorities	Lisa õigusallikate loend
+	Insert Table of Figures	Lisa illustratsioonide loend
+	Insert Table…	Lisa tabel…
+	Insert Time Field	Lisa kellaajaväli
+	Inserted	Lisatud
+	Inserting a caption is unavailable while Track Changes is on	Pealdise lisamine pole saadaval, kui muudatuste jälitamine on sees
+	Insertions and Deletions	Lisamised ja kustutused
+	Insertions:	Lisamised:
+	Inside	Sees
+	Inside Borders	Siseäärised
+	Inside Horizontal Border	Sisemine horisontaalne ääris
+	Inside Vertical Border	Sisemine vertikaalne ääris
+	Inside:	Sisemine:
+	Inspect Styles at Selection	Kontrolli valiku stiile
+	Install	Paigalda
+	Install ({size})	Paigalda ({size})
+	Install Language Pack	Paigalda keelepakett
+	Install spelling ({size})	Installi õigekiri ({size})
+	Installed	Paigaldatud
+	Installing turns on downloading of fonts and Language packs from GitHub.	Paigaldamine lülitab sisse fontide ja keelepakettide allalaadimise GitHubist.
+	Installing…	Paigaldan…
+	Installing… {percent}%	Paigaldan… {percent}%
+	Institution	Asutus
+	Integral	Integraal
+	Integral of e^(−x²)	Funktsiooni e^(−x²) integraal
+	Integral with Limits	Integraal rajadega
+	Integral with Stacked Limits	Integraal virnastatud rajadega
+	Integrals	Integraalid
+	Intense Emphasis	Intensiivne rõhutus
+	Intense Quote	Intensiivne tsitaat
+	Intense Reference	Intensiivne viide
+	Interface\nTheme	Kasutajaliidese\nkujundus
+	Interface language:	Kasutajaliidese keel:
+	Interface size:	Kasutajaliidese suurus:
+	Interface theme:	Kasutajaliidese kujundus:
+	Internet addresses as links	Internetiaadressid linkidena
+	Intersection	Ühisosa
+	Intersection with Limits	Ühisosa rajadega
+	Intersection with Lower Limit	Ühisosa alumise rajaga
+	Intersection with Subscript-Superscript Limits	Ühisosa ala- ja ülaindeksi rajadega
+	Invalid date format. Default was not changed.	Vigane kuupäevavorming. Vaikeväärtust ei muudetud.
+	Invalid numeric entry. A number between {low} and {high} is required. Previous value inserted.	Vigane arv. Vaja on arvu vahemikus {low} kuni {high}. Sisestati eelmine väärtus.
+	Invalid numeric entry. A value between {low} and {high} is required. Previous value inserted.	Vigane arv. Vaja on väärtust vahemikus {low} kuni {high}. Sisestati eelmine väärtus.
+	Invalid numeric entry. An integer between {low} and {high} is required. Previous value inserted.	Vigane arv. Vaja on täisarvu vahemikus {low} kuni {high}. Sisestati eelmine väärtus.
+	Inverse	Pöördväärtus
+	Inverse Cosecant Function	Pöördkoosekansfunktsioon
+	Inverse Cosine Function	Pöördkoosinusfunktsioon
+	Inverse Cotangent Function	Pöördkootangensfunktsioon
+	Inverse Functions	Pöördfunktsioonid
+	Inverse Hyperbolic Cosecant Function	Pöördhüperboolne koosekansfunktsioon
+	Inverse Hyperbolic Cosine Function	Pöördhüperboolne koosinusfunktsioon
+	Inverse Hyperbolic Cotangent Function	Pöördhüperboolne kootangensfunktsioon
+	Inverse Hyperbolic Functions	Pöördhüperboolsed funktsioonid
+	Inverse Hyperbolic Secant Function	Pöördhüperboolne seekansfunktsioon
+	Inverse Hyperbolic Sine Function	Pöördhüperboolne siinusfunktsioon
+	Inverse Hyperbolic Tangent Function	Pöördhüperboolne tangensfunktsioon
+	Inverse Secant Function	Pöördseekansfunktsioon
+	Inverse Sine Function	Pöördsiinusfunktsioon
+	Inverse Tangent Function	Pöördtangensfunktsioon
+	Ionosphere	Ionosfäär
+	Iraq	Iraak
+	Ireland	Iirimaa
+	Irish	iiri
+	Is blank	On tühi
+	Is not blank	Pole tühi
+	ISO 690 (author-date)	ISO 690 (autor-aasta)
+	ISO 690 (numerical)	ISO 690 (numbriline)
+	Issue	Number
+	it changed since it was made	see on pärast loomist muutunud
+	it has a file	sellel on fail
+	it has a name	sellel on nimi
+	it has text	selles on tekst
+	it has undo or redo steps	selles on tagasivõtmise või uuesti tegemise samme
+	it has unsaved changes	selles on salvestamata muudatusi
+	It looks like you're writing a letter. Want an envelope for it, or a letter template to start from?	Paistab, et kirjutad kirja. Kas soovid sellele ümbrikku või kirjamalli, millest alustada?
+	Italy	Itaalia
+	Item Color	Üksuse värv
+	Its dictionary couldn't be read: {reason}	Selle sõnastikku ei saanud lugeda: {reason}
+	Its licence limits who may use it: read the terms first.	Selle litsents piirab, kes tohib seda kasutada: loe esmalt tingimusi.
+	Jamaica	Jamaica
+	Join Lines	Ühenda read
+	Join the ArtCraft community on Discord	Liitu ArtCrafti kogukonnaga Discordis
+	Join us on Discord: discord.gg/artcraft	Liitu meiega Discordis: discord.gg/artcraft
+	Jordan	Jordaania
+	Journal	Ajakiri
+	Journal article	Ajakirjaartikkel
+	Just now	Just praegu
+	Justification of a display equation	Eraldi võrrandi rööpjoondus
+	Justified	Rööpjoondatud
+	Justify low	Rööpjoonda alla
+	Kannada	Kannada
+	Kazakhstan	Kasahstan
+	Keep Lines Together	Hoia read koos
+	Keep lines together	Hoia read koos
+	Keep me around	Jää alles
+	Keep Text Only	Säilita ainult tekst
+	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Hoia parooli kindlas kohas: ilma selleta ei saa keegi, ka EestiWord, dokumenti avada. Parooli eemaldamiseks jäta mõlemad väljad tühjaks.
+	Keep with Next	Hoia järgmisega koos
+	Keep with next	Hoia järgmisega koos
+	Keeps the fonts and formatting of the copied text.	Säilitab kopeeritud teksti fondid ja vorminduse.
+	Kerning for fonts	Fontide pärlvahe
+	Kerning for fonts:	Fondi märgipaaride tihendus:
+	Keyboard shortcuts:	Kiirklahvid:
+	Keys for this command:	Selle käsu klahvid:
+	Kinsoku line breaking	Kinsoku reamurdmine
+	Kuwait	Kuveit
+	Label changes with:	Muudatuste silt:
+	Label:	Silt:
+	Language data	Keeleandmed
+	Language Packs	Keelepaketid
+	Language packs	Keelepaketid
+	Language packs aren't available in the browser	Keelepaketid pole brauseris saadaval
+	Language packs aren't available in the browser.	Keelepaketid pole brauseris saadaval.
+	Language packs come from a test source: {source}	Keelepaketid pärinevad testallikast: {source}
+	Language packs need the font store folder, and there is none on this computer.	Keelepaketid vajavad fondihoidla kausta ja selles arvutis seda pole.
+	Language Preferences…	Keele-eelistused…
+	Languages	Keeled
+	Large	Suur
+	Large\nOperator	Suur\noperaator
+	Larger Thumbnails	Suuremad pisipildid
+	Largest Only	Ainult laiemal küljel
+	Lasso Select	Lassoga valimine
+	Lasso selection	Lassovalik
+	Last Column	Viimane veerg
+	Last Modified	Viimati muudetud
+	Last Name	Perekonnanimi
+	Last Opened	Viimati avatud
+	Last Record	Viimane kirje
+	Last, First; Last, First	Perenimi, Eesnimi; Perenimi, Eesnimi
+	Later	Hiljem
+	LaTeX	LaTeX
+	Latin	Ladina
+	Latin text font:	Ladina teksti font:
+	Latvian	läti
+	Layout & Properties	Paigutus ja atribuudid
+	Layout Summary	Paigutuse kokkuvõte
+	Layouts	Paigutused
+	Leader	Juhtmärgid
+	Leave a recipient out of the merge when a field has this value.	Jäta adressaat ühendamisest välja, kui väljal on see väärtus.
+	Leave Equation	Välju võrrandist
+	leave Markdown Source first	välju esmalt Markdowni lähtekoodist
+	Leave out the date and time of comments and tracked changes when saving	Jäta salvestamisel välja kommentaaride ja jälitatud muudatuste kuupäev ja kellaaeg
+	Leave the equation (Esc)	Välju võrrandist (Esc)
+	leave the equation first	lahkuge esmalt valemist
+	Leave the label out of the caption	Jäta silt pealdisest välja
+	Lebanon	Liibanon
+	Left Arrow with Text Above	Nool vasakule tekstiga ülal
+	Left Arrow with Text Below	Nool vasakule tekstiga all
+	Left Border	Vasak ääris
+	Left border	Vasak ääris
+	Left Bracket Twice	Vasak nurksulg kaks korda
+	Left indent	Vasak taane
+	Left indent (characters)	Vasak taane (märki)
+	Left Margin	Vasak veeris
+	Left Only	Ainult vasakul
+	Left Right Arrow Above	Nool vasakule-paremale ülal
+	Left Right Arrow with Text Above	Nool vasakule-paremale tekstiga ülal
+	Left Right Arrow with Text Below	Nool vasakule-paremale tekstiga all
+	Left Subscript-Superscript	Vasak ala- ja ülaindeks
+	Left-to-right	Vasakult paremale
+	Left-to-Right Text Direction	Teksti suund vasakult paremale
+	Leftwards Arrow Above	Vasaknool ülal
+	Leftwards Harpoon Above	Vasakharpuun ülal
+	Legal	Legal
+	Legal   8.50" × 14.00"	Legal   8.50" × 14.00"
+	Legal - Half	Legal – pool
+	Legal style numbering	Juriidiline nummerdus
+	Legend	Legend
+	Less Contrast −20%	Vähem kontrasti −20%
+	Less than	Väiksem kui
+	Less than or equal	Väiksem või võrdne
+	Let AI agents use this window	Luba tehisintellekti agentidel seda akent kasutada
+	Letter   8.50" × 11.00"	Letter   8.50" × 11.00"
+	Letter - Half	Letter – pool
+	Letter headings	Tähepealkirjad
+	Letter template	Kirjamall
+	Letter-Like Symbols	Tähelaadsed sümbolid
+	Letters	Kirjad
+	Level	Tase
+	Level 1	Tase 1
+	Level 2	Tase 2
+	Level 3	Tase 3
+	Level 5	Tase 5
+	Level 6	Tase 6
+	Level 7	Tase 7
+	Level 8	Tase 8
+	Level 9	Tase 9
+	Level {n}	Tase {n}
+	Levels:	Tasemed:
+	Licence: {licence}. Source: {source}	Litsents: {licence}. Allikas: {source}
+	License	Litsents
+	Licenses	Litsentsid
+	Liechtenstein	Liechtenstein
+	Ligatures	Ligatuurid
+	Light Variations	Heledad variandid
+	Light with Outline	Hele kontuuriga
+	Limit	Piirväärtus
+	Limit and	Piir ja
+	Limit and\nLog	Piirväärtus ja\nlogaritm
+	Limit consecutive hyphens to:	Järjestikuseid poolitusi kuni:
+	Limit Example	Piirväärtuse näide
+	Limit formatting to a selection of styles	Piira vorming valitud laadidega
+	Line and Page Breaks	Rea- ja lehepiirid
+	Line and Paragraph Spacing	Rea- ja lõiguvahe
+	Line between	Joon vahel
+	Line Break	Reapiir
+	Line breaking	Reamurdmine
+	Line End	Rea lõpp
+	Line Number	Reanumber
+	Line Numbering Options…	Reanummerduse sätted…
+	Line Numbers	Reanumbrid
+	Line Spacing	Reavahe
+	Line Spacing Options…	Reavahe valikud…
+	Line spacing:	Reavahe:
+	Line Start	Rea algus
+	Linear Diagonal - Bottom Left to Top Right	Lineaarne diagonaal – all vasakul → ülal paremal
+	Linear Diagonal - Bottom Right to Top Left	Lineaarne diagonaal – all paremal → ülal vasakul
+	Linear Diagonal - Top Left to Bottom Right	Lineaarne diagonaal – ülal vasakul → all paremal
+	Linear Diagonal - Top Right to Bottom Left	Lineaarne diagonaal – ülal paremal → all vasakul
+	Linear Down	Lineaarne alla
+	Linear Fraction	Lineaarne murd
+	Linear Left	Lineaarne vasakule
+	Linear Right	Lineaarne paremale
+	Linear Up	Lineaarne üles
+	Lines and characters	Read ja märgid
+	Lines only	Ainult read
+	Lines per page	Ridu lehel
+	Lines per page:	Ridu lehel:
+	Lines to drop:	Ridade arv:
+	Lines/Centimetre	Ridu sentimeetris
+	Lines/Inch	Ridu tollis
+	Lining	Joondatud numbrid
+	Link entries to their headings	Lingi kirjed pealkirjadega
+	Link level to style:	Seo tase stiiliga:
+	Link Text Box	Lingi tekstiväli
+	Link to Previous	Seo eelmisega
+	Link to:	Link:
+	Linked style	Lingitud laad
+	Linked style (paragraph and character)	Lingitud stiil (lõik ja märgid)
+	Links and References	Lingid ja viited
+	Link…	Link…
+	Linux display server	Linuxi kuvaserver
+	List Definition	Loendi määratlus
+	List entries	Loendi kirjed
+	List item level	Loendiüksuse tase
+	List Paragraph	Loendilõik
+	List Table 3 – Blue	Loenditabel 3 – sinine
+	List Table 3 – Green	Loenditabel 3 – roheline
+	List Table 3 – Orange	Loenditabel 3 – oranž
+	List Table 3 – Purple	Loenditabel 3 – lilla
+	Lit from Bottom	Alt valgustatud
+	Lit from Top	Ülalt valgustatud
+	Lithuanian	leedu
+	Load System Installed Fonts…	Laadi süsteemi installitud fondid…
+	Loaded {count} system fonts.	Laaditi {count} süsteemifonti.
+	Loading fonts…	Laadin fonte…
+	Loading Vabamorf spelling…	Vabamorfi õigekirjakontrolli laadimine…
+	Local font access is not supported by your browser.	Teie brauser ei toeta kohalike fontide juurdepääsu.
+	Local font access was denied.	Juurdepääs kohalikele fontidele keelati.
+	Local recovery is unavailable or still loading.	Kohalik taastamine pole saadaval või alles laadib.
+	Location: {path}	Asukoht: {path}
+	Lock aspect ratio	Lukusta kuvasuhe
+	Lock Fields	Lukusta väljad
+	Lock {row}	Lukusta {row}
+	Locked	Lukustatud
+	Log	Logi
+	Logarithm	Logaritm
+	Logarithm with Base	Logaritm alusega
+	Logical AND	Loogiline JA
+	Logical AND with Limits	Loogiline JA rajadega
+	Logical OR	Loogiline VÕI
+	Logical OR with Limits	Loogiline VÕI rajadega
+	Looking for files…	Otsin faile…
+	Lorem ipsum: because the real words are still at the café.	Lorem ipsum: sest päris sõnad istuvad veel kohvikus.
+	Low	Madal
+	Lum:	Heledus:
+	Luxembourg	Luksemburg
+	Macao SAR	Macao erihalduspiirkond
+	Macedonian	makedoonia
+	Macro name:	Makro nimi:
+	Macros	Makrod
+	Made from the author and year when empty	Tühjana tehakse autorist ja aastast
+	Magazine or newspaper article	Ajakirja- või ajaleheartikkel
+	Magenta	Magenta
+	Mail Merge	Kirjakooste
+	Mailings	Postitused
+	Main entry:	Põhikirje:
+	Make WordCraft the default for Word documents…	Määra EestiWord Wordi dokumentide vaikerakenduseks…
+	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Muudab menüülindi, menüüd ja dialoogid suuremaks või väiksemaks. Automaatne järgib süsteemi ekraani skaleerimist; 100% on üks ekraanipiksel punkti kohta. Dokumendi suum on eraldi.
+	Malayalam	Malajalami
+	Malaysia	Malaisia
+	Manage Sources	Halda allikaid
+	Manage Styles	Halda stiile
+	Manage Styles…	Halda stiile…
+	Managed by the launch options (--control).	Seda haldavad käivitusvalikud (--control).
+	Manual Hyphenation	Käsitsi poolitamine
+	Manual hyphenation is complete.	Käsitsi poolitamine on lõpetatud.
+	Manual Line Break	Käsitsi reapiir
+	Manual Page Break	Käsitsi lehepiir
+	Manual…	Käsitsi…
+	Many pages	Mitu lehte
+	Mark	Märgi
+	Mark\nCitation	Märgi\nõigusallikas
+	Mark\nEntry	Märgi\nregistrikirje
+	Mark All	Märgi kõik
+	Mark as decorative	Märgi dekoratiivseks
+	Mark Citation	Märgi õigusallikas
+	Mark Entry	Märgi registrikirje
+	Mark Entry…	Märgi kirje…
+	Mark grammar errors as you type	Märgi grammatikavead kirjutamise ajal
+	Mark Index Entry	Märgi registrikirje
+	Mark selected text as:	Märgi valitud tekst keeleks:
+	Mark the whole document as:	Märgi kogu dokument kui:
+	Mark with checkmark	Märgi märkega
+	Markdown	Markdown
+	Markdown (*.md)	Markdown (*.md)
+	Markdown Source	Markdowni lähtekood
+	Markdown Source takes up to 2 MB of text	Markdowni lähtekood mahutab kuni 2 MB teksti
+	Markdown Source Text	Markdowni lähtetekst
+	Marked	Märgitud
+	Match case	Erista suur- ja väiketähti
+	Match Fields	Vastenda väljad
+	Match prefix	Sobita eesliide
+	Match suffix	Sobita järelliide
+	Matches: {count}	Vasteid: {count}
+	Math AutoCorrect	Matemaatika automaatparandus
+	Matrices with Brackets	Maatriksid nurksulgudes
+	Matrix	Maatriks
+	Maximize	Maksimeeri
+	Maximize Frame	Maksimeeri raam
+	Maximum	Maksimum
+	Maximum Example	Maksimumi näide
+	Measured By	Mõõtja
+	Measurement units:	Mõõtühikud:
+	Menu	Menüü
+	Menu bar	Menüüriba
+	Merge cells before split	Ühenda lahtrid enne tükeldamist
+	Merge Formatting	Ühenda vormindus
+	Merge Record #	Ühendatava kirje nr
+	Merge to New Document	Ühenda uude dokumenti
+	Merge to Printer	Ühenda printerisse
+	Mesosphere	Mesosfäär
+	Metres	Meetrid
+	Mexico	Mehhiko
+	Midline Dots	Keskjoone punktid
+	Millimetres	Millimeetrid
+	Milliseconds	Millisekundid
+	Minimize	Minimeeri
+	Minimum	Miinimum
+	Minus Equal	Miinus ja võrdusmärk
+	Minutes	Minutid
+	Mirror indents	Peegelda taanded
+	Mirror margins	Peegelveerised
+	Mirrored	Peegeldatud
+	Missing	Puudu
+	Missing Fonts	Puuduvad fondid
+	Missing fonts	Puuduvad fondid
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Autoriõigus (c) 2026 ArtCrafti meeskond ja WordCrafti kaasautorid.
+	Mixed	Segatud
+	MLA	MLA
+	mm	mm
+	Moderate	Mõõdukas
+	Modify	Muuda
+	Modify Style	Muuda stiili
+	Modify Table Style	Muuda tabelistiili
+	Modify Table Style…	Muuda tabelistiili…
+	Modify…	Muuda…
+	Mon	E
+	Monaco	Monaco
+	Monospace	Püsisamm
+	Montenegro	Montenegro
+	Month	Kuu
+	More	Rohkem
+	More ({row})	Rohkem ({row})
+	More >>	Rohkem >>
+	More actions	Rohkem toiminguid
+	More Colors…	Rohkem värve…
+	More Columns…	Rohkem veerge…
+	More Commands…	Rohkem käske…
+	More Contrast +20%	Rohkem kontrasti +20%
+	More Gradients…	Veel üleminekuid…
+	More options	Rohkem suvandeid
+	More Paper Sizes…	Rohkem paberisuurusi…
+	More Symbols…	Rohkem sümboleid…
+	More tabs	Veel vahekaarte
+	More templates →	Veel malle →
+	More Underlines…	Rohkem allajooni…
+	Morocco	Maroko
+	Mouse wheel scroll speed:	Hiireratta kerimiskiirus:
+	Move bar	Liiguta riba
+	Move in Equation	Liigu võrrandis
+	Move or Resize	Teisalda või muuda suurust
+	Move Pane: {title}	Liiguta paani: {title}
+	Move panel column	Liiguta paaniveergu
+	Move Panel To	Liiguta paan asukohta
+	Move panel window	Liiguta paaniakent
+	Move Paragraph Down	Teisalda lõik alla
+	Move Paragraph Up	Teisalda lõik üles
+	Move Past\nCitation	Liigu viite\njärele
+	Move Past Citation	Liigu viite järele
+	Move Selected Ink	Teisalda valitud tint
+	Move tab group	Liiguta vahekaartide rühma
+	Move Table by Dragging	Tabeli teisaldamine lohistades
+	Move with Text	Liigu tekstiga
+	Moved from	Teisaldatud kohast
+	Moved from:	Teisaldatud kohast:
+	Moved objects snap to the page's edges and centre, the margins and other objects. Hold Alt to move freely.	Teisaldatavad objektid haakuvad lehe servade ja keskkoha, veeriste ja teiste objektide külge. Vabaks teisaldamiseks hoia all Alt-klahvi.
+	Moved to	Teisaldatud kohta
+	Moved to:	Teisaldatud kohta:
+	Moves	Teisaldused
+	Mozambique	Mosambiik
+	Multilevel List	Mitmetasemeline loend
+	Multilevel List Library	Mitmetasemeliste loendite teek
+	Multiple	Mitu
+	Multiple Pages	Mitu lehte
+	Mute agent messages	Vaigista agentide sõnumid
+	Muted 50%	Summutatud 50%
+	My list has	Minu loendil on
+	Name of the file this document is saved as	Faili nimi, millena dokument on salvestatud
+	Narrow	Kitsas
+	Narrow  {size} all	Kitsas  {size} kõigil külgedel
+	Natural Logarithm	Naturaallogaritm
+	Nature	Loodus
+	Navigation Pane	Navigeerimispaan
+	Navigation views	Navigeerimisvaated
+	Negated Relations	Eitatud seosed
+	Netherlands	Holland
+	New\nComment	Uus\nkommentaar
+	New\nWindow	Uus\naken
+	New blank documents are written in this language	Uued tühjad dokumendid kirjutatakse selles keeles
+	New Comment	Uus kommentaar
+	New comments and tracked changes are recorded under this name and these initials.	Uued kommentaarid ja jälitatud muudatused salvestatakse selle nime ja nende initsiaalidega.
+	New Documents Based on This Template	Uued dokumendid, mis põhinevad sellel mallil
+	New documents based on this template	Uued dokumendid, mis põhinevad sellel mallil
+	New documents will use this font.	Uued dokumendid kasutavad seda fonti.
+	New documents will use this page setup.	Uued dokumendid kasutavad seda lehe seadistust.
+	New documents will use this paragraph formatting.	Uued dokumendid kasutavad seda lõiguvormingut.
+	New documents will use this style.	Uued dokumendid kasutavad seda stiili.
+	New documents will use WordCraft's built-in formatting.	Uued dokumendid kasutavad EestiWordi sisseehitatud vormingut.
+	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Uued dokumendid kasutavad EestiWordi sisseehitatud vormingut. Salvestatud vaikesätteid ei saa taastada. Kas lähtestada?
+	New Drawing Canvas	Uus joonistuslõuend
+	New Entry	Uus kirje
+	New Label	Uus silt
+	New Label…	Uus silt…
+	New Paragraph	Uus lõik
+	New shortcut:	Uus kiirklahv:
+	New Tab	Uus vahekaart
+	New Table Style	Uus tabelistiil
+	New Table Style…	Uus tabelistiil…
+	New word	Uus sõna
+	New Zealand	Uus-Meremaa
+	Next Comment	Järgmine kommentaar
+	Next Field	Järgmine väli
+	Next Footnote	Järgmine allmärkus
+	Next Record	Järgmine kirje
+	Next row	Järgmine rida
+	Next Screen	Järgmine kuva
+	Next Section	Järgmine jaotis
+	Next Sentence	Järgmine lause
+	Next sentence	Järgmine lause
+	Next sheet	Järgmine leht
+	Nib floats over the window with tips and the occasional remark.	Nib hõljub akna kohal nõuannete ja aeg-ajalt mõne märkusega.
+	Nib, your assistant. Drag to move; right-click for options.	Nib, sinu assistent. Lohista liigutamiseks; paremklõps valikute jaoks.
+	Nicaragua	Nicaragua
+	No accessibility issues found.	Ligipääsetavuse probleeme ei leitud.
+	No Border	Ääriseta
+	No changes (read only)	Muudatusi pole (kirjutuskaitstud)
+	No color	Värvita
+	No comments match.	Ükski kommentaar ei vasta.
+	No comments yet.	Kommentaare veel pole.
+	No contributor data was built into this copy.	Selles versioonis pole kaasautorite andmeid.
+	No document is open. Create a document or open one first.	Ükski dokument pole avatud. Looge või avage kõigepealt dokument.
+	no equation at the caret	kursori juures pole võrrandit
+	No errors	Tõrkeid pole
+	No errors found: every merge field is in the recipient list.	Vigu ei leitud: kõik ühendamisväljad on adressaatide loendis.
+	No favorite fonts yet: click the star beside a font to add it.	Lemmikfonte veel pole: fondi lisamiseks klõpsa selle kõrval olevat tähte.
+	No file picker is available here.	Failivalijat pole siin saadaval.
+	No files	Faile pole
+	No Fill	Täiteta
+	No fill	Täiteta
+	No findings	Leide pole
+	No Glow	Kumata
+	No Gradient	Üleminekuta
+	No grid	Ruudustikuta
+	No header row	Päiserida puudub
+	No history	Ajalugu pole
+	No icons match your search.	Otsingule vastavaid ikoone pole.
+	No Indic preset	India kirja eelseadistust pole
+	No items to show.	Kuvatavaid üksusi pole.
+	No language matches your search.	Ükski keel ei vasta teie otsingule.
+	No languages to show yet.	Kuvatavaid keeli veel pole.
+	No line	Joont pole
+	No Markup	Märgistuseta
+	No matches	Vasteid pole
+	No matches found.	Vasteid ei leitud.
+	No matching commands	Sobivaid käske pole
+	No matching settings	Sobivaid sätteid pole
+	No model credits were built into this copy.	Selles versioonis pole mudelite autoriteavet.
+	no name on the session bus	seansisiinil puudub nimi
+	No new sources in that file	Selles failis pole uusi allikaid
+	no other WordCraft window is open	ühtegi teist EestiWordi akent pole avatud
+	No other WordCraft windows are open.	Muid EestiWordi aknaid pole avatud.
+	No Outline	Kontuurita
+	No Paragraph Space	Lõiguvaheta
+	No printers found. Configure a system printer or export a PDF.	Printereid ei leitud. Seadista süsteemis printer või ekspordi PDF.
+	No properties	Atribuute pole
+	No recovery copies.	Taastekoopiad puuduvad.
+	No Reflection	Peegelduseta
+	No Scaling	Skaleerimiseta
+	No Shadow	Varjuta
+	No similar fonts: the current font doesn't say what it looks like.	Sarnaseid fonte pole: praegune font ei kirjelda oma välimust.
+	No Soft Edges	Pehmete servadeta
+	No sources yet.	Allikaid veel pole.
+	No Spacing	Vahedeta
+	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Keele {language} õigekirjasõnastikku pole paigaldatud, seega seda ei kontrollita. EestiWord otsib Hunspelli sõnastikku {name} kaustast WORDCRAFT_DICTIONARIES ja tavalistest süsteemikohtadest.
+	No templates match your search.	Otsingule vastavaid malle pole.
+	No Transform	Teisenduseta
+	No watermark	Vesimärk puudub
+	No words yet. Add to Dictionary on a misspelled word puts it here.	Sõnu veel pole. Valik „Lisa sõnastikku“ valesti kirjutatud sõnal lisab selle siia.
+	No-Width Non Break	Nullaiusega mittemurduv
+	No-Width Optional Break	Nullaiusega valikuline murdekoht
+	Nonbreaking Hyphen	Poolitamatu sidekriips
+	None of the fonts this document is missing can be downloaded free of charge from their publisher.	Ühtegi selle dokumendi puuduvat fonti ei saa kirjastajalt tasuta alla laadida.
+	Normal	Tavaline
+	Normal  {size} all	Tavaline  {size} kõigil külgedel
+	Normal Indent	Tavaline taane
+	Normal probability density	Normaaljaotuse tihedus
+	Normal speed	Tavaline kiirus
+	Normal Style	Tavaline stiil
+	Normal Table	Tavaline tabel
+	Normal Text	Tavaline tekst
+	Normal Word Document	Tavaline Wordi dokument
+	North	Põhi
+	Norwegian (Bokmål)	Norra (bokmål)
+	Norwegian (Nynorsk)	norra (uusnorra)
+	Not	Mitte
+	Not available right now	Praegu pole saadaval
+	Not available yet	Pole veel saadaval
+	not editing an equation	võrrandit ei redigeerita
+	Not equal to	Ei võrdu
+	not in a protected document	kaitstud dokumendis pole see saadaval
+	Not in Dictionary	Pole sõnastikus
+	not in Read Mode	lugemisrežiimis pole see saadaval
+	Not installed	Pole paigaldatud
+	Not installed — shown as	Pole paigaldatud — kuvatakse kui
+	Not linked: click a text box	Linkimata: klõpsa tekstiväljal
+	Not now	Mitte praegu
+	Not saved	Salvestamata
+	Not saved yet	Veel salvestamata
+	Not set	Määramata
+	Not set: the system's choice	Määramata: süsteemi valik
+	Not set: the system's usual places	Määramata: süsteemi tavapärased asukohad
+	Not used by any command	Ükski käsk ei kasuta seda
+	not with tracked changes	jälitatud muudatustega pole see saadaval
+	Not {name}	Pole {name}
+	Note	Märkus
+	Nothing	Mitte midagi
+	Nothing before the repeat (*, +, ? or a count)	Korduse (*, +, ? või arvu) ees pole midagi
+	Nothing collected yet. Items you copy or cut appear here.	Siin pole veel midagi. Kopeeritud või lõigatud üksused ilmuvad siia.
+	nothing is selected	midagi pole valitud
+	Nothing of this type in the document.	Seda tüüpi sisu dokumendis pole.
+	Noto Sans - Devanagari	Noto Sans – devanaagari
+	Noto Sans - Gujarati	Noto Sans – gudžarati
+	Noto Sans - South Indian	Noto Sans – Lõuna-India
+	Noto Serif - Devanagari	Noto Serif – devanaagari
+	Noto Serif - Gujarati	Noto Serif – gudžarati
+	Noto Serif - South Indian	Noto Serif – Lõuna-India
+	Now used by {command}	Praegu kasutab: {command}
+	Nudge	Nihuta
+	Num Occurrences	Korduste arv
+	Number alignment:	Numbri joondus:
+	Number format	Numbri vorming
+	Number of columns	Veergude arv
+	Number of columns:	Veergude arv:
+	Number of Pages	Lehekülgede arv
+	Number of rows	Ridade arv
+	Number of rows:	Ridade arv:
+	Number of the page the field sits on	Välja lehekülje number
+	Number of the section the field sits in	Välja jaotise number
+	Number only, without the label's words	Ainult number, ilma sildi sõnadeta
+	Number style for this level:	Selle taseme numbristiil:
+	Number the equation; the number sits at the right margin (or type # then the number)	Nummerda võrrand; number asub paremal veerisel (või tipi # ja seejärel number)
+	Numbering	Nummerdus
+	Numbering:	Nummerdus:
+	Numbering…	Nummerdamine…
+	Numerals	Numbrid
+	Numerals:	Numbrid:
+	n×n Identity Matrix	n×n ühikmaatriks
+	n×n Matrix	n×n maatriks
+	Object frame	Objekti raam
+	Odd Banded Columns	Paaritud vahelduvad veerud
+	Odd Banded Rows	Paaritud vahelduvad read
+	Odd Page	Paaritu leht
+	Odia	Oria
+	Off: turn on AI agents in ArtCraft Launcher › Settings › AI agents.	Väljas: lülita tehisintellekti agendid sisse sätetes.
+	Office	Kontor
+	Office 2003 Default	Office 2003 vaikevalik
+	Offline	Võrguühenduseta
+	Offset (pt):	Nihe (pt):
+	Offset: Bottom	Nihe: alla
+	Offset: Bottom Left	Nihe: alla vasakule
+	Offset: Bottom Right	Nihe: alla paremale
+	Offset: Center	Nihe: keskele
+	Offset: Left	Nihe: vasakule
+	Offset: Right	Nihe: paremale
+	Offset: Top	Nihe: üles
+	Offset: Top Left	Nihe: üles vasakule
+	Offset: Top Right	Nihe: üles paremale
+	Old menu keys	Vanad menüüklahvid
+	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Vanad menüüklahvid: Alt, {keys}. Jätkake tippimist või tühistage Esc-klahviga.
+	Oldstyle	Vanastiilis numbrid
+	On X11, the touchpad follows the mouse wheel speed.	X11 korral järgib puuteplaat hiireratta kiirust.
+	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Sees: tekstikursor libiseb tippimisel või nooleklahvide kasutamisel uude kohta ja selle vilkumine hajub sujuvalt. Väljas: kursor hüppab ja vilgub järsult.
+	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Sees: EestiWord avaneb vaates Fail › Avaleht, kus on tühi dokument, mallid ja hiljutised dokumendid. Väljas: avaneb tühi dokument.
+	On: words pasted right after . ! or ? get the missing space in front of them. Turn it off to paste code, addresses or data exactly as copied.	Sees: sõnadele, mis kleebitakse kohe pärast märke . ! või ?, lisatakse puuduv tühik. Lülita see välja, et kood, aadressid või andmed kleepuksid täpselt nii, nagu need kopeeriti.
+	One	Üks
+	One half	Üks kahendik
+	One label per recipient	Üks silt saaja kohta
+	One line per item. Enter adds an item.	Üks rida üksuse kohta. Sisestusklahv lisab üksuse.
+	One Page	Üks leht
+	One-sided	Ühepoolne
+	Online Pictures	Veebipildid
+	Online Video	Veebivideo
+	Only allow this kind of editing:	Luba ainult seda tüüpi muutmist:
+	only comments are allowed in this document	selles dokumendis on lubatud ainult kommentaarid
+	Only comments can be added, except in regions marked editable.	Lisada saab ainult kommentaare, välja arvatud muudetavaks märgitud piirkondades.
+	only floating connectors in the body text can be glued	liimida saab ainult põhiteksti ujuvaid ühendajaid
+	only for Markdown (.md) files	ainult Markdowni (.md) failide jaoks
+	Only for the selected text	Ainult valitud teksti jaoks
+	Only form fields can be filled in.	Täita saab ainult vormivälju.
+	only in Markdown Source	ainult Markdowni lähtekoodis
+	only in Outline view	ainult liigendusvaates
+	Only in this document	Ainult selles dokumendis
+	Only label and number	Ainult silt ja number
+	Only text properties can be changed.	Muuta saab ainult teksti atribuute.
+	Only the allowed styles can be applied.	Rakendada saab ainult lubatud laade.
+	only the desktop app has several windows	mitu akent on ainult töölauarakendusel
+	Only web (http, https) and email (mailto) links can be followed	Avada saab ainult veebi- (http, https) ja e-posti (mailto) linke
+	Only you can change these settings: a click or key an automation client sends doesn't count.	Neid sätteid saad muuta ainult sina: automaatikakliendi saadetud klõps või klahv ei loe.
+	Only you can turn on downloading: click the button yourself. Agents can install once it is on.	Allalaadimise saad sisse lülitada ainult sina: klõpsa nuppu ise. Agendid saavad paigaldada, kui see on sees.
+	opacity, transparency	läbipaistmatus, läbipaistvus
+	Opacity:	Läbipaistmatus:
+	Open a document first	Avage kõigepealt dokument
+	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Ava fail EestiWordi enda failisirvijaga, kui süsteemi failidialoog ei ilmu.
+	Open Behind	Ava tagaplaanil
+	Open path	Ava tee
+	Open With shows your system's list of apps to choose from. Save As saves a copy.	Käsk Ava rakendusega näitab süsteemi rakenduste loendit. Salvesta nimega salvestab koopia.
+	Open With…	Ava rakendusega…
+	Open {app}	Ava {app}
+	Open, and Save As for a document you have not saved yet, start in this folder.	Ava ning veel salvestamata dokumendi käsk Salvesta nimega algavad sellest kaustast.
+	OpenDocument Text (*.odt)	OpenDocumenti tekst (*.odt)
+	OpenDocument Text Template (*.ott)	OpenDocumenti tekstimall (*.ott)
+	Opening embedded files isn't available on this system yet. Save a copy instead.	Manustatud failide avamine pole selles süsteemis veel saadaval. Salvesta selle asemel koopia.
+	Opening embedded files isn't available on this system yet. You can save a copy.	Manustatud failide avamine pole selles süsteemis veel saadaval. Saad salvestada koopia.
+	Opening print dialog…	Prindidialoogi avamine…
+	Opening {name}…	Avan: {name}…
+	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Edaspidi avatakse .docx-, .doc-, .rtf- ja .odt-failid ning Wordi mallid EestiWordiga.
+	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Avab Sätted › Vaikerakendused, kus saad valida EestiWordi .docx-i ja teiste dokumenditüüpide jaoks.
+	OpenType	OpenType
+	Open…	Ava…
+	Operator	Operaator
+	Operator Structures	Tehtemärgi struktuurid
+	Operators	Tehtemärgid
+	Optional Hyphen	Valikuline poolitusmärk
+	Or	Või
+	Or install it for every app: copy the font files to the .local/share/fonts folder in your home folder, then restart WordCraft.	Või paigalda see kõigile rakendustele: kopeeri fondifailid kodukausta kausta .local/share/fonts ja taaskäivita EestiWord.
+	Or install it for every app: double-click each font file and choose Install in Font Book, then restart WordCraft.	Või paigalda see kõigile rakendustele: topeltklõpsa iga fondifaili, vali Fondiraamatus Paigalda ja taaskäivita EestiWord.
+	Or install it for every app: select the font files, right-click and choose Install, then restart WordCraft.	Või paigalda see kõigile rakendustele: vali fondifailid, paremklõpsa, vali Paigalda ja taaskäivita EestiWord.
+	Or save a copy in another format:	Või salvesta koopia teises vormingus:
+	Orange	Oranž
+	Order	Järjekord
+	Ordinals (1st) as superscript	Järgarvud (1st) ülaindeksina
+	Organizer	Korraldaja
+	Organizer…	Korraldaja…
+	Original document	Algdokument
+	Original size	Algne suurus
+	Other Large Operators	Muud suured tehtemärgid
+	Other styles and their TOC level:	Muud laadid ja nende sisukorratase:
+	Other:	Muu:
+	Otherwise insert:	Muidu lisa:
+	Outer	Välimine
+	Outline edges	Äärejooned
+	Outline Level	Liigendustase
+	Outline level	Liigendustase
+	Outline levels	Liigendustasemed
+	Outline State	Liigenduse olek
+	Outline Tools	Liigendustööriistad
+	Outlining	Liigendamine
+	Outside	Väljas
+	Outside border	Väliääris
+	Outside Borders	Välisäärised
+	Outside:	Välimine:
+	Outward Brackets	Väljapoole suunatud sulud
+	Overbar	Ülakriips
+	Overbars and Underbars	Üla- ja alakriipsud
+	Overbrace	Ülalook
+	Override zoom saved in documents	Tühista dokumentidesse salvestatud suum
+	Overtype	Ülekirjutus
+	Overtype (typing replaces the characters after the caret)	Ülekirjutus (kirjutatu asendab kursori järel olevad märgid)
+	Own name and code	Oma nimi ja kood
+	Page\nBorders	Lehe\näärised
+	Page\nColor	Lehe\nvärv
+	Page\nNumber	Lehekülje-\nnumber
+	Page Background	Lehe taust
+	Page Border	Lehe ääris
+	Page Borders	Lehe äärised
+	Page Break	Lehepiir
+	Page Break Before	Lehepiir enne
+	Page break before	Lehepiir enne
+	Page Breaks	Lehepiirid
+	Page Color	Lehe värv
+	Page color	Lehe värv
+	Page display	Lehe kuvamine
+	Page Down	Lehe võrra alla
+	Page image (*.png)	Lehe pilt (*.png)
+	Page Movement	Lehtede liikumine
+	Page Number	Leheküljenumber
+	Page number	Leheküljenumber
+	Page Number Format	Leheküljenumbri vorming
+	Page number style	Leheküljenumbri laad
+	Page numbering	Lehekülgede nummerdamine
+	Page numbers at the right margin	Leheküljenumbrid paremas servas
+	Page on which a bookmarked passage falls	Lehekülg, kus järjehoidjaga lõik asub
+	Page Setup	Lehe seadistus
+	Page text	Lehe tekst
+	Page title	Lehe pealkiri
+	Page Up	Lehe võrra üles
+	Page Width	Lehe laius
+	Page width	Lehe laius
+	Page X of Y	Leht X / Y
+	Page {label}	Leht {label}
+	Page {page}	Leht {page}
+	Page {page} of {count}	Leht {page} / {count}
+	PAGE · NUMPAGES · DATE \\@ "MMMM d, yyyy" · AUTHOR · TITLE · SEQ Figure	PAGE · NUMPAGES · DATE \\@ "MMMM d, yyyy" · AUTHOR · TITLE · SEQ Figure
+	Pages in the range	Vahemiku lehed
+	Pages like 1-3, 5	Leheküljed, nt 1-3, 5
+	Pages of bookmark:	Järjehoidja leheküljed:
+	Pages per sheet	Lehti lehe kohta
+	Panama	Panama
+	Pane Options	Paani suvandid
+	Pane options	Paani suvandid
+	Panel Menu	Paani menüü
+	Panels	Paanid
+	Paper size	Paberi suurus
+	Paper size:	Paberi suurus:
+	Paragraph\nTools	Lõigu\ntööriistad
+	Paragraph Character	Lõigu sümbol
+	Paragraph Details	Lõigu üksikasjad
+	Paragraph Down	Lõigu võrra alla
+	Paragraph language: {language}	Lõigu keel: {language}
+	Paragraph Mark	Lõigumärk
+	Paragraph marks	Lõigumärgid
+	Paragraph Settings	Lõigu sätted
+	Paragraph Spacing	Lõiguvahe
+	Paragraph style	Lõigustiil
+	Paragraph Tools	Lõigu tööriistad
+	Paragraph Up	Lõigu võrra üles
+	Paragraphs	Lõigud
+	Paragraph…	Lõik…
+	Paraguay	Paraguay
+	Parentheses	Ümarsulud
+	Parentheses with Separator	Ümarsulud eraldajaga
+	Part of	Osa millestki
+	Partial Differential	Osatuletis
+	Password:	Parool:
+	Paste (⌘V)	Kleebi (⌘V)
+	Paste All	Kleebi kõik
+	Paste as Nested Table	Kleebi pesastatud tabelina
+	Paste as:	Kleebi kujul:
+	Paste Clipboard Item	Kleebi lõikelaua üksus
+	Paste Formatting	Kleebi vormindus
+	Paste function:	Kleebi funktsioon:
+	Paste Special…	Erikleepimine…
+	Paste: Keep Text Only	Kleebi: säilita ainult tekst
+	Paste: Merge Formatting	Kleebi: ühenda vormindus
+	Pasteboard	Kleepimislaud
+	Pastes the clipboard's picture.	Kleebib lõikelaual oleva pildi.
+	Path	Rada
+	Paused	Peatatud
+	PDF	PDF
+	PDF document (*.pdf)	PDF-dokument (*.pdf)
+	Pens	Pliiatsid
+	People	Inimesed
+	Per Inch	Tolli kohta
+	Percent	Protsent
+	Periodical	Perioodika
+	Persian	pärsia
+	Personal	Isiklik
+	Personal Templates	Isiklikud mallid
+	Personal templates	Isiklikud mallid
+	Personalize	Isikupärastamine
+	Peru	Peruu
+	Philippines	Filipiinid
+	Phonetic Guide	Foneetiline juhend
+	pi	pi
+	Pi Over 2	Pii jagatud 2-ga
+	Pick a custom group (New Group makes one)	Vali kohandatud rühm (nupp Uus rühm loob selle)
+	Pick a date	Vali kuupäev
+	Pick a field from the list	Vali loendist väli
+	Pick a template on the desktop app	Vali mall töölauarakenduses
+	Pick an annotation tool, or type above.	Vali märkuste tööriist või tipi ülal.
+	Pick by	Vali mille järgi
+	Pick the font files:	Vali fondifailid:
+	picked	valitud
+	Picked objects	Valitud objektid
+	Picture	Pilt
+	Picture Border	Pildi ääris
+	Picture border	Pildi ääris
+	Picture Content Control	Pildi sisujuhtelement
+	Picture Format	Pildi vorming
+	Picture right-click menu	Pildi paremklõpsumenüü
+	Picture source	Pildi allikas
+	Picture Styles	Pildistiilid
+	Picture transparency	Pildi läbipaistvus
+	Picture watermark	Pildist vesimärk
+	Pictures	Pildid
+	Pie	Sektor
+	Pin bar position	Kinnita riba asukoht
+	Pin Folder…	Kinnita kaust…
+	Pin the folders you open often.	Kinnita kaustad, mida sa sageli avad.
+	Pinned folder	Kinnitatud kaust
+	Pinned Folders	Kinnitatud kaustad
+	Pixels	Pikslid
+	Pixels/Centimetre	Pikslit sentimeetris
+	Pixels/Inch	Pikslit tollis
+	Place in This Document	Koht selles dokumendis
+	Placeholder text	Kohatäite tekst
+	Plain Table 1	Lihtne tabel 1
+	Plain text (*.txt)	Lihttekst (*.txt)
+	Plain Text Content Control	Lihtteksti sisujuhtelement
+	Play/Pause	Esita/peata
+	Plus Equal	Pluss ja võrdusmärk
+	Points and above	punkti ja rohkem
+	Polish	Poola
+	Polygon	Hulknurk
+	Portugal	Portugal
+	Portuguese (Brazil)	Portugali (Brasiilia)
+	Portuguese (Portugal)	Portugali (Portugal)
+	Possible spelling mistake	Võimalik õigekirjaviga
+	Post	Postita
+	Postal Code	Sihtnumber
+	Power series of (1+x)ⁿ	Avaldise (1+x)ⁿ astmerida
+	Preferences	Eelistused
+	Preferences can't be saved	Eelistusi ei saa salvestada
+	Preferences saved	Eelistused salvestati
+	Preferences were reset; the unreadable file was kept as {path}.	Eelistused lähtestati; loetamatu fail säilitati asukohas {path}.
+	Preferences won't be saved: {reason}	Eelistusi ei salvestata: {reason}
+	preferences, settings, prefs	eelistused, sätted
+	Preferred width	Eelistatud laius
+	Preferred width:	Eelistatud laius:
+	Preserve formatting during updates	Säilita värskendamisel vorming
+	Preset	Eelseadistus
+	Preset gradients	Valmisüleminekud
+	Press a key combination	Vajuta klahvikombinatsiooni
+	Prev	Eelm
+	Preview\nResults	Tulemuste\neelvaade
+	Preview failed	Eelvaade nurjus
+	Preview Results	Tulemuste eelvaade
+	Previous 1 or More	Eelmine 1 või rohkem korda
+	Previous Comment	Eelmine kommentaar
+	Previous Field	Eelmine väli
+	Previous Record	Eelmine kirje
+	Previous row	Eelmine rida
+	Previous Screen	Eelmine kuva
+	Previous Section	Eelmine jaotis
+	Previous Sentence	Eelmine lause
+	Previous sentence	Eelmine lause
+	Previous sheet	Eelmine leht
+	Print\nLayout	Prindi-\npaigutus
+	Print Documents	Prindi dokumendid
+	Print Documents…	Prindi dokumendid…
+	Print failed: the printing worker stopped.	Printimine nurjus: printimisprotsess peatus.
+	Print failed: {error}	Printimine ebaõnnestus: {error}
+	Print job submitted.	Prinditöö saadetud.
+	Print job submitted: spooled {count} sheet(s)	Printimistöö saadetud: prindijärjekorda lisati lehti: {count}
+	Print job submitted: {receipt}	Prinditöö saadetud: {receipt}
+	Print Layout	Prindipaigutus
+	Print Markup	Prindi märgistus
+	Print settings	Printimisseaded
+	Print the page color	Prindi lehe värv
+	Print to PDF	Prindi PDF-i
+	Printer default	Printeri vaikesäte
+	Printer discovery failed.	Printerite otsimine nurjus.
+	Printer Properties…	Printeri atribuudid…
+	Printing cancelled. Nothing was sent to the printer.	Printimine tühistati. Printerisse ei saadetud midagi.
+	Privacy for this document	Selle dokumendi privaatsus
+	Privacy Options	Privaatsussuvandid
+	Privacy Settings	Praegused privaatsussätted
+	Process	Protsess
+	Product	Korrutis
+	Product of A	A korrutis
+	Product with Limits	Korrutis rajadega
+	Product with Lower Limit	Korrutis alumise rajaga
+	Product with Subscript-Superscript Limits	Korrutis ala- ja ülaindeksi rajadega
+	Products and Coproducts	Korrutised ja kaaskorrutised
+	Professional	Professionaalne
+	Promote	Tõsta taset
+	Promote to Heading 1	Tõsta pealkirjaks 1
+	Proofing	Keelekontroll
+	Proofing Issues	Keelekontrolli probleemid
+	Proofing language	Keelekontrolli keel
+	Proofing Tools	Õigekeelsusvahendid
+	Proofing tools	Õigekeelsusvahendid
+	Property names are 1–{max} characters.	Atribuudi nimed on 1–{max} märki.
+	Property values are at most {max} bytes.	Atribuudi väärtused on kuni {max} baiti.
+	Protect Document	Kaitse dokumenti
+	Provider	Teenusepakkuja
+	pt	pt
+	Publisher	Kirjastus
+	Puerto Rico	Puerto Rico
+	Put the caret in a content control first.	Pange kursor esmalt sisujuhtelementi.
+	Put the caret in a table first.	Aseta kursor esmalt tabelisse.
+	Put the default commands back on the Quick Access Toolbar?	Kas panna vaikekäsud kiirpääsuribale tagasi?
+	Qatar	Katar
+	Quadratic Root	Ruutvõrrandi lahend
+	Quick Access Toolbar	Kiirpääsuriba
+	Quick Parts	Kiirplokid
+	Quick Tables	Kiirtabelid
+	Quit EestiWord	Välju EestiWordist
+	Quote	Tsitaat
+	Radial	Radiaalne
+	Radical	Juur
+	Radical with Degree	Juur astmega
+	Radicals	Juured
+	Radio choice	Raadionupu valik
+	Radio choices will become locked labels in the Word copy.	Raadionuppude valikud muutuvad Wordi koopias lukustatud siltideks.
+	Raised/lowered	Tõstetud/langetatud
+	Random	Juhuslik
+	Rating of {name}	Hinnang: {name}
+	Read\nAloud	Loe\nette
+	Read\nMode	Lugemis-\nrežiim
+	Read Aloud	Loe ette
+	Read Aloud Status	Ettelugemise olek
+	Read Mode	Lugemisrežiim
+	Reading	Lugemine
+	Reading Column Width	Lugemisveeru laius
+	Reading Highlight	Otsingutulemuste esiletõst
+	Reading Line Spacing	Lugemise reavahe
+	Reading Mode	Lugemisrežiim
+	Reading Page Color	Lugemislehe värv
+	Reading Speed	Lugemiskiirus
+	Reading Text Size	Lugemisteksti suurus
+	Reads the clipboard's rich text and keeps its formatting.	Loeb lõikelaualt vormindatud teksti ja säilitab vorminduse.
+	Reads the clipboard's web content and keeps its formatting.	Loeb lõikelaualt veebisisu ja säilitab vorminduse.
+	Recent documents to show:	Kuvatavad hiljutised dokumendid:
+	Recent file	Hiljutine fail
+	Recently Used Fonts	Viimati kasutatud fondid
+	Recently used symbols:	Hiljuti kasutatud sümbolid:
+	Recipient List	Adressaatide loend
+	Recipient lists	Adressaatide loendid
+	Recipients	Adressaadid
+	Recipients: {count}	Adressaate: {count}
+	Reclaim	Vabasta
+	Reclaim temporary save backups	Vabasta ajutised salvestuskoopiad
+	Reclaim temporary save backups?	Kas vabastada ajutised salvestuskoopiad?
+	Recolor a one-color picture, such as an icon	Muuda ühevärvilise pildi, näiteks ikooni, värvi
+	Recolor Selected Ink	Muuda valitud tindi värvi
+	Record	Salvesta makro
+	Record Macro	Salvesta makro
+	Recording	Salvestan
+	Records	Kirjed
+	Record…	Salvesta makro…
+	Recover documents	Taasta dokumendid
+	Recover Unsaved Documents	Taasta salvestamata dokumendid
+	Recovery copy	Taastekoopia
+	Recovery is disabled while this document has a password.	Taastamine on välja lülitatud, kuni sellel dokumendil on parool.
+	Rectangular	Ristkülikukujuline
+	Red	Punane
+	Red:	Punane:
+	Reduce Hanging Indent	Vähenda eenduvat taanet
+	Reference type:	Viite tüüp:
+	References	Viited
+	reflect, flip	peegelda, pööra ümber
+	Reflection	Peegeldus
+	Refresh printers	Värskenda printereid
+	Refreshes generated caption lists for Figures, Tables, and Equations, plus the Bibliography, Index, and Table of Authorities. Heading-based Tables of Contents are updated separately.	Värskendab jooniste, tabelite ja võrrandite loodud pealdiseloendeid ning allikaloendit, registrit ja õigusallikate tabelit. Pealkirjapõhiseid sisukordi uuendatakse eraldi.
+	Region:	Piirkond:
+	Registered	Registreeritud
+	Registered Sign	Registreeritud kaubamärgi märk
+	Regular	Tavaline
+	Regular expressions	Regulaaravaldised
+	Reject	Lükka tagasi
+	Reject All Changes	Lükka kõik muudatused tagasi
+	Reject All Changes and Stop Tracking	Lükka kõik muudatused tagasi ja lõpeta jälitamine
+	Reject and Move to Next	Lükka tagasi ja liigu järgmisele
+	Reject Change	Lükka muudatus tagasi
+	Rejected	Tagasi lükatud
+	rejected	tagasi lükatud
+	Relationship	Seos
+	Relative to original picture size	Pildi algsuuruse suhtes
+	Release Notes	Väljalaskemärkmed
+	Remove Added Font	Eemalda lisatud font
+	Remove checkmark	Eemalda märge
+	Remove condition	Eemalda tingimus
+	Remove Content Control	Eemalda sisujuhtelement
+	Remove every custom shortcut and restore the built-in keys?	Kas eemaldada kõik kohandatud kiirklahvid ja taastada sisseehitatud klahvid?
+	Remove every custom tab and group and show all tabs again?	Kas eemaldada kõik kohandatud vahekaardid ja rühmad ning kuvada uuesti kõik vahekaardid?
+	Remove Extra Spaces	Eemalda liigsed tühikud
+	Remove Extra Spaces in the Whole Document	Eemalda liigsed tühikud kogu dokumendis
+	Remove field	Eemalda väli
+	Remove Footer	Eemalda jalus
+	Remove from Quick Access Toolbar	Eemalda kiirpääsuribalt
+	Remove gradient stop	Eemalda ülemineku punkt
+	Remove Header	Eemalda päis
+	Remove Hyperlink	Eemalda hüperlink
+	Remove Language Pack	Eemalda keelepakett
+	Remove Leading Spaces	Eemalda algustühikud
+	Remove Leading Spaces in the Whole Document	Eemalda algustühikud kogu dokumendis
+	Remove Line Breaks	Eemalda reavahetused
+	Remove Link	Eemalda link
+	Remove my name from comments, changes and file properties when saving	Eemalda salvestamisel minu nimi kommentaaridest, muudatustest ja faili atribuutidest
+	Remove Password	Eemalda parool
+	Remove Pen	Eemalda pliiats
+	Remove recipient	Eemalda adressaat
+	Remove row	Eemalda rida
+	Remove series	Eemalda sari
+	Remove Space After Paragraph	Eemalda lõigu järel olev vahe
+	Remove Table of Contents	Eemalda sisukord
+	Remove the control once edited	Eemalda juhtelement pärast redigeerimist
+	Remove the space before the punctuation	Eemalda tühik kirjavahemärgi eest
+	Remove Watermark	Eemalda vesimärk
+	Remove {name} from Recent	Eemalda {name} hiljutiste hulgast
+	remove, delete, erase, clear	eemalda, kustuta, tühjenda
+	Removed {count} documents from the recent list	Hiljutiste loendist eemaldati {count} dokumenti
+	Removed {name} from the recent list	{name} eemaldati hiljutiste loendist
+	Rename Document	Nimeta dokument ümber
+	Rendering…	Renderdan…
+	Reopen	Ava uuesti
+	Reopen this comment to recover its draft.	Mustandi taastamiseks ava see kommentaar uuesti.
+	Repeat as header row on each page	Korda päisereana igal lehel
+	Repeat Header Rows	Korda päiseridu
+	Repeated word	Korduv sõna
+	Repeating Section Content Control	Korduva jaotise sisujuhtelement
+	Replace & Find	Asenda ja otsi
+	Replace All	Asenda kõik
+	Replace as you type	Asenda tippimise ajal
+	Replace Document Text	Asenda dokumendi tekst
+	Replace Fonts	Asenda fondid
+	Replace text as you type	Asenda tekst tippimise ajal
+	Replace With	Asenda millega
+	Replace with:	Asendav tekst:
+	Replace…	Asenda…
+	Replay	Esita uuesti
+	Research	Uurimine
+	Researcher	Uurija
+	Researcher needs an online service; WordCraft keeps your documents offline.	Uurija vajab võrguteenust; EestiWord hoiab teie dokumendid võrguühenduseta.
+	Reset\nGraphic	Lähtesta\ngraafika
+	Reset All…	Lähtesta kõik…
+	Reset bar position	Lähtesta riba asukoht
+	Reset Character Formatting	Lähtesta märgivorming
+	Reset Crop	Lähtesta kärpimine
+	Reset Default Formatting	Lähtesta vaikevorming
+	Reset Graphic	Lähtesta graafika
+	Reset Interface Size	Lähtesta liidese suurus
+	Reset Paragraph Formatting	Lähtesta lõiguvorming
+	Reset Picture	Lähtesta pilt
+	Reset Section	Lähtesta jaotis
+	Reset tips	Lähtesta nõuanded
+	Reset to default	Lähtesta vaikeväärtusele
+	Reset to default: {value}	Lähtesta vaikeväärtusele: {value}
+	Reset to Normal	Lähtesta tavaliseks
+	Resize Pane	Muuda paani suurust
+	Resize panel window	Muuda paaniakna suurust
+	Resize panels	Muuda paanide suurust
+	Resize Table by Dragging	Tabeli suuruse muutmine lohistades
+	Resolve	Lahenda
+	Resolved	Lahendatud
+	Restart at 1	Alusta numbrist 1
+	Restart Each Page	Alusta igal lehel uuesti
+	Restart Each Section	Alusta igas jaotises uuesti
+	Restart list after:	Alusta loendit uuesti pärast:
+	Restart to Update	Taaskäivita uuendamiseks
+	Restore	Taasta
+	Restore Frame	Taasta raam
+	Restore opens an unsaved copy. Your original file stays unchanged.	Taastamine avab salvestamata koopia. Algne fail jääb muutmata.
+	Restrict\nEditing	Piira\nmuutmist
+	Restrict Editing	Piira muutmist
+	Results	Tulemused
+	Return address labels	Saatja aadressi sildid
+	Return address:	Saatja aadress:
+	Reviewing	Läbivaatus
+	Reviewing Pane	Läbivaatuspaan
+	Reviewing — edits become suggestions	Läbivaatus — muudatused muutuvad soovitusteks
+	Revised document	Muudetud dokument
+	Rewind	Keri algusesse
+	Rewinding. Tell me when to stop.	Kerin tagasi. Ütle, millal peatuda.
+	Ribbon	Lint
+	Ribbon and Quick Access Toolbar:	Lint ja kiirpääsuriba:
+	Ribbon menu	Lindi menüü
+	Ribbon tabs	Lindi vahekaardid
+	Rich Text Content Control	Vormindatud teksti sisujuhtelement
+	Rich Text Format (*.rtf)	Vormindatud tekst (*.rtf)
+	Rich Text Format (RTF)	Vormindatud tekst (RTF)
+	Right (vertical)	Paremal (vertikaalne)
+	Right Arrow with Text Above	Nool paremale tekstiga ülal
+	Right Arrow with Text Below	Nool paremale tekstiga all
+	Right Border	Parem ääris
+	Right border	Parem ääris
+	Right Bracket Twice	Parem nurksulg kaks korda
+	Right indent	Parem taane
+	Right indent (characters)	Parem taane (märki)
+	Right Margin	Parem veeris
+	Right Only	Ainult paremal
+	Right-to-left	Paremalt vasakule
+	Right-to-Left Section	Paremalt vasakule jaotis
+	Right-to-Left Table	Paremalt vasakule tabel
+	Right-to-left text	Paremalt vasakule tekst
+	Right-to-Left Text Direction	Teksti suund paremalt vasakule
+	Rightwards Arrow Above	Paremnool ülal
+	Rightwards Harpoon Above	Paremharpuun ülal
+	Romanian	Rumeenia
+	Roots of ax²+bx+c	Ruutvõrrandi ax²+bx+c lahendid
+	Rotate all text 270°	Pööra kogu teksti 270°
+	Rotate all text 90°	Pööra kogu teksti 90°
+	Rotate Left 90°	Pööra vasakule 90°
+	Rotate Right 90°	Pööra paremale 90°
+	Rotate with shape	Pööra koos kujundiga
+	rotate, turn, spin	pööra, keera
+	Rounded	Ümardatud
+	Row	Rida
+	Row height is	Rea kõrgus on
+	Row:	Rida:
+	Rows & Columns	Read ja veerud
+	Ruby text:	Ruby-tekst:
+	Rulers	Joonlauad
+	Rules	Reeglid
+	Run	Käivita
+	Run-in	Jooksev
+	Russia	Venemaa
+	Résumé	Elulookirjeldus
+	SAMPLE	NÄIDIS
+	Sample	Näidis
+	Sample Text	Näidistekst
+	Sans Serif	Seriifideta
+	Sat:	Küllastus:
+	Saturation and recolor	Küllastus ja ümbervärvimine
+	Save a copy in another format. Printing goes through a PDF you can print from any viewer.	Salvesta koopia teises vormingus. Printimiseks luuakse PDF, mille saad printida PDF-vaaturist.
+	Save and Update	Salvesta ja uuenda
+	Save as ODT to keep the radio groups editable.	Raadionupurühmade muutmiseks salvesta ODT-vormingus.
+	Save as Word Template…	Salvesta Wordi mallina…
+	Save As…	Salvesta nimega…
+	Save documents	Dokumentide salvestamine
+	Save Embedded File As	Salvesta manustatud fail nimega
+	Save the document to turn on AutoSave	Automaatsalvestuse sisselülitamiseks salvesta dokument
+	Save the document to turn on AutoSave (a file you have only opened isn't rewritten until you save it)	Automaatsalvestuse sisselülitamiseks salvesta dokument (ainult avatud faili ei kirjutata üle enne, kui selle salvestad)
+	Save these pages as PDF…	Salvesta need leheküljed PDF-ina…
+	Saved {path}	Salvestatud: {path}
+	Saved. Edits in the formatted view meant writing the Markdown out again, so its own layout wasn't kept.	Salvestatud. Vormindatud vaates tehtud muudatused kirjutasid Markdowni uuesti välja, seega selle enda paigutust ei säilitatud.
+	Saved. Saved again. Still saved. It's very saved.	Salvestatud. Jälle salvestatud. Ikka salvestatud. Väga salvestatud.
+	Saves a .dotx template in your templates folder. It shows up in File › New under Personal.	Salvestab .dotx-malli teie mallide kausta. See kuvatakse jaotises Fail › Uus all Isiklik.
+	Saving your work…	Salvestan su tööd…
+	Saving {name} was cancelled, so it is still open and nothing was lost.	Faili {name} salvestamine tühistati, see on endiselt avatud ja midagi ei läinud kaotsi.
+	Sayings	Ütlused
+	Sayings:	Ütlused:
+	Scale Drawing	Muuda joonise mõõtkava
+	Scale Font Sizes	Skaleeri fondisuurusi
+	Scale to paper size	Skaleeri paberi suurusele
+	scale, resize	skaleeri, muuda suurust
+	Scatter	Hajuvus
+	Screen Mode	Kuvarežiim
+	Screen only. Document backgrounds, printing and exports keep their colours. Dark page and explicit Read Mode colours take precedence.	Ainult ekraanil. Dokumendi taustad, printimine ja eksport säilitavad oma värvid. Tume leht ja lugemisrežiimi määratud värvid on ülimuslikud.
+	Screen only. Subpixel smoothing makes the edges of page text finer sideways, with faint colour in them, and takes longer to draw. Printing and exports are unchanged.	Ainult ekraanil. Alampiksli silumine muudab lehe teksti servad külgsuunas peenemaks, neisse jääb õrn värv ja joonistamine võtab kauem. Printimine ja eksport jäävad samaks.
+	Screen Paper Color	Ekraani paberi värv
+	Screen paper color:	Ekraani paberi värv:
+	Screen Text Smoothing	Ekraani teksti silumine
+	Screen text smoothing:	Ekraani teksti silumine:
+	Screenshot	Kuvatõmmis
+	ScreenTip:	Kohtspikker:
+	Script	Indeks
+	Scripts	Indeksid
+	Scroll bars	Kerimisribad
+	Scroll ribbon left	Keri linti vasakule
+	Scroll ribbon right	Keri linti paremale
+	Scrolling	Kerimine
+	Seafoam	Mereroheline
+	Search and select fonts	Otsi ja vali fonte
+	Search Commands	Otsi käske
+	Search commands	Otsi käske
+	Search commands and help	Otsi käske ja abi
+	Search commands, tools and panels…	Otsi käske, tööriistu ja paane…
+	Search comments	Otsi kommentaare
+	Search document	Otsi dokumendist
+	Search for templates	Otsi malle
+	Search icons	Otsi ikoone
+	Search menus	Otsi menüüsid
+	Search Options	Otsingusuvandid
+	Search settings	Otsi sätteid
+	Search:	Otsi:
+	Searching… {s}/{p}	Otsin… {s}/{p}
+	Secant Function	Seekansfunktsioon
+	Seconds	Sekundid
+	Section 1.01	Jaotis 1.01
+	Section Break	Jaotisepiir
+	Section Breaks	Jaotisepiirid
+	Section Character	Paragrahvi märk
+	Section direction	Jaotise suund
+	Section direction:	Jaotise suund:
+	Section Mark	Jaotise märk
+	Section Properties	Jaotise atribuudid
+	Sections	Jaotised
+	See	Vt
+	Select\nRecipients	Vali\nadressaadid
+	select a chart first	valige esmalt diagramm
+	select a connector first	valige esmalt ühendusjoon
+	select a diagram first	vali kõigepealt skeem
+	select a drawing canvas first	valige esmalt joonistuslõuend
+	select a floating picture or shape first	valige esmalt vabalt paigutatud pilt või kujund
+	select a group first	valige esmalt rühm
+	select a picture first	valige esmalt pilt
+	Select a picture first.	Vali kõigepealt pilt.
+	select a picture or shape first	valige esmalt pilt või kujund
+	Select a picture, shape, chart or table to describe it.	Valige pilt, kujund, diagramm või tabel, et seda kirjeldada.
+	Select a place in this document:	Vali koht selles dokumendis:
+	Select a printer	Vali printer
+	Select a property to change.	Vali muudetav atribuut.
+	select a shape first	valige esmalt kujund
+	select a shape or decorative text first	vali kõigepealt kujund või dekoratiivtekst
+	Select a shape, text box or drawing canvas to format it.	Vormindamiseks vali kujund, tekstiväli või joonistuslõuend.
+	Select a shape, text box or drawing canvas to format its fill.	Valige kujund, tekstiväli või joonistuslõuend, et selle täidet vormindada.
+	select a SmartArt graphic first	valige esmalt SmartArt-pilt
+	select a text box first	valige esmalt tekstiväli
+	select a text box linked to another first	valige esmalt teisega lingitud tekstiväli
+	select an embedded object first	vali esmalt manustatud objekt
+	Select Canvas Member	Vali lõuendi liige
+	Select Cell	Vali lahter
+	Select Column	Vali veerg
+	Select Heading and Content	Vali pealkiri koos sisuga
+	Select Line	Vali rida
+	Select Paragraph	Vali lõik
+	Select Picture…	Vali pilt…
+	Select Range	Vali vahemik
+	Select Recipients	Vali adressaadid
+	select recipients first	valige esmalt adressaadid
+	Select recipients first to choose from their fields.	Väljade valimiseks vali esmalt adressaadid.
+	Select recipients first to match their fields.	Väljade vastendamiseks vali esmalt adressaadid.
+	Select Row	Vali tabelirida
+	Select Sentence	Vali lause
+	Select Table	Vali tabel
+	Select Table Cells by Clicking	Tabelilahtrite valimine klõpsates
+	Select Text	Vali tekst
+	Select Text with Similar Formatting	Vali sarnase vormindusega tekst
+	Select text, then tick who can still edit it.	Vali tekst ja märgi, kes saab seda veel muuta.
+	select two or more cells to merge	valige ühendamiseks kaks või rohkem lahtrit
+	select two or more pictures or shapes first (Shift+click)	valige esmalt kaks või enam pilti või kujundit (Shift+klõps)
+	Select Word	Vali sõna
+	Select {name}	Vali {name}
+	Selected Fields	Valitud väljad
+	Selected text	Valitud tekst
+	Selection Pane	Valikupaan
+	Semitransparent	Poolläbipaistev
+	Send the document straight to the system print dialog, or save a copy in another format below.	Ava süsteemi prindidialoog või salvesta koopia mõnes allolevas vormingus.
+	Sentence	Lause
+	Sentence case.	Lause alguses suurtäht.
+	Separate Paragraphs	Eralda lõigud
+	Separate text at	Eralda tekst kohas
+	Separate text with	Eralda tekst märgiga
+	Separator:	Eraldaja:
+	Sepia	Seepia
+	Sequence name:	Jada nimi:
+	Serbian (Cyrillic)	Serbia (kirillitsa)
+	Serbian (Latin)	Serbia (ladina)
+	Series name	Sarja nimi
+	Series {n}	Sari {n}
+	Serif	Seriifidega
+	Set As Default	Määra vaikeväärtuseks
+	Set as default	Määra vaikimisi
+	Set As Default (Font)	Määra vaikeväärtuseks (Font)
+	Set As Default (Page Setup)	Määra vaikeväärtuseks (Lehe seadistus)
+	Set As Default (Paragraph)	Määra vaikeväärtuseks (Lõik)
+	Set as Default Language	Määra vaikekeeleks
+	Set Caret	Määra tekstikursor
+	Set Character Formatting	Määra märgivormindus
+	Set Date	Määra kuupäev
+	Set Equation	Määra võrrand
+	Set left- and first-indent with tabs and backspaces	Sea vasak- ja esirea taane tabeldus- ja tagasilükkeklahviga
+	Set Numbering Value	Määra nummerduse väärtus
+	Set Paragraph Formatting	Määra lõiguvormindus
+	Set Proofing Language…	Määra õigekeelsuskontrolli keel…
+	Set status	Sea olek
+	Set the colors in the Text Pane to use custom colors.	Kohandatud värvide kasutamiseks sea värvid tekstipaanil.
+	set your name in File › Options	määra oma nimi asukohas Fail › Suvandid
+	Set {row} as History Brush Source	Sea {row} ajaloo pintsli allikaks
+	Setting:	Säte:
+	Settings	Sätted
+	Shading	Taustavärv
+	Shadow angle	Varju nurk
+	Shadow blur	Varju hägu
+	Shadow distance	Varju kaugus
+	Shadow opacity	Varju läbipaistmatus
+	Shadow, glow and soft edges	Vari, kuma ja pehmed servad
+	Shape color	Kujundi värv
+	Shape Fill	Kujundi täide
+	Shape Format	Kujundi vorming
+	Shape Outline	Kujundi kontuur
+	Shape Styles	Kujundistiilid
+	Sharpen	Teravda
+	Sheet {page} of {pages}	Leht {page} / {pages}
+	Sheets	Lehed
+	Shift+Enter starts a new line without starting a new paragraph.	Shift+Enter alustab uut rida ilma uut lõiku alustamata.
+	Shift+Tab	Shift+Tab
+	Shipping labels	Saatmissildid
+	Shortcut key:	Kiirklahv:
+	Show\nComments	Kuva\nkommentaarid
+	Show alignment guides when moving pictures and shapes	Näita piltide ja kujundite teisaldamisel joondusjuhikuid
+	Show all	Näita kõiki
+	Show all formatting marks	Kuva kõik vormindusmärgid
+	Show All Levels	Kuva kõik tasemed
+	Show all revisions inline	Kuva kõik redaktsioonid tekstis
+	Show changes at:	Kuva muudatused tasandil:
+	Show changes in:	Kuva muudatused:
+	Show Comments	Kuva kommentaarid
+	Show documents with their colours inverted, like View › Switch Modes. Saving, printing and PDFs are unchanged.	Kuva dokumendid pööratud värvidega, nagu valik Vaade › Vaheta režiimi. Salvestamine, printimine ja PDF-id ei muutu.
+	Show every bibliography field	Näita kõiki bibliograafiavälju
+	Show favorite fonts	Näita lemmikfonte
+	Show First Line Only	Kuva ainult esimene rida
+	Show Font Classes	Näita fondiklasse
+	Show fonts similar to {row}	Näita fondile {row} sarnaseid fonte
+	Show in one column	Näita ühes veerus
+	Show in the Styles gallery	Kuva stiilivalikus
+	Show in two columns	Näita kahes veerus
+	Show its list number	Näita selle loendinumbrit
+	Show its number relative to this field	Näita selle numbrit selle välja suhtes
+	Show its number with all higher levels	Näita selle numbrit koos kõigi kõrgemate tasemetega
+	Show KeyTips (Alt or F10)	Näita klahvivihjeid (Alt või F10)
+	Show less	Näita vähem
+	Show Level	Kuva tase
+	Show Level 1	Kuva tase 1
+	Show Level 2	Kuva tase 2
+	Show Level 3	Kuva tase 3
+	Show Level 4	Kuva tase 4
+	Show Level 5	Kuva tase 5
+	Show Level 6	Kuva tase 6
+	Show Level 7	Kuva tase 7
+	Show Level 8	Kuva tase 8
+	Show Level 9	Kuva tase 9
+	Show Markup	Kuva märgistus
+	Show more	Näita rohkem
+	Show Notes	Kuva märkused
+	Show only comments and formatting in balloons	Kuva mullides ainult kommentaarid ja vorming
+	Show only records that will be merged	Näita ainult ühendatavaid kirjeid
+	Show or Hide Style	Kuva või peida stiil
+	Show Quick Access Toolbar	Kuva kiirpääsuriba
+	Show replace	Näita asendamist
+	Show revisions in balloons	Kuva redaktsioonid mullides
+	Show similar fonts	Näita sarnaseid fonte
+	Show styles	Näita laade
+	Show Text Formatting	Kuva teksti vorming
+	Show the Assistant	Kuva assistent
+	Show the community button in the title bar	Kuva tiitliribal kogukonna nupp
+	Show the equation in the line of text	Näita võrrandit tekstireal
+	Show the equation on a line of its own	Näita võrrandit eraldi real
+	Show the mini toolbar when text is selected	Kuva teksti valimisel minitööriistariba
+	Show the ribbon	Kuva menüülint
+	Show the Start screen when WordCraft starts	Näita EestiWordi käivitamisel avakuva
+	Show the tips you asked not to see again.	Näitab uuesti nõuandeid, mille peitsid.
+	Show Variable Fonts	Näita muutuvaid fonte
+	Show variable fonts	Näita muutuvaid fonte
+	Show {row}	Näita {row}
+	Show/Hide ¶	Kuva/peida ¶
+	Show/Hide ¶ (Ctrl+Shift+8) shows the spaces, tabs and breaks hiding in your text.	Kuva/peida ¶ (Ctrl+Shift+8) näitab tekstis peituvaid tühikuid, tabeldusmärke ja piire.
+	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Kuva/peida ¶ ({key}) näitab sinu tekstis peituvaid tühikuid, tabulaatoreid ja katkestusi.
+	Showing the first {count} items.	Kuvatud on ainult esimesed kirjed: {count}.
+	Shown as {fonts} · {publisher}	Kuvatakse kui {fonts} · {publisher}
+	Shown in substitute fonts. Click for details.	Kuvatakse asendusfontidega. Üksikasjadeks klõpsa.
+	Shows a tree: each item below the item it belongs to.	Näitab puud: iga üksus on selle üksuse all, kuhu see kuulub.
+	Shows items around a central idea: the first item is the centre.	Näitab üksusi keskse idee ümber: esimene üksus on keskel.
+	Shows items of equal weight as blocks in rows.	Näitab võrdse kaaluga üksusi plokkidena ridades.
+	Shows overlapping ideas as overlapping circles.	Näitab kattuvaid ideid kattuvate ringidena.
+	Shows parts of a whole as quadrants.	Näitab terviku osi veeranditena.
+	Shows parts that build on each other, largest at the bottom.	Näitab teineteisele toetuvaid osi, suurim all.
+	Shows steps in order, left to right, with arrows between them.	Näitab samme järjekorras vasakult paremale, nende vahel nooled.
+	Shows steps that repeat, around a circle.	Näitab korduvaid samme ringi ümber.
+	Shrink Font 1 Point	Vähenda fonti 1 punkti võrra
+	Shrink text	Vähenda teksti
+	Side\nto Side	Kõr-\nvuti
+	Side to Side	Kõrvuti
+	Sides of a right triangle	Täisnurkse kolmnurga küljed
+	Signature Line	Allkirjarida
+	Similar fonts	Sarnased fondid
+	Simple Frame	Lihtne raam
+	Sine and cosine series of f(x)	Funktsiooni f(x) siinus- ja koosinusrida
+	Sine Function	Siinusfunktsioon
+	Sine theta	Siinus teeta
+	Singapore	Singapur
+	Single	Ühekordne
+	Single Brackets	Üksikud nurksulud
+	Single Closing Quote	Ühekordne lõpujutumärk
+	Single label	Üks silt
+	Single Left Angle	Üksik vasak nurksulg
+	Single Left Bar	Üksik vasak püstkriips
+	Single Left Brace	Üksik vasak looksulg
+	Single Left Bracket	Üksik vasak nurksulg
+	Single Left Parenthesis	Üksik vasak ümarsulg
+	Single Opening Quote	Ühekordne algusjutumärk
+	Single Right Brace	Üksik parem looksulg
+	Single Right Bracket	Üksik parem nurksulg
+	Single Right Parenthesis	Üksik parem ümarsulg
+	Single Spacing	Ühekordne reavahe
+	SIST02	SIST02
+	Site name	Saidi nimi
+	Size (pt):	Suurus (pt):
+	Size and Crop…	Suurus ja kärpimine…
+	Sketchbook	Visandivihik
+	Skewed Fraction	Kaldmurd
+	Skip blank paragraphs	Jäta tühjad lõigud vahele
+	Skip citations & bibliography	Jäta viited ja allikaloend vahele
+	Skip Citations and Bibliography	Jäta viited ja allikaloend vahele
+	Skip Record If	Jäta kirje vahele, kui
+	Skip Record If…	Jäta kirje vahele, kui…
+	Skip Tour	Jäta tutvustus vahele
+	Slab Serif	Plokkseriif
+	Slant Down	Kalle alla
+	Slant Up	Kalle üles
+	Slide {label}	Slaid {label}
+	Slider	Liugur
+	Slovak	slovaki
+	Slovenian	sloveeni
+	Slow	Aeglane
+	Small	Väike
+	Small caps	Kapiteelkiri
+	Small change	Väike muutus
+	Smaller Thumbnails	Väiksemad pisipildid
+	Smart quotes instead of straight quotes	Nutikad jutumärgid sirgete asemel
+	SmartArt	SmartArt
+	SmartArt Design	SmartArti kujundus
+	SmartArt Styles	SmartArti laadid
+	Smooth scrolling and zooming, and menus and buttons that fade in. Off shows every change at once.	Sujuv kerimine ja suumimine ning menüüde ja nuppude sujuv ilmumine. Valikuga „Väljas“ kuvatakse iga muudatus kohe.
+	Snap to grid	Joonda ruudustikule
+	Soft	Pehme
+	Soft Edge	Pehme serv
+	Soft Edges	Pehmed servad
+	Soft Glow	Pehme kuma
+	Soft gray	Pehme hall
+	Soft green	Pehme roheline
+	Soften	Pehmenda
+	Solid Accent	Ühtlane rõhuvärv
+	Solid fill	Ühtlane täide
+	Solid line	Pidevjoon
+	Some preferences were reset	Mõned eelistused lähtestati
+	Sometimes	Mõnikord
+	Sort by:	Sordi:
+	Sort by: {sort}	Sordi: {sort}
+	Sort order:	Sortimisjärjestus:
+	Sort Paragraphs	Sordi lõigud
+	Sort Recipients	Sordi adressaate
+	Source code: github.com/storytold/wordcraft	Lähtekood: github.com/storytold/wordcraft
+	Source code: github.com/tan-silliksaar/EestiWord	Lähtekood: github.com/tan-silliksaar/EestiWord
+	Source Manager	Allikahaldur
+	Source type:	Allika tüüp:
+	Sources in this document:	Selle dokumendi allikad:
+	South	Lõuna
+	South Africa	Lõuna-Aafrika Vabariik
+	Space	Tühik
+	Space after	Vahe pärast
+	Space after (lines)	Vahe pärast (ridu)
+	Space after: {pt} pt	Vahe pärast: {pt} pt
+	Space before	Vahe enne
+	Space before (lines)	Vahe enne (ridu)
+	Space before/after:	Vahe enne/pärast:
+	Space before: {pt} pt	Vahe enne: {pt} pt
+	Space between East Asian and Latin text	Vahe Ida-Aasia ja ladina teksti vahel
+	Space between East Asian text and numbers	Vahe Ida-Aasia teksti ja arvude vahel
+	Spacing (pt):	Vahe (pt):
+	Spacing after	Vahe pärast
+	Spacing before	Vahe enne
+	Spain	Hispaania
+	Spanish (Latin America)	Hispaania (Ladina-Ameerika)
+	Spanish (Mexico)	Hispaania (Mehhiko)
+	Spanish (Spain)	Hispaania (Hispaania)
+	Spanish (Uruguay)	Hispaania (Uruguay)
+	Sparse Matrices	Hõredad maatriksid
+	Special Characters	Erimärgid
+	Specify height	Määra kõrgus
+	Specify height:	Määra kõrgus:
+	Speech	Kõne
+	Spelling &\nGrammar	Õigekiri ja\ngrammatika
+	Spelling & Grammar	Õigekiri ja grammatika
+	Spelling and grammar	Õigekiri ja grammatika
+	Spelling and grammar are checked in English (United States).	Õigekirja ja grammatikat kontrollitakse inglise keeles (Ameerika Ühendriigid).
+	Spelling and grammar are checked in {language}.	Õigekirja ja grammatika kontrolli keel: {language}.
+	Spelling and grammar stay unmarked.	Õigekirja ja grammatikat ei märgita.
+	Spelling Suggestions	Õigekirjasoovitused
+	Spike	Koguja
+	Split Cells	Tükelda lahtrid
+	Split Lines into Paragraphs	Tükelda read lõikudeks
+	Split Table	Tükelda tabel
+	Spreadsheet Table	Arvutustabel
+	Square Root	Ruutjuur
+	Square Root with Degree	Ruutjuur astmega
+	Square Union	Ruutühisosa
+	Stack Object	Virnasta objekt
+	Stack Object (Three)	Virnasta objekt (kolm)
+	Stacked Bar	Virnastatud ribad
+	Stacked Column	Virnastatud tulbad
+	Stacked Fraction	Virnastatud murd
+	Stacked, no bar	Virnastatud, kriipsuta
+	Standard Colors	Standardvärvid
+	Start Enforcing Protection	Jõusta kaitse
+	Start Mail\nMerge	Alusta\nkirjakoostet
+	Start Mail Merge	Alusta kirjakoostet
+	Start-up	Käivitamine
+	State	Maakond või osariik
+	Statement	Lause
+	Statement   5.50" × 8.50"	Statement   5.50" × 8.50"
+	Status	Olek
+	Status bar	Olekuriba
+	Status bar count:	Olekuriba loendur:
+	Status count	Oleku loendur
+	Still rendering…	Renderdan veel…
+	Still there? I can hear you thinking.	Oled veel seal? Ma kuulen, kuidas sa mõtled.
+	Stop color	Peatusvärv
+	Stop Protection	Lõpeta kaitse
+	stop protection before changing a content control's properties	lõpeta kaitse enne sisujuhtelemendi atribuutide muutmist
+	stop protection before inserting a content control	lõpeta kaitse enne sisujuhtelemendi lisamist
+	stop protection before removing a content control	lõpeta kaitse enne sisujuhtelemendi eemaldamist
+	Stop Reading	Lõpeta ettelugemine
+	Stop Recording	Lõpeta salvestamine
+	Stop recording first	Lõpeta esmalt salvestamine
+	Stopped	Lõpetatud
+	Straight Arrow Connector	Sirge noolega ühendusjoon
+	Straight Connector	Sirge ühendusjoon
+	Strict Export Report	Range ekspordiaruanne
+	Stroke {n} of {total}	Joon {n}/{total}
+	Strong	Tugev
+	Structure Actions	Struktuuritoimingud
+	Structures	Struktuurid
+	Studio cover	Stuudio esileht
+	Studio handbook	Stuudio käsiraamat
+	Style based on:	Stiili alus:
+	Style Color	Laadi värv
+	Style Inspector	Stiilikontroll
+	Style name:	Stiili nimi:
+	Style Set	Stiilikomplekt
+	Style Sets	Laadikomplektid
+	Style: APA	Laad: APA
+	Style: {style}	Stiil: {style}
+	Styles Pane	Stiilipaan
+	Styles Pane Position	Laadipaani asukoht
+	Styles:	Laadid:
+	Subentry:	Alamkirje:
+	Subject:	Teema:
+	Submit print job	Saada prinditöö
+	Submitting print job…	Prinditöö saatmine…
+	Subpixel (LCD)	Alampiksel (LCD)
+	Subscript-Superscript	Ala- ja ülaindeks
+	Subscripts and Superscripts	Ala- ja ülaindeksid
+	Subset:	Alamhulk:
+	Subtle Emphasis	Tagasihoidlik rõhutus
+	Subtle Reference	Tagasihoidlik viide
+	Success	Õnnestus
+	Suggested	Soovitused
+	Suggestions	Soovitused
+	Sum	Summa
+	Sum of cosines	Koosinuste summa
+	Sum or difference of sines	Siinuste summa või vahe
+	Summation	Summa
+	Summation from 0 to n	Summa 0-st n-ini
+	Summation over binomials	Summa üle binoomkordajate
+	Summation with Limits	Summa rajadega
+	Summation with Lower Limit	Summa alumise rajaga
+	Summation with Subscript Limit	Summa alaindeksi rajaga
+	Summation with Subscript-Superscript Limits	Summa ala- ja ülaindeksi rajadega
+	Summations	Summad
+	Suppress line numbers	Peida reanumbrid
+	Surface Integral	Pindintegraal
+	Surface Integral with Limits	Pindintegraal rajadega
+	Surface Integral with Stacked Limits	Pindintegraal virnastatud rajadega
+	Swahili	suahiili
+	Swap footnotes and endnotes	Vaheta all- ja lõpumärkused
+	swatch, palette	värvinäidis, palett
+	Swedish	Rootsi
+	Switch\nModes	Vaheta\nrežiimi
+	Switch\nWindows	Vaheta\nakent
+	Switch Modes	Vaheta režiimi
+	Switch Windows	Vaheta akent
+	Switzerland	Šveits
+	Symbol font	Sümbolifont
+	Symbol…	Sümbol…
+	Synchronous Scrolling	Sünkroonne kerimine
+	Synonyms	Sünonüümid
+	Syria	Süüria
+	System dictionary	Süsteemi sõnastik
+	Tab Character	Tabeldusmärk
+	Tab character	Tabeldusmärk
+	Tab characters	Tabeldusmärgid
+	Tab leader:	Tabelduse täide:
+	Tab stop position:	Tabelduskoha asukoht:
+	Tab stops to be cleared:	Eemaldatavad tabelduskohad:
+	Table Column Width	Tabeli veerulaius
+	Table Design	Tabeli kujundus
+	Table direction	Tabeli suund
+	Table direction:	Tabeli suund:
+	Table Grid	Tabeli ruudustik
+	Table gridlines	Tabeli ruudujooned
+	Table has no alternative text	Tabelil pole aseteksti
+	Table Layout	Tabeli paigutus
+	Table of\nContents	Sisu-\nkord
+	Table of Authorities	Õigusallikate loend
+	Table of Contents	Sisukord
+	Table of Contents Options	Sisukorra suvandid
+	Table of Contents Styles	Sisukorra laadid
+	Table of Figures	Illustratsiooniloend
+	Table Properties	Tabeli atribuudid
+	Table Properties…	Tabeli atribuudid…
+	Table Row Border	Tabelirea ääris
+	Table Row Height	Tabeli reakõrgus
+	Table size	Tabeli suurus
+	Table Style Options	Tabelistiili valikud
+	Table style preview	Tabelilaadi eelvaade
+	Table Styles	Tabelistiilid
+	Table styles are edited from Table Design.	Tabelilaade muudetakse vahekaardil Tabeli kujundus.
+	Tabloid	Tabloid
+	Tabloid   11.00" × 17.00"	Tabloid   11.00" × 17.00"
+	Tabs…	Tabelduskohad…
+	Tabular List	Tabeliloend
+	Tag	Silt
+	Taiwan	Taiwan
+	Take the last match on the page	Võta lehe viimane vaste
+	Take your time. The page isn't going anywhere. Neither am I. Ever.	Võta aega. Lehekülg ei lähe kuhugi. Mina ka mitte. Mitte kunagi.
+	Tamil	tamili
+	Tangent formula	Tangensi valem
+	Tangent Function	Tangensfunktsioon
+	Tartu NLP	Tartu NLP
+	Task Panes	Tööpaanid
+	TC entry fields	TC-kirjeväljad
+	Teal	Sinakasroheline
+	Technology	Tehnoloogia
+	Tell me when a document's missing fonts can be downloaded	Teata, kui dokumendi puuduvad fondid saab alla laadida
+	Telugu	Telugu
+	Template	Mall
+	Templates and Add-ins	Mallid ja lisandmoodulid
+	Templates you save in your templates folder show up here.	Siin kuvatakse mallid, mille salvestate oma mallide kausta.
+	Test	Test
+	Text\nBox	Teksti-\nväli
+	Text\nDirection	Teksti\nsuund
+	Text alignment	Teksti joondus
+	Text Box	Tekstiväli
+	Text box frame	Tekstivälja raam
+	Text boxes	Tekstiväljad
+	text boxes can't go inside a text box	tekstivälju ei saa panna tekstivälja sisse
+	Text cursor	Tekstikursor
+	Text Direction	Teksti suund
+	Text direction	Teksti suund
+	Text Effects	Tekstiefektid
+	Text effects	Tekstiefektid
+	Text Effects and Typography	Tekstiefektid ja tüpograafia
+	Text Fill	Teksti täide
+	Text from File	Tekst failist
+	Text Highlight Color	Teksti esiletõstuvärv
+	Text in a missing font is shown in another font, so it may not look as it was written. The downloads are free of charge.	Puuduva fondiga tekst kuvatakse teise fondiga, seega ei pruugi see välja näha nii, nagu see kirjutati. Allalaadimised on tasuta.
+	Text indent at:	Teksti taane:
+	Text of the nearest paragraph with a given style (running headers)	Antud stiiliga lähima lõigu tekst (jooksvad päised)
+	Text Outline	Teksti kontuur
+	Text over Colon Equal	Tekst kooloni ja võrdusmärgi kohal
+	Text over Equal	Tekst võrdusmärgi kohal
+	Text Pane	Tekstipaan
+	Text properties only: Word's number, date and yes-no types aren't offered.	Ainult teksti atribuudid: Wordi arvu-, kuupäeva- ja jah/ei-tüüpe ei pakuta.
+	Text Size	Teksti suurus
+	Text size	Teksti suurus
+	Text snaps to characters	Tekst joondub märkide ruudustikku
+	Text to display:	Kuvatav tekst:
+	Text watermark	Tekstivesimärk
+	Text Width	Teksti laius
+	Text Wrapping	Tekstimähkimine
+	Text wrapping	Teksti mähkimine
+	text, type	tekst, kiri
+	Thai	tai
+	That format doesn't keep everything, so the document is still open. Save it as a Word document (.docx) to go on.	See vorming ei säilita kõike. Dokument on endiselt avatud. Jätkamiseks salvesta see Wordi dokumendina (.docx).
+	That is an open document. Choose another name for the embedded file.	See on avatud dokument. Vali manustatud failile teine nimi.
+	That password isn't right. Check it (passwords are case-sensitive) and try again.	See parool pole õige. Kontrolli seda (paroolides on suur- ja väiketähed erinevad) ja proovi uuesti.
+	That place is no longer in the document.	Seda kohta dokumendis enam pole.
+	The app	Rakendus
+	the app chooser reported an error	rakenduse valija teatas veast
+	the app chooser's service stopped	rakenduse valija teenus peatus
+	The clipboard is empty.	Lõikelaud on tühi.
+	the Clipboard pane is empty	lõikelaua paan on tühi
+	The comment was removed. Its draft could not be saved.	Kommentaar eemaldati. Selle mustandit ei õnnestunud salvestada.
+	the cursor isn't in a table	kursor pole tabelis
+	The date it is today	Tänane kuupäev
+	The document changed while the file dialog was open.	Dokument muutus, kui failidialoog oli avatud.
+	The document changed. Choose Export again to confirm the current document.	Dokument muutus. Praeguse dokumendi kinnitamiseks vali uuesti Ekspordi.
+	The document has no bookmarks yet.	Dokumendis pole veel järjehoidjaid.
+	The document is no longer on the recent list.	Dokumenti pole enam hiljutiste loendis.
+	the document is protected	dokument on kaitstud
+	the document is protected (read only)	dokument on kaitstud (kirjutuskaitstud)
+	The document is read only, except for regions marked editable.	Dokument on kirjutuskaitstud, välja arvatud muudetavaks märgitud piirkonnad.
+	The document or selection changed. Check again to continue.	Dokument või valik muutus. Jätkamiseks kontrolli uuesti.
+	The document will be saved with a password. Save it to protect it.	Dokument salvestatakse parooliga. Kaitsmiseks salvesta see.
+	The document you are editing keeps the names and dates; only the saved file leaves them out.	Redigeeritav dokument säilitab nimed ja kuupäevad; need jäetakse välja ainult salvestatud failist.
+	The driver did not return settings for the selected printer.	Draiver ei tagastanud valitud printeri sätteid.
+	The expression is too big	Avaldis on liiga suur
+	The file is missing	Fail puudub
+	The Find what text is longer than {max} characters	Otsitav tekst on pikem kui {max} märki
+	the first section has no section before it to link to	esimesel jaotisel pole eelnevat jaotist, millega linkida
+	The font list is ready.	Fondiloend on valmis.
+	The margins don't fit on a page this size; make the margins smaller first.	Veerised ei mahu selle suurusega lehele; vähendage esmalt veeriseid.
+	The measurement must be between {min} and {max}.	Mõõt peab olema vahemikus {min} kuni {max}.
+	The new style takes the formatting of the current paragraph.	Uus stiil kasutab praeguse lõigu vormindust.
+	The newest {shown} of {total}	Uusimad {shown} / {total}
+	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Malli Tavaline ei õnnestunud lugeda, seega kasutab see dokument EestiWordi sisseehitatud vormingut.
+	The number must be a divisor of {max}.	Arv peab olema arvu {max} jagaja.
+	The number must be between 1 and {max}.	Arv peab olema vahemikus 1 kuni {max}.
+	the paragraph is empty	lõik on tühi
+	the paragraph starts with a space	lõik algab tühikuga
+	The password is optional; without it anyone can stop the protection.	Parool on valikuline; ilma selleta saab igaüks kaitse lõpetada.
+	The password is removed. Save the document to keep the change.	Parool on eemaldatud. Muudatuse säilitamiseks salvesta dokument.
+	The picture could not be made	Pilti ei õnnestunud luua
+	The picture could not be read	Pilti ei õnnestunud lugeda
+	The picture on the clipboard couldn't be read: {error}	Lõikelaual olevat pilti ei õnnestunud lugeda: {error}
+	the portal closed without answering	portaal sulgus vastamata
+	The preferences file held values {app} can't read for {paths}. Those settings are back to their defaults; the rest of your preferences loaded.	Eelistuste failis olid väärtused, mida {app} ei oska lugeda: {paths}. Need sätted on jälle vaikeväärtustel; ülejäänud eelistused laaditi.
+	The preview could not be drawn	Eelvaadet ei õnnestunud joonistada
+	The printer, two-sided printing and pages per sheet are chosen in that dialog.	Printer, kahepoolne printimine ja lehekülgi lehe kohta valitakse selles dialoogis.
+	The recipient-list field that fills each part of an address block and greeting line.	Adressaatide loendi väli, mis täidab aadressiploki ja tervitusrea iga osa.
+	The selection changed before the embedded file could be saved. Select the object and try again.	Valik muutus enne, kui manustatud faili sai salvestada. Vali objekt ja proovi uuesti.
+	The selection changed while this dialog was open. Cancel, select the paragraphs and sort again.	Valik muutus, kui see dialoog oli avatud. Loobu, vali lõigud ja sordi uuesti.
+	The selection changed while this dialog was open. Cancel, then choose Edit Title again.	Valik muutus, kui see dialoog oli avatud. Loobu ja vali uuesti Muuda pealkirja.
+	The spelling and grammar check is complete.	Õigekirja- ja grammatikakontroll on lõppenud.
+	The spelling and hyphenation data WordCraft uses, and their licences.	EestiWordi kasutatavad õigekirja- ja poolitusandmed ning nende litsentsid.
+	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	Keele {language} õigekirjasõnastikku ei õnnestunud lugeda, seega seda ei kontrollita. Fail: {file}. Põhjus: {reason}
+	the Spike is empty	koguja on tühi
+	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Süsteemi failidialoog pole saadaval, seega näitab EestiWord enda oma. Süsteemi dialoogi saamiseks paigalda failivalija portaal (näiteks xdg-desktop-portal-gtk) või zenity.
+	The text at the insertion point is marked Do not check spelling or grammar.	Sisestuskohal olev tekst on märgitud: Ära kontrolli õigekirja ega grammatikat.
+	The thumbnail could not be made	Pisipilti ei õnnestunud luua
+	The time right now	Praegune kellaaeg
+	The update check failed.	Värskenduste otsimine nurjus.
+	The update could not be installed: {reason}	Värskendust ei õnnestunud paigaldada: {reason}
+	The update is installed. Close {app} to finish; it restarts by itself.	Värskendus on paigaldatud. Lõpetamiseks sulge {app}; see taaskäivitub ise.
+	The {language} dictionary couldn't be downloaded: {error}	Keele {language} sõnastikku ei õnnestunud alla laadida: {error}
+	The {language} dictionary is installed.	Keele {language} sõnastik on paigaldatud.
+	Theme Colors	Kujunduse värvid
+	Theme Fonts	Kujunduse fondid
+	Theme List	Kujunduste loend
+	Themes	Kujundused
+	Then add it to WordCraft	Seejärel lisa see EestiWordi
+	Then by	Seejärel
+	Then insert:	Siis lisa:
+	There are no macros yet. Record one to add it here.	Makrosid veel pole. Selleks et siia midagi lisada, salvesta makro.
+	there is no ink to replay	esitamiseks pole käsikirja
+	there is nothing to undo	pole midagi tagasi võtta
+	there's no citation after the caret	kursori järel pole viidet
+	Thesaurus	Sünonüümisõnastik
+	These marks show even when Show/Hide ¶ is off.	Need märgid on nähtavad ka siis, kui Kuva/peida ¶ on välja lülitatud.
+	These merge fields aren't in the recipient list:	Neid ühendamisvälju pole adressaatide loendis:
+	These settings aren't available yet.	Need sätted pole veel saadaval.
+	These settings can't be applied yet.	Neid sätteid ei saa veel rakendada.
+	These settings will be used for new documents.	Neid sätteid kasutatakse uute dokumentide puhul.
+	Thick	Paks
+	Thick Frame	Paks raam
+	Thin	Õhuke
+	This cannot be undone. Your original file stays unchanged.	Seda ei saa tagasi võtta. Algne fail jääb muutmata.
+	this chart was made in another program: WordCraft shows it but can't edit it	see diagramm on loodud teises programmis: EestiWord kuvab seda, kuid ei saa seda redigeerida
+	This comment is resolved. Reopen it to save the draft.	See kommentaar on lahendatud. Mustandi salvestamiseks ava see uuesti.
+	this diagram can't be edited	seda skeemi ei saa muuta
+	this diagram was made in another program: WordCraft shows it but can't edit it	see skeem loodi teises programmis: EestiWord näitab seda, kuid ei saa seda muuta
+	This document	See dokument
+	This document has content Markdown can't hold. Changing the text here removes it; one Undo afterwards brings it back.	Selles dokumendis on sisu, mida Markdown ei mahuta. Teksti muutmine eemaldab selle; üks tagasivõtmine toob selle tagasi.
+	This document has no bookmarks.	Selles dokumendis pole järjehoidjaid.
+	This document has no custom properties.	Selles dokumendis pole kohandatud atribuute.
+	This document only?	Ainult see dokument?
+	This field has no options.	Sellel väljal pole suvandeid.
+	This flag is not supported	Seda lippu ei toetata
+	This folder can't be read: {error}	Seda kausta ei saa lugeda: {error}
+	This font has no characters to show.	Selles fondis pole kuvatavaid märke.
+	This is not a valid regular expression	See pole sobiv regulaaravaldis
+	this item is already at the top level	see üksus on juba ülemisel tasemel
+	This kind of file can only be saved, not opened from the document.	Seda tüüpi faili saab ainult salvestada, dokumendist avada ei saa.
+	This link is not a valid web or email address	See link pole sobiv veebi- või meiliaadress
+	This object holds {name}.	See objekt sisaldab faili {name}.
+	This page	See lehekülg
+	This password type isn't supported.	Seda paroolitüüpi ei toetata.
+	This point forward	Siitpeale
+	This section	See jaotis
+	this session has no Normal template (headless or without preferences)	selles seansis pole malli Tavaline (liideseta või eelistusteta)
+	this session has no Normal template (headless or without preferences): use "scope": "document"	selles seansis pole malli Tavaline (liideseta või eelistusteta): kasuta "scope": "document"
+	this SmartArt was made in another program: WordCraft shows it but can't edit it	see SmartArt on loodud teises programmis: EestiWord kuvab seda, kuid ei saa seda redigeerida
+	this text box is already linked: break the link first	see tekstiväli on juba lingitud: katkestage esmalt link
+	This wildcard pattern can't be searched for	Seda metamärgimustrit ei saa otsida
+	Three	Kolm
+	Through	Läbiv
+	Tight	Tihe
+	Tilde	Tilde
+	Times	Korda
+	Tip	Nõuanne
+	Tips ({n})	Näpunäited ({n})
+	Title Bar	Tiitliriba
+	Title from the document properties	Pealkiri dokumendi atribuutidest
+	Title:	Pealkiri:
+	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Wordi dokumentide vaikimisi avamiseks EestiWordiga vali Finderis üks dokument, vali Fail › Hangi teave, vali jaotises „Ava rakendusega“ EestiWord ja klõpsa „Muuda kõiki“.
+	To:	Kuni:
+	TOA Heading	Õigusaktide registri pealkiri
+	TOC Heading	Sisukorra pealkiri
+	TOC {n}	Sisukord {n}
+	Today	Täna
+	tOGGLE cASE	vAHETA tÕSTU
+	Toggle Check Box	Lülita märkeruutu
+	Toggle Field Codes	Lülita väljakoodid sisse/välja
+	Toggle Unicode Character	Lülita Unicode-märk
+	Top and Bottom	Üleval ja all
+	Top Border	Ülemine ääris
+	Top left	Ülal vasakul
+	Top Left Cell	Ülemine vasak lahter
+	Top Margin	Ülemine veeris
+	Top of Page	Lehe ülaserv
+	Top of the Document	Dokumendi algus
+	Top right	Ülal paremal
+	Top Right Cell	Ülemine parem lahter
+	Total Row	Kokkuvõtterida
+	Touchpad scroll speed:	Puuteplaadi kerimiskiirus:
+	trace, vectorize	jäljenda, vektoriseeri
+	Track\nChanges	Jälita\nmuudatusi
+	Track\nChanges ✓	Jälita\nmuudatusi ✓
+	Track Changes	Jälita muudatusi
+	Track Changes Options	Muudatuste jälitamise suvandid
+	Track Changes: On	Muudatuste jälitus: sees
+	Track formatting	Jälita vormingut
+	Tracked changes	Jälitatud muudatused
+	trackedChanges	jälitatud muudatused
+	Trademark	Kaubamärk
+	Trademark Sign	Kaubamärgi märk
+	Transparency:	Läbipaistvus:
+	Transport	Transport
+	Triangle Down	Kolmnurk alla
+	Triangle Up	Kolmnurk üles
+	Trigonometric Functions	Trigonomeetrilised funktsioonid
+	Triple	Kolmekordne
+	Triple Dot	Kolmikpunkt
+	Triple Integral	Kolmikintegraal
+	Triple Integral with Limits	Kolmikintegraal rajadega
+	Triple Integral with Stacked Limits	Kolmikintegraal virnastatud rajadega
+	TrueType	TrueType
+	Trust Center	Usalduskeskus
+	Tue	T
+	Turabian	Turabian
+	Turkish	Türgi
+	turn on View Side by Side first	lülita esmalt sisse kõrvutivaade
+	Turning object	Pööratav objekt
+	Turquoise	Türkiis
+	Two	Kaks
+	Two-sided printing	Kahepoolne printimine
+	Two-sided: long edge	Kahepoolne: pikk serv
+	Two-sided: short edge	Kahepoolne: lühike serv
+	Type +2 or -1 to move from the page you are on.	Sisesta +2 või -1, et liikuda praegusest leheküljest edasi või tagasi.
+	Type a command, e.g. "insert table"	Sisesta käsk, nt "lisa tabel"
+	Type a New List…	Sisesta uus loend…
+	Type a page number, or +2 / -1.	Tipi leheküljenumber või +2 / −1.
+	Type a size in any unit, such as 3 cm or 300 px.	Tipi suurus mis tahes ühikus, näiteks 3 cm või 300 px.
+	Type a size in any unit, such as 5 cm or 300 px. The other side follows, so the picture keeps its proportions.	Sisesta suurus mis tahes ühikus, näiteks 5 cm või 300 px. Teine külg muutub kaasa, nii et pilt säilitab oma proportsioonid.
+	Type at least one recipient.	Sisesta vähemalt üks adressaat.
+	Type Character Code	Sisesta märgikood
+	Type equations in LaTeX	Tipi võrrandid LaTeX-vormingus
+	Type equations in the linear format (UnicodeMath)	Tipi võrrandid lineaarses vormingus (UnicodeMath)
+	Type in Equation	Kirjuta võrrandisse
+	Type normal (non-math) text in the equation	Tipi võrrandisse tavalist (mitte matemaatilist) teksti
+	Type Text	Sisesta tekst
+	Type the categories down the side and a column of values per series.	Sisesta kategooriad külje peale ja iga sarja jaoks väärtuste veerg.
+	Type the field's name and its switches, for example PAGE \\* roman.	Sisesta välja nimi ja lülitid, näiteks PAGE \\* roman.
+	Type the password to stop the protection.	Kaitse lõpetamiseks sisesta parool.
+	Type the recipients, or load them from a file.	Sisesta adressaadid või laadi need failist.
+	Type Then New	Tipi, siis uus
+	Typing	Tippimine
+	Typing replaces selected text	Kirjutatu asendab valitud teksti
+	U.A.E.	Araabia Ühendemiraadid
+	Ukraine	Ukraina
+	Ukrainian	Ukraina
+	Unchecked	Märkimata
+	Unchecked symbol	Märkimata sümbol
+	Underbar	Alakriips
+	Underbrace	Alalook
+	Underline Color	Allakriipsutuse värv
+	Underline color	Allakriipsutuse värv
+	Underline Words Only	Jooni alla ainult sõnad
+	Undo 1 Action	Võta tagasi 1 toiming
+	Undo Actions	Võta toimingud tagasi
+	Undo History	Tagasivõtmise ajalugu
+	Undo {n} Actions	Võta tagasi {n} toimingut
+	Undo, undo, undo… we're time travelling now.	Võta tagasi, võta tagasi, võta tagasi… nüüd me rändame ajas.
+	Unformatted Text	Vormindamata tekst
+	Unicode	Unicode
+	Union	Ühend
+	Union of intersections	Ühisosade ühend
+	Union with Limits	Ühend rajadega
+	Union with Lower Limit	Ühend alumise rajaga
+	Union with Plus	Ühend plussiga
+	Union with Subscript-Superscript Limits	Ühend ala- ja ülaindeksi rajadega
+	Unions and Intersections	Ühendid ja ühisosad
+	Unit	Ühik
+	unite, combine	ühenda, kombineeri
+	United Kingdom	Ühendkuningriik
+	United States	Ameerika Ühendriigid
+	Unknown author	Tundmatu autor
+	Unlink\nCitations	Eemalda\nviidete seosed
+	Unlink Citations	Eemalda viidete seos
+	Unlink Fields	Eemalda väljade link
+	Unlock Fields	Ava väljade lukk
+	Unpin	Eemalda kinnitus
+	Unpin {name}	Eemalda kinnitus: {name}
+	Unreadable	Loetamatu
+	Unsaved changes	Salvestamata muudatused
+	Up Diagonal Dots	Ülesdiagonaali punktid
+	Up one level	Taseme võrra üles
+	Update	Uuenda
+	Update and Restart	Uuenda ja taaskäivita
+	Update automatically	Uuenda automaatselt
+	Update available	Värskendus on saadaval
+	Update check is not supported in the web browser.	Värskenduste otsimist veebibrauseris ei toetata.
+	Update checks are turned off in {app}.	Värskenduste otsimine on rakenduses {app} välja lülitatud.
+	Update Field	Uuenda välja
+	Update fields before printing	Värskenda välju enne printimist
+	Update Generated Lists	Uuenda loodud loendeid
+	Update Index	Uuenda registrit
+	Update ready. Choose Restart to Update on the status bar.	Värskendus on valmis. Vali olekuribal Taaskäivita uuendamiseks.
+	Update ready. Close {app} to install it.	Värskendus on valmis. Selle paigaldamiseks sulge {app}.
+	Update Style to Match Selection	Uuenda stiil valiku järgi
+	Update Styles from Template	Uuenda stiile mallist
+	Update Table	Uuenda tabelit
+	Update Table of Figures	Uuenda illustratsioonide loendit
+	Update to Match	Uuenda vastavaks
+	Update to Match Selection	Uuenda valiku järgi
+	Updates are off in this window: WordCraft was started with another program's AppImage settings. Start WordCraft from its own menu entry to update it.	Selles aknas on värskendused väljas: EestiWord käivitati teise programmi AppImage'i sätetega. Uuendamiseks käivita EestiWord selle enda menüükirjest.
+	Updates have not been checked yet.	Värskendusi pole veel otsitud.
+	Upstream WordCraft: github.com/storytold/wordcraft	Algne WordCraft: github.com/storytold/wordcraft
+	URGENT	KIIRE
+	URL	URL
+	Uruguay	Uruguay
+	US Business Card	USA visiitkaart
+	Use "a" before a consonant sound	Kasuta "a" kaashääliku ees
+	Use "an" before a vowel sound	Kasuta "an" täishääliku ees
+	Use a key combination with Ctrl, Alt or a function key.	Kasuta klahvikombinatsiooni klahviga Ctrl, Alt või funktsiooniklahviga.
+	Use an Existing List…	Kasuta olemasolevat loendit…
+	Use an external AI service for Estonian grammar correction	Kasuta eesti keele grammatika parandamiseks välist tehisintellekti
+	Use document zoom	Kasuta dokumendi suumi
+	Use system setting	Kasuta süsteemi seadistust
+	Use the browser's full screen (F11)	Kasutage brauseri täisekraani (F11)
+	Use the current style set and theme for all new documents?	Kas kasutada praegust stiilikomplekti ja kujundust kõigis uutes dokumentides?
+	Use the Insert key to switch overtype on and off	Kasuta Insert-klahvi ülekirjutuse sisse- ja väljalülitamiseks
+	Use this formatting as the default for:	Kasuta seda vormingut vaikevorminguna:
+	Use wildcards	Kasuta metamärke
+	User Name	Kasutajanimi
+	User name:	Kasutajanimi:
+	User templates:	Kasutaja mallid:
+	Vabamorf spelling is ready.	Vabamorfi õigekirjakontroll on valmis.
+	Vabamorf spelling is unavailable. Built-in dictionaries are used instead.	Vabamorfi õigekirjakontroll pole saadaval. Kasutatakse sisseehitatud sõnastikke.
+	Value:	Väärtus:
+	Variable	Muutuja
+	Variable fonts	Muutuvad fondid
+	Vector A	Vektor A
+	Vector AB	Vektor AB
+	Venezuela	Venezuela
+	Version History	Versiooniajalugu
+	Version {version}	Versioon {version}
+	Version {version} ({build})	Versioon {version} ({build})
+	Vertical alignment	Püstjoondus
+	Vertical alignment:	Püstjoondus:
+	Vertical Bars	Püstkriipsud
+	Vertical Dots	Püstpunktid
+	Vertical guide	Püstine abijoon
+	Vietnamese	vietnami
+	View Alt Text…	Kuva asendustekst…
+	View and edit the document's custom properties.	Vaata ja muuda dokumendi kohandatud atribuute.
+	View Gridlines	Kuva ruudujooned
+	View Side by Side	Kuva kõrvuti
+	View State	Vaate olek
+	View › Focus hides everything but your words. I'll wait outside.	Vaade › Keskendu peidab kõik peale sinu sõnade. Ootan väljas.
+	Viewing	Vaatamine
+	Viewing — view the file but make no changes	Vaatamine — faili saab vaadata, kuid mitte muuta
+	Views	Vaated
+	Violet	Violetne
+	Visibility {row}	Nähtavus {row}
+	Visual effects	Visuaalefektid
+	Vivid 200%	Ere 200%
+	Volume	Köide
+	Volume Integral	Ruumalaintegraal
+	Volume Integral with Limits	Ruumalaintegraal rajadega
+	Volume Integral with Stacked Limits	Ruumalaintegraal virnastatud rajadega
+	v{running} to {version}	v{running} → {version}
+	Wait for the print job to finish submitting before closing.	Enne sulgemist oota, kuni prinditöö on saadetud.
+	Waiting for the save to finish…	Ootan salvestamise lõppu…
+	Waiting for Zotero…	Zotero ootel…
+	Warm cream	Soe kreem
+	Warm Gradient with Outline	Soe üleminek kontuuriga
+	Warning	Hoiatus
+	Warnings ({n})	Hoiatused ({n})
+	Washout	Luitunud
+	Weather	Ilm
+	Web\nLayout	Veebi-\npaigutus
+	Web Layout	Veebipaigutus
+	Web page (*.html)	Veebileht (*.html)
+	Wed	K
+	Welsh	kõmri
+	West	Lääs
+	What's New	Mis on uut
+	When this document was first created	Millal dokument loodi
+	When this document was most recently printed	Millal dokument viimati prinditi
+	When this document was most recently saved	Millal dokument viimati salvestati
+	When {app} is closed	Kui {app} on suletud
+	White Space	Tühimärk
+	White space	Tühikud
+	Who the document properties name as author	Dokumendi atribuutides märgitud autor
+	Whole document	Kogu dokument
+	Whole page	Terve leht
+	Whole Table	Kogu tabel
+	Whole words	Terved sõnad
+	Whole words only	Ainult terved sõnad
+	Wide	Lai
+	Widow/Orphan Control	Üksikridade vältimine
+	Widow/Orphan control	Üksikridade vältimine
+	Width	Laius
+	Width and spacing	Laius ja vahe
+	Wildcards (regex)	Metamärgid (regex)
+	With:	Millega:
+	Word 2003 XML Document (*.xml)	Word 2003 XML-dokument (*.xml)
+	Word Count	Sõnade arv
+	Word document	Wordi dokument
+	Word document (*.docx)	Wordi dokument (*.docx)
+	Word Left	Sõna vasakule
+	Word level	Sõna tasandil
+	Word Right	Sõna paremale
+	Word sources	Wordi allikad
+	Word template	Wordi mall
+	Word XML Document (*.xml)	Wordi XML-dokument (*.xml)
+	WordArt	WordArt
+	WordArt Styles	WordArti laadid
+	WordCraft	EestiWord
+	WordCraft is now the default app for Word documents.	EestiWord on nüüd Wordi dokumentide vaikerakendus.
+	WordCraft {version} is currently the newest version available.	EestiWord {version} on praegu uusim saadaolev versioon.
+	Words only	Ainult sõnad
+	Work without a window	Tööta aknata
+	Workspace	Tööruum
+	Wrap\nText	Mähi\ntekst
+	Wrap Text	Mähi tekst
+	Wrap Text Sides	Mähkimise küljed
+	Write & Insert Fields	Kirjuta ja lisa väljad
+	Write a reply	Kirjuta vastus
+	Writer's block? I find staring at the cursor helps. It's been blinking at me for years.	Kirjutamisblokk? Mind aitab kursori jõllitamine. See on mulle aastaid vilkunud.
+	x bar	x kriipsuga
+	Yards	Jardid
+	Year	Aasta
+	Yellow	Kollane
+	Yesterday	Eile
+	Yields	Annab tulemuseks
+	You can also right-click the count in the status bar to change it.	Loenduri muutmiseks võid ka olekuribal seda paremklõpsata.
+	You haven't saved in a while, and AutoSave is off. Save now?	Sa pole ammu salvestanud ja Automaatsalvestus on välja lülitatud. Kas salvestada kohe?
+	You started a list. Press Enter twice to end it, or Backspace at the start of an item to turn it back into text.	Alustasid loendit. Selle lõpetamiseks vajuta kaks korda Enterit või vajuta üksuse alguses Backspace'i, et see tagasi tekstiks muuta.
+	Your document is now the most saved document in history.	Sinu dokument on nüüd ajaloo kõige salvestatum dokument.
+	Your languages	Teie keeled
+	Your own dictionary	Teie enda sõnastik
+	Your system doesn't report an animation setting, so animation effects stay on.	Süsteem ei teata animatsiooniseadet, seega jäävad animatsiooniefektid sisse.
+	Your system has animation effects turned off.	Süsteemis on animatsiooniefektid välja lülitatud.
+	Your system has animation effects turned on.	Süsteemis on animatsiooniefektid sisse lülitatud.
+	Zoom to	Suumi
+	zoom, magnify	suumi, suurenda
+	Zotero	Zotero
+	Zotero: cancelled	Zotero: tühistatud
+	Zotero: done	Zotero: valmis
+	{added}; {count} couldn't be read: {names}	{added}; {count} ei õnnestunud lugeda: {names}
+	{added}; {n} skipped (limit {max})	{added}; {n} jäeti vahele (piir {max})
+	{app} can't find “{text}”.	{app} ei leia teksti „{text}“.
+	{app} keeps retrying; until a save succeeds, preference changes are lost when it closes.	{app} proovib uuesti; kuni salvestamine õnnestub, lähevad eelistuste muudatused sulgemisel kaotsi.
+	{app} updated to {version}.	{app} uuendati versioonile {version}.
+	{app} {running} follows the version chosen in the launcher, so it does not update itself.	{app} {running} järgib käivitajas valitud versiooni, seega see ei uuenda ennast ise.
+	{app} {running} is the newest version.	{app} {running} on uusim versioon.
+	{app} {version} is available with the latest features and bug fixes.	{app} {version} on saadaval koos uusimate funktsioonide ja veaparandustega.
+	{chars} characters	{chars} märki
+	{chars} characters (no spaces)	{chars} märki (tühikuteta)
+	{cols}×{rows} Table	Tabel {cols}×{rows}
+	{columns}x{rows} Table	{columns}x{rows} tabel
+	{contributors} contributors · {commits} commits	Kaastöötajaid: {contributors} · commite: {commits}
+	{count} is not a valid count	{count} ei ole sobiv arv
+	{count} items highlighted	Esile tõstetud: {count}
+	{count} of {total} pages will print	Prinditakse {count} lehekülge {total}-st
+	{count} of {total} recipients will be merged.	Ühendatavaid adressaate: {count} / {total}.
+	{count} previous versions kept beside your documents will be deleted permanently. The saved documents themselves are not touched.	{count} dokumentide kõrval hoitud eelmist versiooni kustutatakse jäädavalt. Salvestatud dokumente endid ei puudutata.
+	{c} of {n}{more}	{c} / {n}{more}
+	{distance} above centre	{distance} keskpunktist ülal
+	{distance} below centre	{distance} keskpunktist all
+	{distance} left of centre	{distance} keskpunktist vasakul
+	{distance} right of centre	{distance} keskpunktist paremal
+	{family} isn't installed on this computer, so its text is shown in {face}. Line breaks and page count can differ from where the document was made.	Fonti {family} pole sellesse arvutisse paigaldatud, seega kuvatakse selle tekst fondiga {face}. Reavahetused ja lehekülgede arv võivad erineda kohast, kus dokument loodi.
+	{field} must be from {min} to {max}	{field} peab olema vahemikus {min} kuni {max}
+	{field}, record {n}	{field}, kirje {n}
+	{font} isn't installed on this computer, so its text is shown in {shown}. Line breaks and page count can differ from where the document was made. If you have the font file, add it with Add Font… at the end of this list.	Fonti {font} pole sellesse arvutisse paigaldatud, seega kuvatakse selle tekst fondiga {shown}. Reavahetused ja lehekülgede arv võivad erineda dokumendi koostamise kohast. Kui sul on fondifail, lisa see selle loendi lõpus käsuga Lisa font….
+	{group} settings	{group}: sätted
+	{key} checks the spelling and grammar of the whole document.	{key} kontrollib kogu dokumendi õigekirja ja grammatikat.
+	{key} counts your words, characters and paragraphs.	{key} loendab sinu sõnad, märgid ja lõigud.
+	{key} finds and replaces text, formatting and special characters.	{key} otsib ja asendab teksti, vormingut ja erimärke.
+	{key} repeats your last action. Formatting ten headings is suddenly one click and nine taps.	{key} kordab viimast toimingut. Kümne pealkirja vormindamine on äkki üks klõps ja üheksa toksu.
+	{key} starts a new line without starting a new paragraph.	{key} alustab uut rida ilma uut lõiku alustamata.
+	{key} starts a new page. Much tidier than pressing Enter until it happens.	{key} alustab uut lehekülge. Palju korralikum kui Enterit vajutada, kuni see juhtub.
+	{key} turns the selected text into a link.	{key} muudab valitud teksti lingiks.
+	{key}+Click to follow link	Lingi avamiseks {key}+klõps
+	{kind}, {columns} × {rows}, {size} ({paper})	{kind}, {columns} × {rows}, {size} ({paper})
+	{label} label	Silt {label}
+	{label} options	Suvandid: {label}
+	{language} (default)	{language} (vaikimisi)
+	{language} (dictionary unreadable)	{language} (sõnastik loetamatu)
+	{language} (no dictionary)	{language} (sõnastik puudub)
+	{language} ({region})	{language} ({region})
+	{language} is now the document's default language.	{language} on nüüd dokumendi vaikekeel.
+	{language} proofing isn't installed.	Keele {language} õigekeelsuskontroll pole paigaldatud.
+	{language}: no dictionary found	{language}: sõnastikku ei leitud
+	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: EestiWord ei kontrolli selles keeles veel õigekirja ega grammatikat.
+	{language}: {file}	{language}: {file}
+	{language}: {file} (unreadable: {reason})	{language}: {file} (loetamatu: {reason})
+	{names} and {n} more	{names} ja veel {n}
+	{name}   {height} × {width} in	{name}   {height} × {width} tolli
+	{name}   {height} × {width} mm	{name}   {height} × {width} mm
+	{name}  {size} all	{name}  {size} kõik
+	{name} (embedded)	{name} (manustatud)
+	{name} (missing)	{name} (puudu)
+	{name} already exists. Choose Save again to replace it.	{name} on juba olemas. Selle asendamiseks vali uuesti Salvesta.
+	{name} in degrees	{name} kraadides
+	{name} is protected with a password.	{name} on kaitstud parooliga.
+	{name} margins	Veerised: {name}
+	{name} opacity	Läbipaistmatus: {name}
+	{name} options	Suvandid: {name}
+	{name} vertical	{name} püsti
+	{name} wasn't found.	{name} ei leitud.
+	{name}, {folder}, {column} {date}	{name}, {folder}, {column} {date}
+	{n} characters	{n} märki
+	{n} cm	{n} cm
+	{n} col	{n} vg
+	{n} dB	{n} dB
+	{n} entries marked.	Märgitud kirjeid: {n}.
+	{n} fps	{n} k/s
+	{n} fr	{n} fr
+	{n} ft	{n} jalga
+	{n} hyphens	{n} sidekriipsu
+	{n} in	{n} tolli
+	{n} KB	{n} KB
+	{n} letters	{n} tähte
+	{n} lines	Ridu: {n}
+	{n} lpcm	{n} rida/cm
+	{n} lpi	{n} rida/toll
+	{n} match	{n} vaste
+	{n} matches	{n} vastet
+	{n} MB	{n} MB
+	{n} min	{n} min
+	{n} mm	{n} mm
+	{n} ms	{n} ms
+	{n} of {total}	{n} / {total}
+	{n} pica	{n} pica
+	{n} ppcm	{n} px/cm
+	{n} ppi	{n} px/toll
+	{n} pt	{n} pt
+	{n} pt and above	{n} pt ja rohkem
+	{n} px	{n} px
+	{n} yd	{n} jardi
+	{n}/in	{n}/toll
+	{paper}   {width} × {height}	{paper}   {width} × {height}
+	{selected} of {chars} characters	{selected} / {chars} märki
+	{selected} of {chars} characters (no spaces)	{selected} / {chars} märki (tühikuteta)
+	{selected} of {words} words	Sõnu: {words}; valitud: {selected}
+	{shown} of {n} results. Keep typing to narrow them.	{shown} / {n} tulemust. Kitsendamiseks jätka tippimist.
+	{size} pt	{size} pt
+	{status} (not compared: {items})	{status} (võrdlemata: {items})
+	{tab}, modified	{tab}, muudetud
+	{title} settings	Sätted: {title}
+	{title} — Edited	{title} — muudetud
+	{version} ({build})	{version} ({build})
+	{width} × {height} at {x}, {y}	{width} × {height} kohas {x}, {y}
+	{width} × {height} mm	{width} × {height} mm
+	{width} × {height} pixels	{width} × {height} pikslit
+	{words} words	Sõnu: {words}
+	{words} words and counting. Literally. I'm counting.	Sõnu: {words} ja aina lisandub. Sõna otseses mõttes. Ma loen.
+	{words} words! I'd throw confetti but I'd have to clean it up.	Sõnu: {words}! Viskaksin konfetit, aga siis peaksin selle ise ära koristama.
+	{words} words. That's {words} more than I've written today.	Sõnu: {words}. See on {words} rohkem, kui mina täna kirjutanud olen.
+	×	×
+	ΔLOC	ΔLOC
+	“{text}” ({row}, {series}) isn't a number.	„{text}” ({row}, {series}) ei ole arv.
+	…and {n} more	…ja veel {n}
+	−Bin	−Bin
+	−LOC	−LOC
+	✓ None	✓ Puudub
+	➕ New comment	➕ Uus kommentaar
+	📂  Browse…	📂  Sirvi…
+@id	age.nowShort	äsja
+@msg	a diagram holds at most {MAX_ITEMS} items	skeem mahutab kuni {MAX_ITEMS} elementi
+@msg	unknown decorative text style `{id}`	tundmatu dekoratiivteksti laad `{id}`
+@plural	{n} day ago|{n} days ago	{n} päev tagasi|{n} päeva tagasi
+@plural	{n} font not installed|{n} fonts not installed	{n} font pole paigaldatud|{n} fonti pole paigaldatud
+@plural	{n} font used in this document is not installed.|{n} fonts used in this document are not installed.	{n} selles dokumendis kasutatav font pole paigaldatud.|{n} selles dokumendis kasutatavat fonti pole paigaldatud.
+@plural	{n} h ago|{n} h ago	{n} h tagasi|{n} h tagasi
+@plural	{n} hour ago|{n} hours ago	{n} tund tagasi|{n} tundi tagasi
+@plural	{n} min ago|{n} min ago	{n} min tagasi|{n} min tagasi
+@plural	{n} minute ago|{n} minutes ago	{n} minut tagasi|{n} minutit tagasi
+@plural	{n} missing font can be downloaded|{n} missing fonts can be downloaded	{n} puuduva fondi saab alla laadida|{n} puuduvat fonti saab alla laadida
+@plural	{n} month ago|{n} months ago	{n} kuu tagasi|{n} kuud tagasi
+@plural	{n} reply|{n} replies	{n} vastus|{n} vastust
+@plural	{n} year ago|{n} years ago	{n} aasta tagasi|{n} aastat tagasi
+@plural	…and {n} more|…and {n} more	…ja veel {n}|…ja veel {n}
+kerningThreshold	Points and above	punkti ja rohkem
+numerals	Arabic	Araabia
+numerals	Context	Kontekst
+numerals	Hindi	Hindi
+numerals	System	Süsteem
+preview	Title	Pealkiri
+spacing	Open	Avatud
+template	Letter	Kiri
+template	Studio handbook	Stuudio käsiraamat
